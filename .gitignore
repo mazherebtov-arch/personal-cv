@@ -1,0 +1,44 @@
+# Dependencies and local build tools
+node_modules/
+**/node_modules/
+.build/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+credentials*.json
+secrets*.json
+.npmrc
+.netrc
+
+# Local captures, caches and exports (not required by the website)
+.impeccable/
+.taste-skill/
+preview/
+exports/
+tmp/
+temp/
+*.log
+*.tmp
+*.bak
+*.zip
+.DS_Store
+Thumbs.db
+Desktop.ini
+desktop.ini
+.idea/
+.vscode/
+
+# Local source-selection script contains paths to private student folders.
+tools/prepare-examples.py
+tools/render-example-decks.mjs

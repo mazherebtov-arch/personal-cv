@@ -1,0 +1,49 @@
+{
+  "provider": "Google Fonts",
+  "display": "swap",
+  "cjkCharacters": 636,
+  "files": [
+    {
+      "family": "Manrope",
+      "file": "manrope-0.woff2",
+      "source": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggqxSuXd.woff2",
+      "bytes": 2588
+    },
+    {
+      "family": "Manrope",
+      "file": "manrope-1.woff2",
+      "source": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggOxSuXd.woff2",
+      "bytes": 14352
+    },
+    {
+      "family": "Manrope",
+      "file": "manrope-2.woff2",
+      "source": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggSxSuXd.woff2",
+      "bytes": 9268
+    },
+    {
+      "family": "Manrope",
+      "file": "manrope-3.woff2",
+      "source": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggixSuXd.woff2",
+      "bytes": 8388
+    },
+    {
+      "family": "Manrope",
+      "file": "manrope-4.woff2",
+      "source": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggmxSuXd.woff2",
+      "bytes": 15160
+    },
+    {
+      "family": "Manrope",
+      "file": "manrope-5.woff2",
+      "source": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2",
+      "bytes": 24532
+    },
+    {
+      "family": "Noto Sans SC",
+      "file": "noto-sans-sc-0.woff2",
+      "source": "https://fonts.gstatic.com/l/font?kit=k3kXo84MPvpLmixcA63oeALhLJBX_i_f0I--PjGhlaVNQ9j-0l95wQVfG3_cY_xoGlQph2IPly5QTOPMH98Ikj4azl9Rlc145Q-Iu3PRcXdYvKoiw6n5v9d1O7QnA3Ss1uEhVmTrlaEpSSu4cn2OtCNCZIgO5htBov8KcLVLaFDBVh6w_EEeOvK5p0tjg0G6AH0Zh3WrXgevDq6J6E_EClb3spgO8sF3u_lQ8hrRoaG1nt10BzDCQ1oC3dRyh7PyY_q2ggI7WODqXqrD2WGoyTe3gFbegP-K69pQO6_0zUEEuuT3IuuDkxtbGkSTfHAHUpQWitD6TEpflsoj8-NQwziWyhjXfc4r6goI4FSHIJqUwkskHN7rzptyQLTy4q6ifRjrsFLHEGXDfEMQ4iBEE9Mi_bTRTlvvu12xejw5x3TLJIoQ8Dv9KZLRYbyHhVY9NVbt7pNtV0BeQAyXxOtVA_LEmJrxN8m2uf-jjop_yKy0Wa5dRniHfz02DS5vm7NBXxxWvehR8DPE8NZM9endCbHXicYxxCWje_UOFTSgPigQkONSLQzNOH6tgH1Qpz9Fi9_hw16HUNaS0nQx8Xdh99qUlbcILyF-ZKds6yZ-toIKscebvMDwOGolD_PzeO-tskk8MYzYFCqLyYvmNolsqZjvsDjp8y8bLMDm-5QlEd7y7YUBZF03IPnZ5laRYVwqRkOo3YXtQYv8y-1GL6w6R5U66tvxjc4pkNUXzJHuOkQcWNWMiN0qzFt8ZOMi1RRC1VQtIf1PvmGm-phERN9S3hp2ngOaq2vyeBceMDWj6ULbx5PBqLEgZUUvsN6jHuLfeeg1B4mShDZG6_euIHPULEhK3oa5xY6-kOkhg4vxms7cM1b2hhccHu5TIzh4BNwYJfA6gYYPccJMVU2YiaLtAgeldlL2mgcT4A__GiaC3B5eJozsDUBI9PV6VcQmgDijPrPrzLTzoqxe8sLGacu84RjzOhxtI3iFSn66WpuXDiW3UyzosnKMwLyyUJB-X06869xFD8DiEWCYYi4DkylVi591PrLbSzwpbZHBMUVPOxticiI3m0UnE0fv8YUledXmDTxcY3TnWMGu3bM5T_SOTl1tRLeKHSyNlYhf7VDbHc3yp9QusARMsFhzS2mfPd7qnsRVysEMouXCspa9RviqZ_RJFsmmLeBKoBgiKft2UTcIEhY2N596KR8eCu_pkYuoTtYXimZrCNj9-02csSb-YIXzq4GkjdjuSMllksAm2_mohyOt3rwKNASr-7L27rskb5hBzYBR57w76py9RFgADmcC4XI4D7_IZkLfiQLzihKFAKMwhm2E4yPM4ki3Y2UnUlXqR3codbZWbyVqK3ZHQi0DEN8AvHiDs225DyXUFzrvOt1nzY8GD5XzeGyr5NrR3ZyZxUVlFkn6N7w23cUHNu6IVFTlOVRkJTLMrH31qPm1rV5xCqGUzkgG8aXO3lsqQ_gFNP1nMA5IZH9Yw-P-AO-IraYrpjWJ38EcOJVUOtFjsCfqwnmZD4sBt8fk-oEz1cJyH39at4jGqc29a-335wwj8ZmKc4bI7Go-AOfk1u96T9HofjKMIuBMGvFYbAMny9fsXNK_lTdwDcsHh4MYP1dbsU6CsN0tuvCvB00OtVtV4-ySzQZbuoc2PCWvRexYvQorTPtmCYjh8kZHlcxqVb-SW1F6kjhy-UVYl6e0Ah3YuxqQ7X7ldpcLCdichWFgS7s1xbynNtcMvVqze2PAYlFkef5J2Olu75xCYfqf7gPpNL8J6aO1xmSnF59qB0SC1SjL6rjbaTqHpgglOuuztawWCUNpMQk68DaQBicjvbPHtm5CSr7BhNwjstO0xae8WGPa1h6Q61g4eu4ByJczJzAhwgcUSe7MPZYGgscNChBePt_GSkbRquwD_TULVcCq6TQ0knRJMzsv6vO0qIhPkZc4xB1ZBC5gJUaMTCj9X1UpwUcTf7PRSDgueurbqoL_fbrK_mMhnPw3bhQ678C0h0I6kiYrxP4YnkhWjVyAXQI9MD-8T5CD_AIuIjx_8gcEbqdntSOzmHChjwJVZljZl1RG90eLcXOfEn94dXfeKLwB2Vh0gjdOqwu0gtFwYfZq-zrRdAhBzFfPinQsCC6AUfkB5iQA6gE4r0qEOS13FhFrPcS24kmxRCcZXqrUsM7cdsIqm1DlKLgZUn5iT8EVuQeiLHnVdfrCEZKbOsPai9sloNCxgMviSMQnHOGof8tJDAdI6EQkKfrt2rR6QQDp4NaHY4J-Y_Y9a3gv3_-nl0Hxku6AD4RrCGtO629Szyff4mtPfHSzJCnoI8WCCP3BJfrn8wyGus-XICycoIhuTjXSL6TMAlS4YTpATF-HWRO_wE-XkHrwX0_Bb0itphLLWl1_w9__OylYLcQM4-a91wT-i2P4_395802co5OHNiCgMSuEZRdsYl5IsGWl57i6E12WmCfcIrQFDwlWMqnDRTPOFueO8PYkKD2dXFt0jMj9mky9F1aSOS0D4Cx8Vm0sAawABPXa2G_9nHqY4M20ZNnE6MUHG3y1LhbWTiZzkxSOE_o8vaG72Be979eJ3RbN97slLsRtPzdfT9XmQiA8VbBPhE8mJuhbjssqTXU7wz8e95TGBv2C3HyBQ1drolmKh6ELQKvJHUvnIIMdpm7yNBAiC7288QNQRTEYHq-mmOkZdbGIfDZGvrwC9VUjZxkKBQ&skey=cf0bb10b5602fdc3&v=v41",
+      "bytes": 188028
+    }
+  ]
+}

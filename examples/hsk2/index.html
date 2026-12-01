@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>HSK 2: транспорт и расстояние</title><style>
+:root{--ink:#302a48;--purple:#635281;--muted:#81728e;--line:#d5c9e2;--green:#337a61;--red:#aa4f5d}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:"Microsoft YaHei","Arial",sans-serif;background:#e7e0ee center/cover fixed}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:4px solid #bd8a24;outline-offset:4px}button:disabled{opacity:.32;cursor:default}button:hover:not(:disabled){border-color:#8972a4}main{width:min(1500px,96vw);height:100svh;min-height:700px;margin:auto;display:flex;flex-direction:column;padding:25px 22px 14px}h1{font-size:clamp(23px,2.3vw,37px);line-height:1.3;margin:0 0 22px;color:var(--purple);font-weight:700;min-height:48px}#content{position:relative;flex:1;min-height:0;background:#ffffffde;border-radius:27px;padding:26px 32px;overflow:auto;box-shadow:0 8px 35px #57466c0b}footer{display:flex;align-items:center;justify-content:center;gap:18px;min-height:72px;padding-top:12px}footer button{min-width:58px;height:48px;border:1px solid #cabbda;border-radius:14px;background:#fffffff0;font-size:26px}footer #check{font-size:19px;padding:0 25px;min-width:170px;color:white;background:var(--purple);border-color:var(--purple)}#counter{font-size:16px;min-width:68px;text-align:center;color:var(--purple)}.zh{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:clamp(33px,3.2vw,52px)}.pinyin{font-size:clamp(22px,2vw,30px);color:var(--purple)}.matching{display:flex;gap:30px;align-items:center;height:calc(100% - 30px);min-height:430px}.match-grid{display:grid;grid-template-columns:1fr 1.14fr 1fr;gap:22px;flex:1;height:100%}.match-col{display:grid;grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:12px;min-width:0}.mcard{position:relative;border:2px solid var(--line);background:#fbf9fe;border-radius:18px;min-height:76px;max-height:126px;padding:7px 14px;display:flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none}.mcard.zh{font-size:clamp(35px,3.5vw,56px)}.mcard.pinyin{font-size:clamp(20px,2.1vw,34px)}.mcard img{width:100%;height:100%;max-height:99px;object-fit:contain}.match-pose{width:165px;height:240px;object-fit:contain}.selected{outline:4px solid #ac8dc5;outline-offset:2px}.correct{border-color:#5f9c7c!important;background:#edf7f0!important}.incorrect{border-color:#c98792!important}.mark{position:absolute;right:8px;top:3px;font-size:18px}.feedback{min-height:29px;margin-top:10px;font-size:19px;color:var(--red);text-align:center}.feedback.success{color:var(--green)}.builder{min-height:380px;position:relative;padding-right:175px;padding-top:25px}.prompt{font-size:clamp(23px,2.3vw,34px);line-height:1.4;margin-bottom:32px}.answer-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:110px;margin:20px 0 32px}.token{font-family:"Microsoft YaHei",sans-serif;font-size:clamp(31px,3vw,49px);padding:14px 24px;border-radius:16px;border:2px solid var(--line);background:#fbf8ff;min-width:96px;min-height:89px;user-select:none}.slot{background:white;border-style:dashed}.slot:not(:has(.empty)){border-style:solid}.empty{font-size:24px;color:#c5b8d0}.punctuation{font-size:50px;margin-left:-7px}.word-bank{display:flex;flex-wrap:wrap;gap:13px;min-height:105px;padding:20px 0}.build-pose{position:absolute;right:-10px;bottom:10px;width:155px;height:230px;object-fit:contain}.rounds{display:flex;justify-content:center;gap:12px;margin-top:18px}.rounds button{background:#f6f1fa;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;font-size:17px}.rounds [aria-pressed="true"]{background:var(--purple);color:white}.way-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.distance{font-size:clamp(34px,3.7vw,59px);margin-bottom:13px}.question{color:var(--purple);font-size:clamp(34px,3.5vw,55px)}.destination{width:165px;height:145px;object-fit:contain}.methods{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.method{display:flex;flex-direction:column;align-items:center;gap:8px;border:2px solid var(--line);border-radius:19px;padding:12px 4px;background:#fbf9fd}.method img{width:100%;height:120px;object-fit:contain}.method .zh{font-size:clamp(27px,2.6vw,40px)}.readout{text-align:center;margin:24px 0 0;color:var(--purple);font-size:clamp(36px,4vw,62px)}.line-blank{display:inline-block;width:130px;border-bottom:3px solid #a896b8;margin:0 12px}.two,.three{display:grid;gap:24px}.two{grid-template-columns:repeat(2,1fr)}.three{grid-template-columns:repeat(3,1fr)}.studycard{text-align:center;padding:13px 12px;border-radius:20px;background:#f8f4fc}.verb{font-size:75px;font-weight:700;color:var(--purple)}.verbcards img{height:155px;width:95%;object-fit:contain;margin:8px 0}.meaning{font-size:clamp(21px,2.1vw,31px);margin:12px 0}.example{font-size:clamp(27px,2.7vw,43px);margin:20px 0 9px}.ridecards img,.train{height:165px;width:100%;object-fit:contain;margin-bottom:12px}.train{font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif;font-size:118px;display:flex;align-items:center;justify-content:center}.big{font-size:clamp(46px,4.6vw,72px);font-weight:700;color:var(--purple)}.taxi-cards img{height:180px;width:95%;object-fit:contain}.taxi-cards .big{font-size:clamp(43px,4vw,63px)}.learning-note{text-align:center;font-size:clamp(23px,2.1vw,31px);line-height:1.6;margin:20px 0 0}.quiz{text-align:center;min-height:405px}.quiz-pose{position:absolute;right:30px;top:34px;width:160px;height:170px;object-fit:contain}.quiz-line{margin:65px auto 45px;font-size:clamp(39px,4.5vw,70px)}.insert{display:inline-block;min-width:100px;border-bottom:3px solid #a795ba;padding:0 12px;margin:0 6px;line-height:1.4}.choices{display:flex;justify-content:center;flex-wrap:wrap;gap:24px}.choice{border:2px solid var(--line);background:#f9f5fd;border-radius:17px;padding:10px 30px;min-width:110px;font-size:49px}.choice.phrase{font-size:40px}.phrasecards{text-align:center;margin:10px 0 8px}.phrasecards>div{padding:5px 15px;background:#f7f2fb;border-radius:20px}.phrasecards .meaning{margin:8px}.originmap svg,.map svg{width:100%;height:auto;max-height:280px;display:block}.originmap text,.map text{font-family:"Microsoft YaHei",sans-serif;font-size:39px;fill:var(--ink);text-anchor:middle}.originmap{max-width:1100px;margin:0 auto}.map{max-width:1120px;margin:0 auto}.centered-sentence{text-align:center;margin:12px 0 22px;font-size:clamp(37px,4vw,61px)}.mini-readout{text-align:center;color:var(--purple);margin:-10px 0 15px;min-height:60px;font-size:48px}[hidden]{display:none!important}
+@media(min-height:900px){main{padding-top:35px}#content{padding:35px 42px}.mcard{max-height:150px}.mcard img{max-height:125px}.verbcards img{height:210px}.ridecards img,.train{height:210px}.methods img{height:165px}.builder{padding-top:60px}.quiz-line{margin-top:100px}.map svg,.originmap svg{max-height:330px}}
+@media(max-width:1000px){main{width:98vw;padding:15px 9px 8px;min-height:660px}h1{margin-bottom:13px}#content{padding:20px 17px}.match-pose{display:none}.matching{gap:0}.match-grid{gap:10px}.builder{padding-right:0}.build-pose{display:none}.token{padding:12px 16px}.methods{gap:10px}.method img{height:105px}.quiz-pose{width:105px;height:115px}.choice{font-size:40px}.learning-note{font-size:23px}.studycard{padding:12px 5px}.verbcards img{height:130px}.taxi-cards img{height:150px}.two,.three{gap:12px}}
+@media(max-width:600px){main{height:auto;min-height:100svh}h1{font-size:23px;min-height:0}#content{min-height:520px;overflow:visible}.mcard{padding:5px;min-height:85px}.mcard.zh{font-size:29px}.mcard.pinyin{font-size:18px}.match-grid{gap:7px}.token{font-size:29px;padding:10px 13px;min-width:70px;min-height:72px}.answer-row{gap:7px}.three{grid-template-columns:1fr}.two{grid-template-columns:1fr}.verbcards,.ridecards{gap:14px}.studycard{padding:12px}.verbcards img{height:140px}.verb{font-size:58px}.methods{grid-template-columns:repeat(2,1fr)}.method .zh{font-size:28px}.distance{font-size:30px}.question{font-size:31px}.destination{width:100px;height:105px}.readout{font-size:35px}.learning-note{font-size:22px}.quiz-pose{position:static;display:block;margin:auto;width:150px;height:130px}.quiz-line{font-size:38px;margin:25px 0}.choice{font-size:37px;padding:10px 21px}.choices{gap:14px}.centered-sentence{font-size:34px}.phrasecards{grid-template-columns:repeat(2,1fr)}.phrasecards .big{font-size:37px}.phrasecards .pinyin{font-size:21px}.originmap svg,.map svg{min-height:150px}footer{gap:10px;position:sticky;bottom:0;background:#ece5f4e8;border-radius:17px;z-index:3}footer #check{font-size:16px;min-width:0;padding:0 12px}footer button{min-width:43px;height:44px}#fullscreen{display:none}#counter{font-size:13px;min-width:51px}}
+#content[data-type="match"]{display:flex;flex-direction:column}.matching{flex:1;height:auto;min-height:0}.match-grid{align-self:stretch;grid-template-rows:minmax(0,1fr);min-height:0}.match-col{min-height:0;height:100%}.mcard{max-height:none;min-height:0;overflow:hidden}.mcard img{max-height:100%;min-height:0}.token{font-size:clamp(40px,3.4vw,56px);min-width:115px;min-height:105px}@media(max-width:600px){.token{font-size:29px;min-width:70px;min-height:72px}}#content[data-type="match"] .feedback{flex:none}.mcard,.word-bank .token,.answer-row .token,[data-distance]{touch-action:none;cursor:grab}.dragging{opacity:.55;box-shadow:0 0 0 4px #ac8dc5;cursor:grabbing}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style><link rel="stylesheet" href="../../assets/fonts/fonts.css"><style>body,button,input,textarea,select{font-family:"Manrope","Noto Sans SC",sans-serif}</style></head><body><main><h1 id="task"></h1><section id="content" aria-labelledby="task"></section><footer><button id="previous" aria-label="Предыдущий слайд">←</button><span id="counter" aria-label="Номер слайда"></span><button id="next" aria-label="Следующий слайд">→</button><button id="check">Проверить</button><button id="reset" aria-label="Начать задание заново" title="Заново">↻</button><button id="fullscreen" aria-label="Полный экран" title="Полный экран">⛶</button></footer></main><script>'use strict';
+const A={"bg": "../shared/070e96a2bb93232820c6.jpg", "bus": "../shared/98d5cb8fd09d47f20f7c.png", "stop": "../shared/5d46b997ace33072afd1.png", "metro": "../shared/1c85c9792d5bce12e102.png", "p7": "../shared/377103730d841ee1e2fe.png", "p2": "../shared/a024e43a1c691a315b7a.png", "p0": "../shared/db43ddd4d1c15f77b89b.png", "school": "../shared/51505ad70aa2dc7caefe.png", "p6": "../shared/87c75157ec66bb46eebd.png", "p1": "../shared/d5a86d7155acd7f99abb.png", "p3": "../shared/0e645d9b7903a7254f79.png", "p5": "../shared/0bd7f1b5463173453ace.png", "p4": "../shared/3bd6853e5830fa9cde89.png", "taxi": "../shared/d7745f4eeae9b1af4c13.png", "shop": "../shared/58c74c24c3658f4b095f.png", "metroRide": "../shared/6d67a288a17d5b70eb05.png", "taxiCall": "../shared/adabe302e7058752f5de.png", "wait": "../shared/6c37729a48c4ed08bc79.png", "home": "../shared/5106ec919d64904217f6.png", "restaurant": "../shared/66374cba61a4efc42112.png"};
+const wordSets=[
+ [{id:'bus',zh:'公交车',py:'gōngjiāochē',pic:'bus',alt:'Автобус'},{id:'metro',zh:'地铁',py:'dìtiě',pic:'metro',alt:'Метро'},{id:'taxi',zh:'出租车',py:'chūzūchē',pic:'taxi',alt:'Такси'},{id:'walk',zh:'走路',py:'zǒulù',pic:'p0',alt:'Пешком'}],
+ [{id:'home',zh:'家',py:'jiā',pic:'home',alt:'Дом'},{id:'school',zh:'学校',py:'xuéxiào',pic:'school',alt:'Школа'},{id:'shop',zh:'超市',py:'chāoshì',pic:'shop',alt:'Супермаркет'},{id:'restaurant',zh:'饭店',py:'fàndiàn',pic:'restaurant',alt:'Ресторан'},{id:'stop',zh:'车站',py:'chēzhàn',pic:'stop',alt:'Остановка'}]
+];
+const nearMap=(dest='school',label='学校',near=true,origin='我家')=>({dest,label,near,origin});
+const pages=[
+ {type:'match',title:'Расставь иероглифы, пиньинь и картинки по строкам.',set:0},
+ {type:'match',title:'Собери строки: слово, пиньинь и картинка.',set:1},
+ {type:'build',title:'Собери предложение из частей.',pose:'p3',cases:[
+  ['Школа находится близко отсюда.',['学校','离','这里','很近'],nearMap()],
+  ['Ресторан находится далеко отсюда.',['饭店','离','这里','很远'],nearMap('restaurant','饭店',false,'这里')],
+  ['Мой дом находится близко от школы.',['我家','离','学校','很近'],nearMap()],
+  ['Супермаркет находится далеко от моего дома.',['超市','离','我家','很远'],nearMap('shop','超市',false)]]},
+ {type:'build',title:'Собери предложение с 不远 или 不近.',pose:'p5',cases:[
+  ['Мой дом находится недалеко от школы.',['我家','离','学校','不远'],nearMap()],
+  ['Ресторан находится неблизко отсюда.',['饭店','离','这里','不近'],nearMap('restaurant','饭店',false,'这里')],
+  ['Остановка находится недалеко от моего дома.',['车站','离','我家','不远'],nearMap('stop','车站',true)],
+  ['Супермаркет находится неблизко отсюда.',['超市','离','这里','不近'],nearMap('shop','超市',false,'这里')]]},
+ {type:'way',title:'Выбери способ и прочитай предложение.',distance:'学校离这里很近。',q:'你怎么去学校？',who:'我',dest:'学校',pic:'school',pose:'p0',near:true},
+ {type:'way',title:'Выбери способ и прочитай предложение.',distance:'饭店离这里很远。',q:'她怎么去饭店？',who:'她',dest:'饭店',pic:'restaurant',pose:'taxiCall',near:false},
+ {type:'way',title:'Выбери способ и прочитай предложение.',distance:'超市离我家很远。',q:'你们怎么去超市？',who:'我们',dest:'超市',pic:'shop',pose:'metroRide',near:false},
+ {type:'way',title:'Выбери способ и прочитай предложение.',distance:'商店离这里不远。',q:'他怎么去商店？',who:'他',dest:'商店',pic:'shop',pose:'wait',near:true},
+ {type:'verbs',title:'Прочитай и сравни: 走、坐、打。'},
+ {type:'ride',title:'Прочитай: на поезде, на метро, на автобусе.'},
+ {type:'taxi',title:'Сравни два правильных способа сказать «на такси».'},
+ {type:'verbquiz',title:'Вставь подходящий глагол.',cases:[
+  ['Иду пешком.','我','路去学校。','走','p0'],['Еду на метро.','我','地铁去超市。','坐','metro'],['Беру такси.','我','车去饭店。','打','taxiCall'],['Еду на такси.','我','出租车去学校。','坐','taxi'],['Еду на автобусе.','她','公交车去商店。','坐','bus'],['Идём пешком.','我们','路去饭店。','走','p0']]},
+ {type:'here',title:'Прочитай: отсюда и оттуда.'},
+ {type:'origin',title:'Выбери: 离这里 или 离那里.',cases:[['学校','很近','离这里'],['学校','很远','离那里'],['饭店','很近','离那里'],['饭店','很远','离这里']]},
+ {type:'map',title:'Посмотри на карту и вставь 近 или 远.',full:false,cases:[nearMap(),nearMap('restaurant','饭店',false,'这里'),nearMap('shop','超市',false),nearMap('stop','车站',true,'这里')]},
+ {type:'map',title:'Выбери подходящий ответ по карте.',full:true,cases:[nearMap('restaurant','饭店',false),nearMap('school','学校',true,'这里'),nearMap('stop','车站',true),nearMap('shop','超市',false,'这里')]},
+ {type:'build',title:'Собери и прочитай предложение.',pose:'p4',cases:[
+  ['Я еду в супермаркет на метро.',['我','坐','地铁','去','超市']],
+  ['Ресторан находится далеко оттуда.',['饭店','离','那里','很远']],
+  ['Я иду в школу пешком.',['我','走路','去','学校']],
+  ['Остановка находится недалеко отсюда.',['车站','离','这里','不远']]]}
+];
+const methods=[['走路','p0'],['打车','taxi'],['坐地铁','metro'],['坐公交车','bus']];
+let index=0,states=Array.from({length:pages.length},()=>({})),selected=null,dragged=null,dragClickUntil=0;
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pic=(key,alt='',cls='')=>`<img class="${cls}" src="${A[key]}" alt="${esc(alt)}" draggable="false">`;
+const shuffle=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+function derange(a,avoid=[]){for(let j=0;j<100;j++){let r=shuffle(a);if(avoid.every(v=>r.every((x,i)=>x!==v[i])))return r;}for(let k=1;k<a.length;k++){let r=a.map((_,i)=>a[(i+k)%a.length]);if(avoid.every(v=>r.every((x,i)=>x!==v[i])))return r;}throw Error('Cannot shuffle');}
+function matchInit(ids){let a=shuffle(ids),b=derange(ids,[a]),c=derange(ids,[a,b]);return[a,b,c];}
+function getRound(d,s){s.round??=0;s.rounds??=[];return s.rounds[s.round]??=(d.type==='build'?initBuild(d.cases[s.round]):{});}
+function initBuild(c){let parts=c[1],order=derange(parts.map((_,i)=>i),[parts.map((_,i)=>i)]);return {parts,bank:order,answer:Array(parts.length).fill(null)};}
+function statusHTML(s){return `<div class="feedback ${s.ok?'success':''}" role="status" aria-live="polite">${s.feedback?esc(s.feedback):''}</div>`;}
+function roundButtons(d,s){return `<div class="rounds" aria-label="Примеры">${d.cases.map((_,i)=>`<button data-round="${i}" aria-label="Пример ${i+1}" aria-pressed="${i===s.round}">${i+1}</button>`).join('')}</div>`;}
+function mapView(m,compact=false){
+ const end=m.near?330:940,src=m.origin==='我家'?'home':'p5';
+ return `<div class="map ${compact?'compact':''}" role="img" aria-label="${esc(m.label)} ${m.near?'близко':'далеко'} от ${esc(m.origin)}"><svg viewBox="0 0 1100 300" aria-hidden="true"><line x1="170" y1="207" x2="${end}" y2="207" stroke="#b3a4cc" stroke-width="8" stroke-dasharray="12 13"/><circle cx="160" cy="207" r="10" fill="#74608c"/><circle cx="${end}" cy="207" r="10" fill="#74608c"/><image href="${A[src]}" x="70" y="20" width="170" height="170"/><image href="${A[m.dest]}" x="${end-85}" y="20" width="170" height="170"/><text x="155" y="276">${m.origin}</text><text x="${end}" y="276">${m.label}</text></svg></div>`;
+}
+function twoOriginMap(){return `<div class="originmap" role="img" aria-label="Школа близко отсюда и далеко оттуда. Ресторан далеко отсюда и близко оттуда."><svg viewBox="0 0 1100 280" aria-hidden="true"><line x1="110" y1="192" x2="990" y2="192" stroke="#c0b4d2" stroke-width="7" stroke-dasharray="11 13"/><image href="${A.p5}" x="20" y="15" width="155" height="155"/><image href="${A.school}" x="190" y="20" width="165" height="145"/><image href="${A.restaurant}" x="750" y="20" width="165" height="145"/><circle cx="1000" cy="120" r="34" fill="#f3d48a"/><path d="M1000 153v39" stroke="#a87c25" stroke-width="5"/><text x="100" y="254" fill="#635281">这里</text><text x="275" y="254">学校</text><text x="832" y="254">饭店</text><text x="1000" y="254" fill="#976b20">那里</text></svg></div>`;}
+function render(){
+ const d=pages[index],s=states[index];selected=null;dragged=null;
+ $('#task').textContent=d.title;$('#counter').textContent=`${index+1} / ${pages.length}`;$('#previous').disabled=index===0;$('#next').disabled=index===pages.length-1;
+ $('#check').hidden=!['match','build'].includes(d.type);$('#reset').hidden=['verbs','ride','taxi','here'].includes(d.type);
+ let html='';
+ if(d.type==='match'){
+  const words=wordSets[d.set],byId=Object.fromEntries(words.map(w=>[w.id,w]));s.cols??=matchInit(words.map(w=>w.id));
+  html=`<div class="matching"><div class="match-grid" style="--rows:${words.length}">${Array.from({length:3},(_,c)=>`<div class="match-col">${s.cols[c].map((id,r)=>{let w=byId[id];return `<button class="mcard ${s.checked?(s.valid[r]?'correct':'incorrect'):''} ${c===0?'zh':c===1?'pinyin':'picture'}" draggable="true" data-col="${c}" data-row="${r}" aria-label="${c===0?esc(w.zh):c===1?esc(w.py):esc(w.alt)}">${c===0?w.zh:c===1?w.py:pic(w.pic,w.alt)}${s.checked?`<span class="mark">${s.valid[r]?'✓':'×'}</span>`:''}</button>`;}).join('')}</div>`).join('')}</div>${pic(d.set===0?'wait':'p5','','match-pose')}</div>${statusHTML(s)}`;
+ }else if(d.type==='build'){
+  const r=getRound(d,s),c=d.cases[s.round];html=`<div class="builder"><div class="prompt">${esc(c[0])}</div><div class="answer-row">${r.answer.map((id,i)=>`<button class="slot token ${r.checked?(r.ok?'correct':'incorrect'):''}" data-location="answer" data-token="${id??''}" data-position="${i}" ${id===null?'':'draggable="true"'} aria-label="${id===null?'Место '+(i+1):esc(r.parts[id])}">${id===null?`<span class="empty">${i+1}</span>`:r.parts[id]}</button>`).join('')}<span class="punctuation">。</span></div><div class="word-bank">${r.bank.map(id=>`<button class="token" draggable="true" data-location="bank" data-token="${id}">${r.parts[id]}</button>`).join('')}</div>${statusHTML(r)}${pic(d.pose,'','build-pose')}</div>${roundButtons(d,s)}`;
+ }else if(d.type==='way'){
+  html=`<div class="way-top"><div><div class="zh distance">${d.distance}</div><div class="zh question">${d.q}</div></div>${pic(d.pic,d.dest,'destination')}</div><div class="methods">${methods.map(([label,k],i)=>`<button class="method ${s.choice===i?'selected':''}" data-method="${i}" aria-pressed="${s.choice===i}">${pic(k,label)}<span class="zh">${label}</span></button>`).join('')}</div><div class="zh readout" aria-live="polite">${s.choice===undefined?`${d.who}<span class="line-blank"></span>去${d.dest}。`:`${d.who}${methods[s.choice][0]}去${d.dest}。`}</div>`;
+ }else if(d.type==='verbs'){
+  html=`<div class="three verbcards">${[['走','zǒu','идти пешком','p0','走路去学校。'],['坐','zuò','ехать на транспорте','metroRide','坐地铁去学校。'],['打','dǎ','взять такси','taxiCall','打车去学校。']].map(v=>`<div class="studycard"><div class="verb">${v[0]}</div><div class="pinyin">${v[1]}</div>${pic(v[3],v[2])}<div class="meaning">${v[2]}</div><div class="zh example">${v[4]}</div></div>`).join('')}</div>`;
+ }else if(d.type==='ride'){
+  html=`<div class="three ridecards"><div class="studycard"><div class="train" role="img" aria-label="Поезд">🚆</div><div class="zh big">火车</div><div class="pinyin">huǒchē</div><div class="meaning">поезд</div><div class="zh example">坐火车</div></div>${[['metro','地铁','dìtiě','метро'],['bus','公交车','gōngjiāochē','автобус']].map(v=>`<div class="studycard">${pic(v[0],v[3])}<div class="zh big">${v[1]}</div><div class="pinyin">${v[2]}</div><div class="meaning">${v[3]}</div><div class="zh example">坐${v[1]}</div></div>`).join('')}</div>`;
+ }else if(d.type==='taxi'){
+  html=`<div class="two taxi-cards"><div class="studycard">${pic('taxiCall','Взять такси')}<div class="zh big">打车</div><div class="meaning">взять такси</div><div class="zh example">我打车去学校。</div></div><div class="studycard">${pic('taxi','Ехать на такси')}<div class="zh big">坐出租车</div><div class="meaning">ехать на такси</div><div class="zh example">我坐出租车去学校。</div></div></div><p class="learning-note">打车 — устойчивое сочетание «взять такси».<br>坐出租车 тоже правильно: «ехать на такси».</p>`;
+ }else if(d.type==='verbquiz'){
+  const r=getRound(d,s),c=d.cases[s.round];html=`<div class="quiz"><div class="prompt">${c[0]}</div>${pic(c[4],c[0],'quiz-pose')}<div class="zh quiz-line">${c[1]}<span class="insert ${r.ok?'correct':''}">${r.answer??'___'}</span>${c[2]}</div><div class="choices">${['坐','打','走'].map(x=>`<button class="zh choice ${r.answer===x?'selected':''}" data-verb="${x}">${x}</button>`).join('')}</div>${statusHTML(r)}</div>${roundButtons(d,s)}`;
+ }else if(d.type==='here'){
+  html=`<div class="two phrasecards"><div><div class="zh big">离这里</div><div class="pinyin">lí zhèlǐ</div><div class="meaning">отсюда</div></div><div><div class="zh big">离那里</div><div class="pinyin">lí nàlǐ</div><div class="meaning">оттуда</div></div></div>${twoOriginMap()}`;
+ }else if(d.type==='origin'){
+  const r=getRound(d,s),c=d.cases[s.round];html=`${twoOriginMap()}<div class="zh centered-sentence">${c[0]}<span class="insert ${r.ok?'correct':''}">${r.answer??'______'}</span>${c[1]}。</div><div class="choices">${['离那里','离这里'].map(x=>`<button class="zh choice phrase ${r.answer===x?'selected':''}" data-origin="${x}">${x}</button>`).join('')}</div>${statusHTML(r)}${roundButtons(d,s)}`;
+ }else if(d.type==='map'){
+  const r=getRound(d,s),c=d.cases[s.round],options=d.full?['不近','很近','不远','很远']:['远','近'];html=`${mapView(c)}<div class="zh centered-sentence">${d.full?`${c.label}离${c.origin}远吗？`:`${c.label}离${c.origin}很<span class="insert ${r.ok?'correct':''}">${r.answer??'___'}</span>。`}</div>${d.full?`<div class="zh mini-readout" aria-live="polite">${r.answer??'______'}</div>`:''}<div class="choices">${options.map(x=>`<button class="zh choice ${r.answer===x?'selected':''}" draggable="true" data-distance="${x}">${x}</button>`).join('')}</div>${statusHTML(r)}${roundButtons(d,s)}`;
+ }
+ $('#content').innerHTML=html;$('#content').dataset.type=d.type;$('#content').scrollTop=0;
+ $('#content').querySelectorAll('[draggable="true"]').forEach(el=>el.draggable=false);
+}
+function moveToken(from,id,target,pos){const d=pages[index],s=states[index],r=getRound(d,s);r.feedback='';r.checked=false;
+ if(from==='bank'){let bi=r.bank.indexOf(id);if(bi<0)return;if(target==='answer'){const replaced=r.answer[pos];r.answer[pos]=id;r.bank.splice(bi,1);if(replaced!==null)r.bank.push(replaced);}}
+ else{let ai=r.answer.indexOf(id);if(ai<0)return;if(target==='bank'){r.answer[ai]=null;r.bank.push(id);}else{[r.answer[ai],r.answer[pos]]=[r.answer[pos],r.answer[ai]];}}
+ render();}
+function chooseAnswer(value,kind){const d=pages[index],s=states[index],r=getRound(d,s);r.answer=value;
+ const expected=kind==='verb'?d.cases[s.round][3]:kind==='origin'?d.cases[s.round][2]:d.full?(d.cases[s.round].near?['很近','不远']:['很远','不近']):d.cases[s.round].near?'近':'远';
+ r.ok=Array.isArray(expected)?expected.includes(value):expected===value;r.feedback=r.ok?'✓ Верно. Прочитай предложение.':'Попробуй ещё раз.';render();}
+$('#content').addEventListener('click',e=>{
+ if(Date.now()<dragClickUntil)return;const b=e.target.closest('button');if(!b)return;const d=pages[index],s=states[index];
+ if(b.dataset.col!==undefined){let c=+b.dataset.col,r=+b.dataset.row;if(selected&&selected.c===c&&selected.r!==r){[s.cols[c][selected.r],s.cols[c][r]]=[s.cols[c][r],s.cols[c][selected.r]];s.checked=false;s.feedback='';render();}else{selected={c,r};document.querySelectorAll('.mcard').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');}return;}
+ if(b.dataset.round!==undefined){s.round=+b.dataset.round;render();return;}
+ if(b.dataset.location){let r=getRound(d,s),id=+b.dataset.token;if(b.dataset.token==='')return;if(b.dataset.location==='bank'){let pos=r.answer.indexOf(null);if(pos>=0)moveToken('bank',id,'answer',pos);}else moveToken('answer',id,'bank');return;}
+ if(b.dataset.method!==undefined){s.choice=+b.dataset.method;render();return;}
+ if(b.dataset.verb)chooseAnswer(b.dataset.verb,'verb');
+ if(b.dataset.origin)chooseAnswer(b.dataset.origin,'origin');
+ if(b.dataset.distance)chooseAnswer(b.dataset.distance,'distance');
+});
+$('#content').addEventListener('dragstart',e=>{const b=e.target.closest('[draggable="true"]');if(!b)return;dragged={col:b.dataset.col,row:b.dataset.row,location:b.dataset.location,id:b.dataset.token,distance:b.dataset.distance};e.dataTransfer.setData('text/plain',JSON.stringify(dragged));e.dataTransfer.effectAllowed='move';});
+$('#content').addEventListener('dragover',e=>{if(e.target.closest('.mcard,.slot,.word-bank,.insert')){e.preventDefault();e.dataTransfer.dropEffect='move';}});
+$('#content').addEventListener('drop',e=>{e.preventDefault();let from;try{from=JSON.parse(e.dataTransfer.getData('text/plain'));}catch{return;}const target=e.target.closest('.mcard,.slot,.word-bank,.insert');if(!target)return;dragClickUntil=Date.now()+350;
+ if(from.col!==undefined&&target.dataset.col===from.col){const s=states[index],c=+from.col,a=+from.row,b=+target.dataset.row;[s.cols[c][a],s.cols[c][b]]=[s.cols[c][b],s.cols[c][a]];s.checked=false;s.feedback='';render();}
+ else if(from.location){if(target.classList.contains('slot'))moveToken(from.location,+from.id,'answer',+target.dataset.position);else if(target.classList.contains('word-bank'))moveToken(from.location,+from.id,'bank');}
+ else if(from.distance&&target.classList.contains('insert'))chooseAnswer(from.distance,'distance');
+});
+let pointerDrag=null;
+$('#content').addEventListener('pointerdown',e=>{
+ if(e.button!==0)return;
+ const b=e.target.closest('.mcard,.word-bank .token,.answer-row .token,[data-distance]');
+ if(!b||b.dataset.token==='')return;
+ pointerDrag={element:b,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,from:{col:b.dataset.col,row:b.dataset.row,location:b.dataset.location,id:b.dataset.token,distance:b.dataset.distance}};
+ b.setPointerCapture(e.pointerId);
+});
+$('#content').addEventListener('pointermove',e=>{
+ if(!pointerDrag||e.pointerId!==pointerDrag.id)return;
+ if(Math.hypot(e.clientX-pointerDrag.x,e.clientY-pointerDrag.y)>8){pointerDrag.moved=true;pointerDrag.element.classList.add('dragging');e.preventDefault();}
+});
+$('#content').addEventListener('pointercancel',()=>{pointerDrag?.element.classList.remove('dragging');pointerDrag=null;});
+$('#content').addEventListener('pointerup',e=>{
+ const pd=pointerDrag;pointerDrag=null;if(!pd||e.pointerId!==pd.id)return;
+ pd.element.classList.remove('dragging');if(!pd.moved)return;
+ e.preventDefault();dragClickUntil=Date.now()+350;
+ const from=pd.from,target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.mcard,.slot,.word-bank,.insert');if(!target)return;
+ if(from.col!==undefined&&target.dataset.col===from.col){const s=states[index],c=+from.col,a=+from.row,b=+target.dataset.row;[s.cols[c][a],s.cols[c][b]]=[s.cols[c][b],s.cols[c][a]];s.checked=false;s.feedback='';render();}
+ else if(from.location){if(target.classList.contains('slot'))moveToken(from.location,+from.id,'answer',+target.dataset.position);else if(target.classList.contains('word-bank'))moveToken(from.location,+from.id,'bank');}
+ else if(from.distance&&target.classList.contains('insert'))chooseAnswer(from.distance,'distance');
+});
+$('#check').onclick=()=>{const d=pages[index],s=states[index];
+ if(d.type==='match'){s.checked=true;s.valid=s.cols[0].map((id,r)=>s.cols[1][r]===id&&s.cols[2][r]===id);s.ok=s.valid.every(Boolean);s.feedback=s.ok?'✓ Все строки собраны. Прочитай слова.':'Проверь строки со знаком ×.';}
+ if(d.type==='build'){const r=getRound(d,s);r.checked=true;r.ok=r.answer.every((id,i)=>id===i);r.feedback=r.ok?'✓ Верно. Прочитай предложение.':r.answer.includes(null)?'Добавь все части предложения.':'Попробуй переставить части.';}
+ render();};
+function navigate(delta){index=Math.max(0,Math.min(pages.length-1,index+delta));render();}
+$('#previous').onclick=()=>navigate(-1);$('#next').onclick=()=>navigate(1);
+$('#reset').onclick=()=>{const d=pages[index],s=states[index];if(d.cases){let r=s.round??0;s.rounds??=[];s.rounds[r]=undefined;}else states[index]={};render();};
+$('#fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){selected=null;document.querySelectorAll('.selected').forEach(x=>x.classList.remove('selected'));}if(e.target.closest('button,input,select,textarea'))return;if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();navigate(1);}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();navigate(-1);}});
+document.body.style.backgrounvisitor5ge=`url("${A.bg}")`;
+render();
+</script></body></html>
+
+
+
+

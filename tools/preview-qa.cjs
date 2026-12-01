@@ -1,0 +1,51 @@
+/* Offline browser verification. Uses the locally bundled Playwright only. */
+const {chromium} = require('C:/Users/Пользователь/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const out=path.join(root,'preview'); fs.mkdirSync(out,{recursive:true});
+(async()=>{
+ const browser=await chromium.launch({headless:true,channel:'msedge'});
+ const page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
+ const errors=[], requests=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('request',r=>requests.push(r.url()));
+ const response=await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+ await page.evaluate(()=>window.maximAnimation.seek(0));
+ await page.screenshot({path:path.join(out,'desktop.png')});
+ await page.goto('http://127.0.0.1:8765/?clean',{waitUntil:'networkidle'});
+ await page.evaluate(()=>window.maximAnimation.seek(2400));
+ await page.screenshot({path:path.join(out,'desktop-scene.png')});
+ await page.evaluate(()=>window.maximAnimation.seek(0));
+ const start=await page.locator('#studio-scene').evaluate(el=>el.outerHTML);
+ await page.evaluate(()=>window.maximAnimation.seek(6000));
+ const end=await page.locator('#studio-scene').evaluate(el=>el.outerHTML);
+ const poses=await page.evaluate(()=>Array.from({length:121},(_,i)=>window.maximAnimation.seek(i*50)));
+ const lengthsValid=poses.every(p=>Math.abs(Math.hypot(p.elbow.x-p.shoulder.x,p.elbow.y-p.shoulder.y)-116)<1e-8 && Math.abs(Math.hypot(p.wrist.x-p.elbow.x,p.wrist.y-p.elbow.y)-109)<1e-8);
+ const sequence=[];
+ for(const t of [0,1500,3000,4500,4650,6000]) {
+  await page.evaluate(t=>window.maximAnimation.seek(t),t);
+  const image=path.join(out,`frame-${String(t).padStart(4,'0')}.png`);
+  await page.screenshot({path:image}); sequence.push(image);
+ }
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+ await page.evaluate(()=>window.maximAnimation.seek(0));
+ await page.screenshot({path:path.join(out,'mobile.png')});
+ const mobile=await page.evaluate(()=>({layout:window.maximAnimation.getState().layout, overflow:document.documentElement.scrollWidth>innerWidth}));
+ await page.goto('http://127.0.0.1:8765/?clean',{waitUntil:'networkidle'});
+ await page.screenshot({path:path.join(out,'mobile-scene.png')});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.reload({waitUntil:'networkidle'});
+ const reducedBefore=await page.locator('#studio-scene').evaluate(el=>el.outerHTML);
+ await page.waitForTimeout(200);
+ const reducedAfter=await page.locator('#studio-scene').evaluate(el=>el.outerHTML);
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto('file:///'+root.replaceAll('\\','/')+'/index.html',{waitUntil:'load'});
+ const fileWorks=await page.evaluate(()=>Boolean(window.maximAnimation && document.querySelector('#studio-scene')));
+ const report={httpStatus:response.status(),seamless:start===end,fixedBoneLengths:lengthsValid,checkedPoses:poses.length,mobile,reducedMotionStatic:reducedBefore===reducedAfter,fileWorks,externalRequests:requests.filter(u=>!u.startsWith('http://127.0.0.1:8765/')&&!u.startsWith('file:')),browserErrors:errors};
+ fs.writeFileSync(path.join(out,'qa-report.json'),JSON.stringify(report,null,2));
+ console.log(JSON.stringify(report,null,2));
+ await browser.close();
+ if(errors.length || report.externalRequests.length || !report.seamless || !lengthsValid || mobile.overflow || !report.reducedMotionStatic || !fileWorks) process.exitCode=1;
+})().catch(error=>{console.error(error);process.exit(1);});

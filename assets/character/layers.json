@@ -1,0 +1,36 @@
+{
+  "source": "портфолио/новый персонаж.png",
+  "sourceWidth": 1005,
+  "sourceHeight": 1565,
+  "method": "Deterministic local alpha masks; original RGB retained; no generated/redrawn pixels.",
+  "layers": {
+    "upper": {
+      "file": "assets/character/approved-upper.png",
+      "left": 125,
+      "top": 115,
+      "width": 804,
+      "height": 728
+    },
+    "leftLeg": {
+      "file": "assets/character/approved-left-leg.png",
+      "left": 191,
+      "top": 1177,
+      "width": 172,
+      "height": 350
+    },
+    "rightLeg": {
+      "file": "assets/character/approved-right-leg.png",
+      "left": 414,
+      "top": 1177,
+      "width": 242,
+      "height": 311
+    },
+    "writingHand": {
+      "file": "assets/character/approved-writing-hand.png",
+      "left": 774,
+      "top": 517,
+      "width": 155,
+      "height": 326
+    }
+  }
+}
