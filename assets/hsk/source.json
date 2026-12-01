@@ -30,5 +30,37 @@
       1024,
       496
     ]
+  },
+  "textFrame": {
+    "crop": [
+      60,
+      176,
+      1025,
+      493
+    ],
+    "blankCentreCrop": [
+      230,
+      194,
+      930,
+      234
+    ],
+    "blankCentrePlacement": [
+      48,
+      8,
+      955,
+      299
+    ],
+    "tint": [
+      243,
+      231,
+      203
+    ],
+    "borderSlices": [
+      22,
+      10,
+      18,
+      48
+    ],
+    "purpose": "Nine-slice background fitted around live text and lesson files"
   }
 }

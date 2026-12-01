@@ -152,3 +152,9 @@ window.maximSite = {
     }
   }
 };
+Object.assign(window.maximSite.translations.ru.ui, {
+  waveStop:'Отключить волну текста',waveStart:'Включить волну текста',waveReduced:'Статичный текст по настройкам устройства',fontCredit:'Wayward: Валерия Шумова, Школа дизайна НИУ ВШЭ, 2025.'
+});
+Object.assign(window.maximSite.translations.zh.ui, {
+  waveStop:'关闭文字动效',waveStart:'开启文字动效',waveReduced:'已根据设备设置关闭文字动效',fontCredit:'Wayward: Valeriya Shumova, HSE Art and Design School, 2025.'
+});

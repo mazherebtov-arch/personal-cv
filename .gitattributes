@@ -14,5 +14,6 @@
 *.webp binary
 *.woff2 binary
 *.ttf binary
+*.otf binary
 *.bin binary
 *.mp4 binary

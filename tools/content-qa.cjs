@@ -44,7 +44,7 @@ const assert=(name,value)=>{report.checks[name]=Boolean(value);if(!value)console
       for(const summary of await page.locator('#lessons-window summary').all())await summary.click();
      }
      await page.evaluate(()=>document.fonts.ready);
-     await page.evaluate(async()=>{await new Promise(requestAnimationFrame);window.ScrambleText?.settle();});
+     await page.evaluate(async()=>{await new Promise(requestAnimationFrame);window.WeightWave?.setPaused(true);});
      const state=await page.locator(`#${id}-window`).evaluate(d=>{
       const rect=d.getBoundingClientRect(),content=d.querySelector('.window-content'),text=content.innerText;
       const clipped=[...content.querySelectorAll('p,h1,h2,h3,li,summary,a')].filter(e=>e.getClientRects().length&&e.scrollWidth>e.clientWidth+2).map(e=>({tag:e.tagName,text:e.textContent.slice(0,55),scroll:e.scrollWidth,width:e.clientWidth}));
@@ -54,10 +54,10 @@ const assert=(name,value)=>{report.checks[name]=Boolean(value);if(!value)console
      if((size.width===1440||size.width===390)&&size.height!==390){
       const name=`${language}-${id}-${size.width}`;
       await page.locator(`#${id}-window`).evaluate(d=>d.scrollTop=0);
-      await page.evaluate(async()=>{await new Promise(requestAnimationFrame);window.ScrambleText?.settle();});
+      await page.evaluate(async()=>{await new Promise(requestAnimationFrame);window.WeightWave?.setPaused(true);});
       await page.screenshot({path:path.join(out,name+'-top.png'),animations:'disabled'});
       await page.locator(`#${id}-window`).evaluate(d=>d.scrollTop=d.scrollHeight);
-      await page.evaluate(async()=>{await new Promise(requestAnimationFrame);window.ScrambleText?.settle();});
+      await page.evaluate(async()=>{await new Promise(requestAnimationFrame);window.WeightWave?.setPaused(true);});
       await page.screenshot({path:path.join(out,name+'-bottom.png'),animations:'disabled'});
      }
      await page.keyboard.press('Escape');await page.locator(`#${id}-window`).waitFor({state:'hidden'});
