@@ -1,0 +1,56 @@
+# Publish only the existing website entry points and resource directories.
+# Everything else at the root (Git, tooling, documentation, caches) stays private.
+/*
+!/index.html
+!/style.css
+!/content.js
+!/interface.js
+!/animation.js
+!/weight-wave.js
+!/assets/
+!/examples/
+
+# Never serve deployment configuration, including this ignore file itself.
+/.assetsignore
+/wrangler.json
+/wrangler.jsonc
+/wrangler.toml
+
+# Internal asset preparation metadata; preserve the images and font licenses.
+/assets/character/layers.json
+/assets/character/replacement-baseline.json
+/assets/character/*.prompt.txt
+/assets/fonts/sources.json
+/assets/hsk/source.json
+
+# Also protect against development files added inside public resource trees.
+**/.git/
+**/.github/
+**/.gitlab/
+**/.idea/
+**/.vscode/
+**/.wrangler/
+**/node_modules/
+**/__pycache__/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.npmrc
+.netrc
+credentials*.json
+secrets*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.map
+*.log
+*.tmp
+*.bak
+*.pyc
+.DS_Store
+Thumbs.db
+Desktop.ini
+desktop.ini
