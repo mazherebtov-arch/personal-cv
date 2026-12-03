@@ -55,16 +55,13 @@
       const dialog = document.getElementById(id + '-window');
       const scroll = dialog.scrollTop;
       const expanded = [...dialog.querySelectorAll('details[open]')].map(node => node.dataset.course);
-      window.WeightWave?.release(dialog);
       dialog.removeAttribute('aria-label');
       dialog.setAttribute('aria-labelledby', id + '-heading');
       dialog.querySelector('.window-content').innerHTML = header(id, translations[id]) + renderers[id](translations[id]);
       if(id==='lessons')dialog.querySelector('.learning-process').insertAdjacentHTML('beforebegin',examples());
-      if(id==='about')dialog.querySelector('.window-content').insertAdjacentHTML('beforeend',`<p class="font-credit">${text('fontCredit')} <a href="assets/fonts/wayward-license.txt" target="_blank" rel="noopener">CC BY-ND 4.0</a></p>`);
       for (const course of expanded) dialog.querySelector(`[data-course="${course}"]`)?.setAttribute('open', '');
       dialog.querySelector('.window-close').setAttribute('aria-label', text('close'));
       dialog.scrollTop = scroll;
-      if(dialog.open)window.WeightWave?.reveal(dialog,language);
     }
   }
   function labels() {
@@ -78,6 +75,15 @@
     for (const link of document.querySelectorAll('.dock-item')) {
       link.setAttribute('aria-label', `${text(link.dataset.section)}; ${text('movable')}`);
       link.title = text(link.dataset.section);
+      link.setAttribute('aria-haspopup', 'dialog');
+      let label = link.querySelector('.dock-label');
+      if (!label) {
+        label = document.createElement('span');
+        label.className = 'dock-label';
+        label.setAttribute('aria-hidden', 'true');
+        link.querySelector('.dock-icon').append(label);
+      }
+      label.textContent = text(link.dataset.section);
     }
     set('.paper-litter', 'aria-label', text('litter'));
     set('.paper-scrap', 'aria-label', text('scrap'));
@@ -94,14 +100,6 @@
     document.getElementById('scene-title').textContent = text('sceneTitle');
     document.getElementById('scene-description').textContent = text('sceneDescription');
     syncMotionButton();
-    syncWaveButtons();
-  }
-  function syncWaveButtons(){
-    const state=window.WeightWave?.getState();if(!state)return;
-    for(const button of document.querySelectorAll('[data-wave-toggle]')){
-      const label=text(state.reduced?'waveReduced':state.paused?'waveStart':'waveStop');
-      button.setAttribute('aria-label',label);button.title=label;button.setAttribute('aria-pressed',String(state.paused||state.reduced));button.disabled=state.reduced;
-    }
   }
   function syncMotionButton() {
     const source = document.getElementById('toggle-motion');
@@ -121,27 +119,12 @@
     try { localStorage.setItem('maxim-language', language); } catch {}
     renderWindows(); labels();
   }
-  const opening = new WeakMap();
-  const closing = new WeakSet();
   function open(dialog) {
     document.body.classList.add('window-open');
     dialog.scrollTop = 0;
-    window.WeightWave?.reveal(dialog,language);
-    if (motion.matches) return;
-    opening.get(dialog)?.cancel();
-    opening.set(dialog, dialog.animate([{opacity: .25, transform:'translateY(12px) scale(.99)'},{opacity:1,transform:'none'}], {duration:260,easing:'cubic-bezier(.16,1,.3,1)'}));
   }
-  async function close(dialog) {
-    if (!dialog.open || closing.has(dialog)) return;
-    closing.add(dialog);
-    window.WeightWave?.release(dialog);
-    opening.get(dialog)?.cancel();
-    if (!motion.matches) {
-      const effect = dialog.animate([{opacity:1,transform:'none'},{opacity:.2,transform:'translateY(7px) scale(.995)'}], {duration:150,easing:'cubic-bezier(.4,0,1,1)'});
-      try { await effect.finished; } catch {}
-    }
-    dialog.close();
-    closing.delete(dialog);
+  function close(dialog) {
+    if (dialog.open) dialog.close();
   }
   const controls = document.createElement('div');
   controls.className = 'room-controls';
@@ -151,11 +134,6 @@
     const host = document.createElement('div');
     host.innerHTML = languageButtons();
     dialog.querySelector('.window-bar').prepend(host.firstElementChild);
-    const actions=document.createElement('div');actions.className='window-actions';
-    const wave=document.createElement('button');wave.type='button';wave.className='window-wave';wave.dataset.waveToggle='';
-    wave.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path class="wave-pause-icon" d="M7 5v10M13 5v10"/><path class="wave-play-icon" d="m7 4 9 6-9 6Z"/></svg>';
-    wave.addEventListener('click',()=>window.WeightWave?.setPaused(!window.WeightWave.getState().paused));
-    actions.append(wave,dialog.querySelector('.window-close'));dialog.querySelector('.window-bar').append(actions);
     dialog.querySelector('.window-close').setAttribute('autofocus', '');
     dialog.addEventListener('keydown', event => {
       if (event.key !== 'Tab') return;
@@ -175,7 +153,6 @@
     if (button) setLanguage(button.dataset.language);
   });
   document.getElementById('visitor-motion').addEventListener('click', () => document.getElementById('toggle-motion').click());
-  window.addEventListener('weightwavechange',syncWaveButtons);
   new MutationObserver(syncMotionButton).observe(document.getElementById('toggle-motion'), {attributes:true,attributeFilter:['aria-pressed','disabled']});
   window.maximInterface = {open, close, text, getLanguage: () => language};
   renderWindows(); labels();
