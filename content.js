@@ -158,3 +158,14 @@ Object.assign(window.maximSite.translations.ru.ui, {
 Object.assign(window.maximSite.translations.zh.ui, {
   waveStop:'关闭文字动效',waveStart:'开启文字动效',waveReduced:'已根据设备设置关闭文字动效',fontCredit:'Wayward: Valeriya Shumova, HSE Art and Design School, 2025.'
 });
+
+Object.assign(window.maximSite.translations.ru.ui, {students:'Для учеников'});
+Object.assign(window.maximSite.translations.zh.ui, {students:'学习资料'});
+window.maximSite.translations.ru.students = {
+  title:'Материалы для учеников', intro:'Откройте свой тренажёр.',
+  items:[{id:'lesha',label:'Тренажёр для Лёши'},{id:'andrey',label:'Тренажёр для Андрея'}]
+};
+window.maximSite.translations.zh.students = {
+  title:'学生学习资料', intro:'打开自己的练习。',
+  items:[{id:'lesha',label:'给廖沙的练习'},{id:'andrey',label:'给安德烈的练习'}]
+};

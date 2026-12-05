@@ -649,3 +649,14 @@ html[lang=zh] .studio-window .window-content p,html[lang=zh] .studio-window .win
  .studio-window .example-register>li { grid-template-columns:minmax(0,1fr); }
  .studio-window .example-preview,.studio-window .example-description { grid-column:1; }
 }
+
+.dock-item[data-section=progress] .dock-icon>svg:not(.paper-creases),
+.dock-item[data-section=students] .dock-icon>svg:not(.paper-creases) { width:53px; }
+.student-materials { margin:0; padding:0; list-style:none; }
+.student-materials>li { position:relative; }
+.student-materials>li+li { margin-top:12px; padding-top:12px; }
+.student-materials>li+li::before { content:''; position:absolute; inset:-6px 0 auto; height:12px; background:url('assets/brush-divider.svg') center/100% 100% no-repeat; pointer-events:none; }
+.student-trainer { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:76px; padding:12px 0; color:var(--window-red); font-size:25px; font-weight:700; text-decoration:none; }
+.student-trainer:hover { color:#63241e; }
+.student-trainer .content-icon { width:27px; height:27px; }
+@media(max-width:800px) { .student-trainer { font-size:22px; gap:12px; } }

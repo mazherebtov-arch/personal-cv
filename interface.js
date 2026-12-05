@@ -1,8 +1,8 @@
 'use strict';
 (() => {
   const site = window.maximSite;
-  const ids = ['about', 'lessons', 'prices', 'progress'];
-  const words = {about: '关于我', lessons: '课程', prices: '价格', progress: '进步'};
+  const ids = ['about', 'lessons', 'prices', 'progress', 'students'];
+  const words = {about: '关于我', lessons: '课程', prices: '价格', progress: '进步', students: '资料'};
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let language = 'ru';
   try { if (localStorage.getItem('maxim-language') === 'zh') language = 'zh'; } catch {}
@@ -44,7 +44,10 @@
   function renderAbout(s) {
     return `<section class="teacher-intro"><h2>${escape(s.name)}<span lang="zh-Hans" aria-hidden="true">中文</span></h2><div><p class="teacher-greeting">${escape(s.intro)}</p><p>${escape(s.body)}</p></div></section><section class="education"><h2>${escape(s.educationTitle)}</h2><div class="note-grid education-grid">${s.education.map(school => `<article class="paper-note education-note"><div class="education-year">${icon('book')}<time datetime="${school.year}">${school.year}</time></div><h3>${escape(school.name)}</h3><p>${escape(school.subject)}</p></article>`).join('')}</div></section><section class="teaching-approach"><h2>${escape(s.approachTitle)}</h2>${s.approach.map(p => `<p>${escape(p)}</p>`).join('')}<h3>${escape(s.toolsTitle)}</h3>${list(s.tools)}<p>${escape(s.end)}</p></section><section class="principle-note"><h2>${escape(s.principleTitle)}</h2><p class="principle">${escape(s.principle)}</p><p>${escape(s.goal)}</p></section>${contact(true)}`;
   }
-  const renderers = {about: renderAbout, lessons: renderLessons, prices: renderPrices, progress: renderProgress};
+  function renderStudents(s) {
+    return `<ul class="student-materials" role="list">${s.items.map(item => `<li><a class="student-trainer" href="students/${item.id}/" target="_blank" rel="noopener"><span>${escape(item.label)}</span>${icon('arrow')}</a></li>`).join('')}</ul>`;
+  }
+  const renderers = {about: renderAbout, lessons: renderLessons, prices: renderPrices, progress: renderProgress, students: renderStudents};
   function examples(){
     const copy=window.maximExamples.copy[language];
     return `<section class="lesson-examples" aria-labelledby="examples-heading"><h2 id="examples-heading">${escape(copy.heading)}</h2><p>${escape(copy.note)}</p><ol class="example-register">${window.maximExamples.items.map((item,i)=>`<li><span class="specimen-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><a class="example-preview" href="examples/viewer.html?lesson=${item.id}&lang=${language}" target="_blank" rel="noopener"><img loading="lazy" src="examples/${item.id}/cover.webp" alt="${escape(item.title[language])}" width="200" height="120"></a><div class="example-description"><span class="example-level">${escape(item.level)}</span><h3>${escape(item.title[language])}</h3><p>${escape(item.description[language])}</p><div class="example-actions"><a href="examples/viewer.html?lesson=${item.id}&lang=${language}" target="_blank" rel="noopener">${escape(copy.lesson)}${icon('arrow')}</a><a href="examples/viewer.html?lesson=${item.id}&mode=homework&lang=${language}" target="_blank" rel="noopener">${escape(copy.homework)}${icon('arrow')}</a></div></div></li>`).join('')}</ol></section>`;

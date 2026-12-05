@@ -313,8 +313,8 @@
     const papers=movable.filter(n=>n.dataset.draggable!=='tree'),top=floorTop(),room=workspace.getBoundingClientRect();
     papers.forEach((node,i)=>{
       if(paperEffects.has(node))return;
-      const stored=objectPositions[objectKey(node)],xs=isMobile||room.width<1100?[.18,.395,.615,.82,.22,.68,.88]:[.395,.445,.495,.535,.33,.66,.385];
-      const bottoms=isMobile?[67,47,65,47,124,125,148]:[64,47,65,47,35,35,113];
+      const stored=objectPositions[objectKey(node)],xs=isMobile||room.width<1100?[.18,.395,.615,.82,.50,.22,.68,.88]:[.395,.445,.495,.535,.585,.33,.66,.385];
+      const bottoms=isMobile?[67,47,65,47,128,124,125,148]:[64,47,65,47,65,35,35,113];
       positionPaper(node,stored?stored.x*room.width:xs[i]*room.width,stored?top+stored.y*(room.height-top):room.height-bottoms[i],false);
     });
     const node=byId('floor-plant'),stored=objectPositions[objectKey(node)];

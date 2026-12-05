@@ -9,6 +9,7 @@
 !/weight-wave.js
 !/assets/
 !/examples/
+!/students/
 
 # Never serve deployment configuration, including this ignore file itself.
 /.assetsignore
