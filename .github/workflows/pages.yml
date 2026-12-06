@@ -41,7 +41,8 @@ jobs:
           public = (tracked() - ignored) | {".nojekyll"}
           required = {"index.html", "style.css", "content.js", "interface.js",
                       "animation.js", "students/andrey/index.html",
-                      "students/lesha/index.html", "students/lesha/dictionary.pdf"}
+                      "students/lesha/index.html", "students/lesha/dictionary.pdf",
+                      "students/kirill/index.html"}
           assert required <= public, "A required website file was excluded"
 
           destination = Path("_site")
