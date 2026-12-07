@@ -163,9 +163,9 @@ Object.assign(window.maximSite.translations.ru.ui, {students:'Для учени�
 Object.assign(window.maximSite.translations.zh.ui, {students:'学习资料'});
 window.maximSite.translations.ru.students = {
   title:'Материалы для учеников', intro:'Откройте свой тренажёр.',
-  items:[{id:'lesha',label:'Тренажёр для Лёши'},{id:'andrey',label:'Тренажёр для Андрея'},{id:'kirill',label:'Тренажёр для Кирилла'}]
+  items:[{id:'lesha',label:'Тренажёр для Лёши'},{id:'andrey',label:'Тренажёр для Андрея'},{id:'kirill',label:'Тренажёр для Кирилла'},{id:'dima',label:'Тренажёр для Димы'}]
 };
 window.maximSite.translations.zh.students = {
   title:'学生学习资料', intro:'打开自己的练习。',
-  items:[{id:'lesha',label:'给廖沙的练习'},{id:'andrey',label:'给安德烈的练习'},{id:'kirill',label:'给 Кирилл 的练习'}]
+  items:[{id:'lesha',label:'给廖沙的练习'},{id:'andrey',label:'给安德烈的练习'},{id:'kirill',label:'给 Кирилл 的练习'},{id:'dima',label:'给 Дима 的练习'}]
 };
