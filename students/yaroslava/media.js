@@ -1,0 +1,1 @@
+window.TRAINER_MEDIA={"intro": "assets/intro.webp", "scenes": "assets/scenes.webp", "background": "assets/background.webp", "icons": "assets/icons.svg", "blue": "assets/blue.svg", "gold": "assets/gold.svg", "ivory": "assets/ivory.svg"};
