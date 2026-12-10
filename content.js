@@ -163,9 +163,9 @@ Object.assign(window.maximSite.translations.ru.ui, {students:'Для учени�
 Object.assign(window.maximSite.translations.zh.ui, {students:'学习资料'});
 window.maximSite.translations.ru.students = {
   title:'Материалы для учеников', intro:'Откройте свой тренажёр.',
-  items:[{id:'lesha',label:'Тренажёр для Лёши'},{id:'andrey',label:'Тренажёр для Андрея'},{id:'kirill',label:'Тренажёр для Кирилла'},{id:'dima',label:'Тренажёр для Димы'},{id:'vasilisa',label:'Тренажёр для Василисы'},{id:'artem',label:'Тренажер для Артёма'},{id:'anna',label:'Тренажер для Ани'},{id:'polina',label:'Тренажер для Полины'},{id:'yaroslava',label:'Тренажёр для Ярославы'}]
+  items:[{id:'lesha',label:'Тренажёр для Лёши'},{id:'andrey',label:'Тренажёр для Андрея'},{id:'kirill',label:'Тренажёр для Кирилла'},{id:'dima',label:'Тренажёр для Димы'},{id:'vasilisa',label:'Тренажёр для Василисы'},{id:'artem',label:'Тренажер для Артёма'},{id:'anna',label:'Тренажер для Ани'},{id:'polina',label:'Тренажер для Полины'},{id:'yaroslava',label:'Тренажёр для Ярославы'},{id:'sasha',label:'Тренажёр для Саши'}]
 };
 window.maximSite.translations.zh.students = {
   title:'学生学习资料', intro:'打开自己的练习。',
-  items:[{id:'lesha',label:'给廖沙的练习'},{id:'andrey',label:'给安德烈的练习'},{id:'kirill',label:'给 Кирилл 的练习'},{id:'dima',label:'给 Дима 的练习'},{id:'vasilisa',label:'给 Василиса 的练习'},{id:'artem',label:'给 Артём 的练习'},{id:'anna',label:'给安娜的练习'},{id:'polina',label:'给波琳娜的练习'},{id:'yaroslava',label:'给雅罗斯拉娃的练习'}]
+  items:[{id:'lesha',label:'给廖沙的练习'},{id:'andrey',label:'给安德烈的练习'},{id:'kirill',label:'给 Кирилл 的练习'},{id:'dima',label:'给 Дима 的练习'},{id:'vasilisa',label:'给 Василиса 的练习'},{id:'artem',label:'给 Артём 的练习'},{id:'anna',label:'给安娜的练习'},{id:'polina',label:'给波琳娜的练习'},{id:'yaroslava',label:'给雅罗斯拉娃的练习'},{id:'sasha',label:'给萨沙的练习'}]
 };

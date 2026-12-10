@@ -1,0 +1,1 @@
+window.TRAINER_MEDIA={"intro":"assets/intro.png","scenes":"assets/scenes.png","background":"assets/background.jpg","icons":"assets/icons.svg","blue":"assets/blue.svg","gold":"assets/gold.svg","ivory":"assets/ivory.svg"};
