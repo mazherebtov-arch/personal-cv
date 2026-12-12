@@ -178,8 +178,9 @@ drawHideBuilder=function(){BUILDER_BEFORE13();bind('hideCheck',async()=>{if(busy
 const ACTION_SETUP_BEFORE13=setupAction21;setupAction21=function(i){ACTION_SETUP_BEFORE13(i);if(i===4)hidePose13({ref:4,loc:'左边',x:62,y:83},0);if(i===6){$('furnitureFront13')?.remove();place(0,23,91)}};
 const ACTION_PLAY_BEFORE13=playAction21;playAction21=async function(i){if(i!==4&&i!==6)return ACTION_PLAY_BEFORE13(i);if(busy)return;setBusy(true);setupAction21(i);if(i===4){await walk(1,49,92,1500);await delay(700);$('furnitureFront13')?.remove();await walk(0,54,94,1100);happy(0);happy(1)}else{await walk(0,47,88,1500);hidePose13({ref:0,loc:'下面',x:47,y:88},0)}await delay(1000);setBusy(false)};
 const CHASE_BEFORE13=chase21View;chase21View=function(){CHASE_BEFORE13();if(S.l21.chase%7===2){$('monya').style.opacity=1;placeToy(68,80,3);furnitureFront13(4)}};
-const COMIC_BEFORE13=comic21View;comic21View=function(){COMIC_BEFORE13();if(S.l21.comic%6===4){drawRoom();hidePose13({ref:4,loc:'左边',x:62,y:83},0)}};
-CHASE21[2].text='Моня выглядывает из-за дивана. Пора его искать.';COMIC21[4].caption='Лилу прячется за диваном. Кролик ищет её.';
+const COMIC_BEFORE13=comic21View;comic21View=function(){COMIC_BEFORE13();if(S.l21.comic%6===4){$('stageBg').style.backgroundImage='url('+A.rooms[2]+')';drawRoom();hidePose13({ref:4,loc:'左边',x:62,y:83},0)}};
+CHASE21[2].text='Моня выглядывает из-за дивана. Пора его искать.';COMIC21[4].caption='Лилу прячется за диваном у кролика. Он ищет её.';
+const MINI_BASE13=miniCard21;miniCard21=function(i){let html=MINI_BASE13(i);return i===4?html.replace(A.outdoors[0],A.rooms[2]):html};
 const FIND_BEFORE13=find21View;find21View=function(){FIND_BEFORE13();let e=findCase21();if(e.target!=='char')return;hidePose13({ref:4,loc:'左边',x:62,y:83},e.hider);let b=document.querySelector('[data-find21="char"]'),old=b.onclick;b.onclick=async()=>{if(busy)return;await old();if(!$('hero'+e.hider))return;setBusy(true);$('furnitureFront13')?.remove();$('hero'+e.hider).classList.remove('peeking13');await walk(e.hider,54,94,1200);happy(e.hider);setBusy(false)}};
 
 /* Two-player memory: words are paired with translation or pinyin. */
