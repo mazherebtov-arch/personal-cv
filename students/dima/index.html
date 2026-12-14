@@ -72,6 +72,14 @@
 #v9{max-width:1080px;margin:auto}.tabs9,.transport,.caption9{display:flex;align-items:center;justify-content:center;gap:6px}.tabs9{background:#e8f6ffb8;padding:5px;border-radius:20px;margin:20px auto 26px;width:fit-content}.tabs9 button,.transport button,.transport select,.caption9 button{border:0;background:transparent;color:var(--deep);font:inherit;border-radius:15px;min-height:44px;padding:8px 18px}.tabs9 button[aria-pressed=true]{color:white;background:var(--deep)}.tabs9 b{font-weight:500}.cinema{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start}.screen,.script9{min-width:0}#movie9{display:block;width:100%;aspect-ratio:16/9;background:#123955;border-radius:20px;box-shadow:0 12px 30px #153d582a}.transport{margin:12px auto;justify-content:space-between}.transport button,.transport select{background:#f4fbffcf;display:flex;gap:8px;align-items:center;justify-content:center;padding:8px 14px}.transport svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#meaning9 details{background:#f3fbffb8;border-radius:16px;padding:14px 18px}#meaning9 summary{cursor:pointer}#meaning9 p{margin-top:8px}.script9{padding:10px 8px;overflow:hidden}.caption9{justify-content:space-between;padding:0 10px 6px;font-weight:600}.caption9 button,.stamp{font-variant-numeric:tabular-nums;font-size:15px}.rows9{max-height:clamp(320px,47vh,530px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}.rows9 article{display:grid;grid-template-columns:50px 1fr;align-items:start;padding:13px 6px;border-radius:14px;font:21px/1.76 Han,Boya,sans-serif}.rows9 article.current{background:#c9e8f9;color:#073f63;box-shadow:inset 0 0 0 1px #91bfd9}.stamp,.lex{background:transparent;border:0;padding:0}.stamp{font-family:Boya,sans-serif;color:#285976;min-height:38px}.lex{border-radius:6px}.lex:hover,.lex:focus-visible{background:var(--deep);color:white}.rows9 article>div{overflow-wrap:anywhere}.rows9 .lex{display:inline;white-space:normal}#definition{width:min(420px,92vw);border:0;border-radius:26px;padding:30px 24px 24px;background:#f3faff;color:var(--ink);text-align:center;box-shadow:0 24px 70px #12395540;font-family:Boya,Han,sans-serif}#definition::backdrop{background:#092d49aa;backdrop-filter:blur(4px)}#definition h2{font-size:42px}#definition .pron{font-size:22px;color:#18638f;margin:6px 0 12px}#definition h3{font-size:20px}#definition .quiet,#definition .primary{width:100%;margin-top:8px}#definition .quiet{background:#d7edf9}#definition [data-v=close]{position:absolute;top:8px;right:8px;border:0;background:none;font-size:26px;width:44px;height:44px}.context9{margin:20px 0 12px;padding:16px;border-radius:16px;background:#e4f2fb;font-size:21px}.context9 strong{color:#046396}.context9 p{margin-top:8px;font-size:16px}.exercise9,.empty9{max-width:800px;text-align:center;margin:auto}.exercise9 h3{margin:22px auto}.exercise9 .counter{font-size:17px}.empty9{padding:28px}.empty9 p{margin:14px 0 22px}.exercise9 .word{overflow-wrap:anywhere}.dock:has([data-section="4"]){grid-template-columns:repeat(5,minmax(0,1fr))}.dock:has([data-section="4"]) button{padding:0 1px}
 @media(max-width:800px){.cinema{display:flex;flex-direction:column;gap:10px}.screen,.script9{width:100%}.tabs9{width:100%;gap:1px;margin:12px auto}.tabs9 button{font-size:clamp(12px,3.55vw,16px);padding:4px;flex:auto;white-space:nowrap}.transport button,.transport select{padding:6px 9px;font-size:15px}.rows9{max-height:31svh}.rows9 article{font-size:19px}.dock:has([data-section="4"]) button{font-size:clamp(10px,2.85vw,14px)}.transport{margin:7px auto}#meaning9 details{padding:9px 14px}.caption9{padding-bottom:0}.script9{padding:4px 6px}.app:has(#v9){padding-top:12px}.app:has(#v9) .top{margin-bottom:4px}#v9>h2{font-size:23px}}
 .phone-view .cinema{display:block}.phone-view .tabs9 button{padding:4px;font-size:13px}.phone-view .script9{margin-top:14px}.phone-view .dock:has([data-section="4"]) button{font-size:11px}
+
+.caption9 button{padding:4px 6px}
+.caption9 [data-pinyin9]{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+[data-pinyin9]::after{content:"";width:38px;height:22px;border-radius:20px;background:radial-gradient(circle at 11px 50%,white 8px,transparent 9px) #7995ab}
+[data-pinyin9][aria-checked=true]::after{background:radial-gradient(circle at 27px 50%,white 8px,transparent 9px) #086493}
+.rows9[data-reading=true] .lex{display:inline-block;vertical-align:baseline;white-space:nowrap;line-height:1.35;padding:3px 4px}
+.rows9[data-reading=true] .lex::before{display:block;content:attr(data-py);font:500 15px/1.35 "Segoe UI",sans-serif;color:#185980}
+.rows9[data-reading=true] .lex:is(:hover,:focus-visible)::before{color:white}
 .menu-card[data-section="4"] .symbol{width:auto;min-width:64px;white-space:nowrap}.rows9 article>div{line-break:strict;text-wrap:pretty}</style></head>
 <body><a class="skip" href="#content">К заданию</a><main class="app" id="content" tabindex="-1"></main><nav class="dock" aria-label="Выбор урока" id="dock"></nav><button class="mode-button" id="mode" aria-label="Показать вид для телефона" title="Вид для телефона"></button><div class="feedback" id="feedback" role="status" aria-live="polite"></div>
 <script>
@@ -5390,7 +5398,7 @@ root.addEventListener('click',e=>{
  if(a.rule9){if(a.rule9==='next'&&++ri9===rowsCore.length)return videoHub(4);if(a.rule9==='prev')ri9--;rule9(a.rule9!=='resetTask')}
 })
 
-function keep(){try{localStorage.setItem(key9,JSON.stringify({words:[...mine],muted:[...muted9],time:stash.time||0}))}catch{}}
+function keep(){try{localStorage.setItem(key9,JSON.stringify({words:[...mine],muted:[...muted9],pinyin:!!stash.pinyin,time:stash.time||0}))}catch{}}
 const qa=[
 ['她去超市做什么？','她|去|买菜','Она идёт за продуктами.'],['她买什么水果？','她|买|苹果|和|香蕉','Она покупает яблоки и бананы.'],
 ['她为什么去超市？','她|想|买|一些|食材','Она хочет купить ингредиенты.'],
@@ -5418,7 +5426,7 @@ function videoHub(m=0){
 const box9=()=>document.querySelector('#work9'),clock9=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 function watch9(){
  active=-1
- box9().innerHTML='<div class="cinema"><div class="screen"><video id="movie9" controls playsinline preload="auto" src="supermarket.mp4"></video><div class="transport"><button data-v="before" aria-label="Предыдущая реплика">'+svg('back')+'</button><button data-v="again">'+svg('reset')+'Повторить</button><button data-v="after" aria-label="Следующая реплика">'+svg('arrow')+'</button><select aria-label="Скорость видео">'+[.65,.8,1,1.25].map(x=>'<option '+(x===1?'selected':'')+' value="'+x+'">'+x+'×</option>').join('')+'</select></div><div id="meaning9"></div></div><div class="script9 frame"><div class="caption9"><span>字幕</span><button data-v="track"></button></div><div class="rows9">'+cues.map(([t,ws,r],i)=>'<article data-row="'+i+'"><button class="stamp" data-seek="'+i+'">'+clock9(t)+'</button><div lang="zh">'+ws.map(w=>dict[w]?'<button class="lex" data-lex="'+w+'">'+w+'</button>':esc(w)).join('')+'</div></article>').join('')+'</div></div></div><dialog id="definition"></dialog>'
+ box9().innerHTML='<div class="cinema"><div class="screen"><video id="movie9" controls playsinline preload="auto" src="supermarket.mp4"></video><div class="transport"><button data-v="before" aria-label="Предыдущая реплика">'+svg('back')+'</button><button data-v="again">'+svg('reset')+'Повторить</button><button data-v="after" aria-label="Следующая реплика">'+svg('arrow')+'</button><select aria-label="Скорость видео">'+[.65,.8,1,1.25].map(x=>'<option '+(x===1?'selected':'')+' value="'+x+'">'+x+'×</option>').join('')+'</select></div><div id="meaning9"></div></div><div class="script9 frame"><div class="caption9"><span>字幕</span><button type="button" role="switch" aria-checked="'+!!stash.pinyin+'" data-pinyin9>Пиньинь</button><button data-v="track"></button></div><div class="rows9" data-reading="'+!!stash.pinyin+'">'+cues.map(([t,ws,r],i)=>'<article data-row="'+i+'"><button class="stamp" data-seek="'+i+'">'+clock9(t)+'</button><div lang="zh">'+ws.map(w=>dict[w]?'<button class="lex" data-py="'+esc(dict[w][0])+'" data-lex="'+w+'">'+w+'</button>':esc(w)).join('')+'</div></article>').join('')+'</div></div></div><dialog id="definition"></dialog>'
  const v=document.querySelector('#movie9'),list=document.querySelector('.rows9')
  v.onloadedmetadata=()=>{v.currentTime=stash.time<v.duration-1?stash.time||0:0;sync9(true)}
  v.ontimeupdate=()=>{if(!v.isConnected)return;stash.time=v.currentTime;keep();sync9()}
@@ -5461,6 +5469,14 @@ root.addEventListener('click',e=>{
  let a=b.dataset,v=document.querySelector('#movie9'),d=document.querySelector('#definition')
  if(['toggle9','card9','x9','char9','step9','start9','opt9','rule9'].some(k=>a[k]!==undefined))return
  if(a.tab9!==undefined)return videoHub(+a.tab9)
+ if(a.pinyin9!==undefined){
+  stash.pinyin=!stash.pinyin;keep()
+  b.setAttribute('aria-checked',stash.pinyin)
+  let list=box9().querySelector('.rows9'),row=list.querySelector('.current')
+  list.dataset.reading=stash.pinyin
+  if(row)list.scrollTop=row.offsetTop-list.offsetTop-list.clientHeight*.32
+  return
+ }
  if(a.seek!==undefined)return jump9(+a.seek)
  if(a.lex)return lookup9(a.lex,+b.closest('article').dataset.row)
  if(a.save9){let w=a.save9;toggle9(w);b.textContent=mine.has(w)?'Убрать из словаря':'Занести в словарь';document.querySelector('.tabs9 b').textContent=mine.size;return}
