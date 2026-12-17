@@ -609,8 +609,9 @@ html[lang=zh] .studio-window .window-content p,html[lang=zh] .studio-window .win
 .student-trainer .content-icon { width:27px; height:27px; }
 @media(max-width:800px) { .student-trainer { font-size:22px; gap:12px; } }
 /* Paper keys, with independent lift, tilt and spring compression. */
-.workspace {background:linear-gradient(to bottom,var(--wall) var(--floor-edge,82%),#a52828 0);min-height:100dvh}
-.scene-frame{overflow:visible}
+.workspace {background:linear-gradient(to bottom,var(--wall) var(--floor-edge,82%),#a52828 0);min-height:100svh}
+.scene-frame{overflow:visible;contain:paint;will-change:transform}
+.studio-window[open]{will-change:transform,opacity}
 .scene{transform-origin:50% 58%;overflow:visible}
 #floor-line,.tool-divider,.preview-tools #toggle-motion{display:none}
 .preview-tools{border:0;background:#70171532;backdrop-filter:none;padding:2px;top:max(20px,env(safe-area-inset-top));bottom:auto;left:20px;right:auto}
@@ -631,16 +632,22 @@ html[lang=zh] .language-switch::before{translate:100%}
 .workspace [data-draggable]:focus-visible{filter:drop-shadow(0 0 5px #ffe3a2) drop-shadow(0 0 3px #ca5522)}
 .workspace .dock-item:focus-visible .dock-icon{background-color:#fff1c8}
 .dock-item{width:var(--key-width);height:84px;filter:none;perspective:540px;cursor:pointer}
-.dock-item:not(.is-dragging,.is-discarding),.paper-scrap:not(.is-dragging){translate:var(--drift-x,0) var(--drift-y,0)}
+.workspace .dock-item:focus-visible .dock-icon{outline:3px solid #6f1916;outline-offset:3px}
+.studio-window :is(button,a,summary):focus-visible{outline:3px solid #8e211e;outline-offset:4px}
+.studio-window .section-index a:focus-visible{outline-color:var(--paper)}
+.studio-dock,.paper-litter,.scene{will-change:transform}
+button,.dock-label,.contact-button,.example-actions a{white-space:nowrap}
+blockquote{hanging-punctuation:first last}
+code,pre{font-variant-numeric:slashed-zero}
 .dock-icon{
   --tilt:calc(var(--paper-angle)*.38);
   width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
   position:relative;isolation:isolate;clip-path:none;transform-origin:50% 75%;
   color:#ab251e;border:0;border-radius:8px 11px 8px 10px;
-  background:linear-gradient(155deg,#fff1d2c9,#edce97a1),url('assets/scroll-grain.svg'),#f6dda9;
+  background:linear-gradient(155deg,#fff1d2c9,#feefd0c6 18%,#f6e1b7b5 50%,#efd19ca4 82%,#edce97a1),url('assets/scroll-grain.svg'),#f6dda9;
   box-shadow:inset 0 3px 4px #fff3d4,0 2px #dbab73,0 5px #b87647,0 8px #723b2a,1px 14px 12px #4c120e65;
   transform:rotateX(10deg) rotateZ(var(--tilt));
-  transition:transform .55s cubic-bezier(.2,.72,.24,1),box-shadow .45s,color .3s;
+  transition:transform .52s cubic-bezier(.18,.76,.23,1),box-shadow .36s ease-out,color .3s;
 }
 .dock-icon::before,.dock-icon::after,.dock-icon .paper-creases{display:none}
 .studio-dock .dock-item .dock-icon>svg:not(.paper-creases){width:60%;height:34px;transform:none;opacity:1;overflow:visible}
@@ -657,6 +664,8 @@ html[lang=zh] .language-switch::before{translate:100%}
 .compact-keys .dock-item{height:74px}
 .compact-keys .dock-label{font-size:clamp(10px,2.95vw,12px)}
 .compact-keys .dock-icon{gap:2px}
+.compact-keys [data-section=students]{min-width:94px}
+@media(min-width:640px) and (max-width:740px){.studio-dock .dock-label{font-size:11px}}
 .compact-keys .wastebasket{left:5%;bottom:115px;width:57px;height:72px}
 @media(max-width:850px){.workspace .preview-tools{top:16px;left:14px;right:auto}.room-controls{top:14px;right:14px}.dock-label{font-size:12px}}
 @media(min-width:640px) and (max-width:920px){.wastebasket{left:9px;width:60px;height:75px}}

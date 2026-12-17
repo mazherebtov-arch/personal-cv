@@ -32,8 +32,18 @@
   let inkToStudio=null;
   const clamp=x=>Math.max(0,Math.min(1,x));
   const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
-  const sleeveCells=Array.from(document.querySelectorAll('[data-sleeve-cell]'),node=>({node,points:JSON.parse(node.dataset.sleeveCell)}));
+  const vertices=new Map();
+  function sharedVertex(point){
+    const key=point.x+','+point.y;
+    if(!vertices.has(key))vertices.set(key,{point});
+    return vertices.get(key);
+  }
+  let sleevePose;
+  const sleeveCells=Array.from(document.querySelectorAll('[data-sleeve-cell]'),node=>({node,points:JSON.parse(node.dataset.sleeveCell).map(sharedVertex)}));
   function moveSleeve(upperAngle,lowerAngle,elbow,breath){
+    // During a chase the pen stays on the same stroke.
+    if(sleevePose && sleevePose.upper===upperAngle && sleevePose.lower===lowerAngle && sleevePose.breath===breath)return;
+    sleevePose={upper:upperAngle,lower:lowerAngle,breath};
     const rotatePoint=(p,c,a)=>({x:c.x+(p.x-c.x)*Math.cos(a)-(p.y-c.y)*Math.sin(a),y:c.y+(p.x-c.x)*Math.sin(a)+(p.y-c.y)*Math.cos(a)});
     const skin=p=>{
       const x=(p.x-700)/.37,y=(p.y-340)/.37;
@@ -46,8 +56,9 @@
     };
     // Adjacent triangles use identical skinned vertices. There is no rotating
     // cut edge at the shoulder or elbow, and the resting left hand is excluded.
-    for(const {node,points:p} of sleeveCells){
-      const q=p.map(skin),ux=p[1].x-p[0].x,uy=p[1].y-p[0].y,vx=p[2].x-p[0].x,vy=p[2].y-p[0].y,det=ux*vy-uy*vx;
+    for(const v of vertices.values())v.pos=skin(v.point);
+    for(const {node,points} of sleeveCells){
+      const p=points.map(v=>v.point),q=points.map(v=>v.pos),ux=p[1].x-p[0].x,uy=p[1].y-p[0].y,vx=p[2].x-p[0].x,vy=p[2].y-p[0].y,det=ux*vy-uy*vx;
       const dx1=q[1].x-q[0].x,dy1=q[1].y-q[0].y,dx2=q[2].x-q[0].x,dy2=q[2].y-q[0].y;
       const a=(dx1*vy-dx2*uy)/det,b=(dy1*vy-dy2*uy)/det,c=(dx2*ux-dx1*vx)/det,d=(dy2*ux-dy1*vx)/det;
       const e=q[0].x-a*p[0].x-c*p[0].y,f=q[0].y-b*p[0].x-d*p[0].y;
@@ -55,8 +66,15 @@
     }
   }
   const lerp=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
-  const strokePoint=(i,p)=>traces[i].getPointAtLength(traceLengths[i]*clamp(p));
+  // Sample the eight short strokes once to avoid forcing SVG layout on each frame.
+  const strokes=traces.map((path,i)=>Array.from({length:129},(_,j)=>path.getPointAtLength(traceLengths[i]*j/128)));
+  function strokePoint(i,p){
+    const x=clamp(p)*128,j=Math.min(127,Math.floor(x));
+    return lerp(strokes[i][j],strokes[i][j+1],x-j);
+  }
+  let lastWriting;
   function writingFrame(ms) {
+    if(lastWriting && lastWriting.ms===ms && inkToStudio && lastWriting.reduced===reducedMotion.matches && lastWriting.amplitude===armAmplitude)return {...lastWriting.frame};
     if(!inkToStudio)inkToStudio=byId('studio').getCTM().inverse().multiply(ink.getCTM());
     const progress=Array(8).fill(0);let index=0,pen=strokePoint(0,0),writing=false,lift=0,opacity=1;
     if(reducedMotion.matches){progress.fill(1);index=7;pen=strokePoint(7,1);}
@@ -73,7 +91,9 @@
     traces.forEach((path,i)=>{path.setAttribute('stroke-dashoffset',(1-progress[i]).toFixed(6));path.setAttribute('opacity',progress[i]>0?'1':'0');});
     ink.setAttribute('opacity',opacity.toFixed(6));
     const target=new DOMPoint(pen.x,pen.y).matrixTransform(inkToStudio);target.y-=lift;
-    return {index,progress,writing,lift,opacity,target:{x:target.x,y:target.y}};
+    const frame={index,progress,writing,lift,opacity,target:{x:target.x,y:target.y}};
+    lastWriting={ms,reduced:reducedMotion.matches,amplitude:armAmplitude,frame};
+    return {...frame};
   }
   const rabbitRoutes=[
     'M1040 888H1200C1320 888 1380 875 1380 820C1380 754 1170 750 900 750H480C435 750 410 750 410 790V850C410 900 470 888 550 888H1040Z',
@@ -138,12 +158,16 @@
     nodes['left-hand'].setAttribute('opacity',pet?'1':'0');nodes['left-hand'].setAttribute('transform',rotate(pet?(1-Math.cos((ms-5100)/2500*Math.PI*6))*.8:0,903,625));
     return {x,y,face,front,scale,onLap,pet,running,mode:visitor?visitor.stage:'loop'};
   }
-  function floorPoint(point){
+  let floorBounds;
+  function measureFloor(){
     const room=workspace.getBoundingClientRect(),inverse=byId('studio').getScreenCTM().inverse(),left=new DOMPoint(room.left,0).matrixTransform(inverse).x,right=new DOMPoint(room.right,0).matrixTransform(inverse).x;
+    floorBounds={left,right};
+  }
+  function floorPoint(point){
+    const {left,right}=floorBounds;
     return {x:Math.max(left+44,Math.min(right-44,point.x)),y:Math.max(775,Math.min(888,point.y))};
   }
   function advanceClock(delta){
-    if(scene.dataset.viewport!==`${innerWidth}x${innerHeight}`)compose();
     visitorCooldown=Math.max(0,visitorCooldown-delta);
     if(!visitor){
       let next=phase+delta;
@@ -170,7 +194,6 @@
 
   // The visitor episode reuses the existing lay-brush / pet / pickup sequence.
   function renderAt(milliseconds) {
-    if(scene.dataset.viewport!==`${innerWidth}x${innerHeight}`)compose();
     const t = ((milliseconds % CYCLE_MS) + CYCLE_MS) % CYCLE_MS / CYCLE_MS;
     const a = TAU * t;
     const breath = Math.sin(a) * .3;
@@ -202,14 +225,14 @@
     nodes['upper-arm'].setAttribute('transform',`translate(0 ${breath.toFixed(5)}) ${rotate(degrees(angle1-upperRestAngle),restShoulder.x,restShoulder.y)}`);
     nodes.forearm.setAttribute('transform',`translate(${elbow.x.toFixed(6)} ${elbow.y.toFixed(6)}) ${rotate(forearmAngle)} translate(${-restElbow.x} ${-restElbow.y})`);
     moveSleeve(angle1-upperRestAngle,angle2-lowerRestAngle,elbow,breath);
-    nodes.hand.setAttribute('transform','translate(0 0)');
+
     nodes.breathing.setAttribute('transform', `translate(0 ${breath.toFixed(5)})`);
     const brushLaid=ms<3600?0:ms<4200?smooth((ms-3600)/600):ms<8900?1:ms<9500?1-smooth((ms-8900)/600):0;
-    const armMatrix=nodes.forearm.transform.baseVal.consolidate().matrix,grip=new DOMPoint(1065,552).matrixTransform(armMatrix);
+    const armMatrix=new DOMMatrix().translate(elbow.x,elbow.y).rotate(forearmAngle).translate(-restElbow.x,-restElbow.y),grip=new DOMPoint(1065,552).matrixTransform(armMatrix);
     const toolIsResting=ms>=4200&&ms<8900;
     const brushPosition=toolIsResting?{x:1057,y:583}:grip,brushAngle=forearmAngle+(-84.3-forearmAngle)*brushLaid;
     const worldBrush=new DOMMatrix().translate(brushPosition.x,brushPosition.y).rotate(brushAngle).translate(-1065,-552);
-    const localBrush=new DOMMatrix([armMatrix.a,armMatrix.b,armMatrix.c,armMatrix.d,armMatrix.e,armMatrix.f]).inverse().multiply(worldBrush);
+    const localBrush=armMatrix.inverse().multiply(worldBrush);
     byId('brush-tool').setAttribute('transform',`matrix(${localBrush.a} ${localBrush.b} ${localBrush.c} ${localBrush.d} ${localBrush.e} ${localBrush.f})`);
     // The wrist changes pose as it turns. One opaque hand is visible at any
     // instant; blending two finger silhouettes produced a double hand.
@@ -233,6 +256,7 @@
 
   function tick(now) {
     frameId = null;
+    if(pendingPointer){followPointer(pendingPointer);pendingPointer=null;}
     updateView(now);
     if (lastTime !== null) advanceClock(now-lastTime);
     lastTime = now;
@@ -294,6 +318,7 @@
     workspace.style.setProperty('--floor-edge',Math.round(top+(isMobile?1133:744)*unit-lift)+'px');
     inkToStudio=null;
     arrangeObjects();
+    measureFloor();
     if(visitor){visitor.position=floorPoint(visitor.position);visitor.target=floorPoint(visitor.target);if(visitor.from)visitor.from=floorPoint(visitor.from);}
     scene.dataset.viewport=`${innerWidth}x${innerHeight}`;
   }
@@ -351,8 +376,8 @@
     papers.forEach((node,i)=>{
       if(paperEffects.has(node))return;
       const stored=objectPositions[objectKey(node)];
-      const offsets=compact?[-1.5,-.5,.5,1.5,0,-.8,1,1.65]:[-2,-1,0,1,2,-3.65,2.88,3.54];
-      const bottoms=compact?[67,56,60,67,151,131,136,155]:[68,63,69,62,70,41,57,38];
+      const offsets=compact?[-1.5,-.5,.5,1.5,0,-.97,1.04,1.65]:[-2,-1,0,1,2,-3.65,2.88,3.54];
+      const bottoms=compact?[67,56,60,67,151,151,147,155]:[68,63,69,62,70,41,57,38];
       const center=room.width/2+(compact?0:Math.max(0,840-room.width)*.095);
       const x=!compact&&room.width<930&&i>=5?[42,room.width-55,room.width-32][i-5]:center+offsets[i]*step;
       if(!compact&&room.width<930&&i>=5)bottoms[i]=[135,118,48][i-5];
@@ -397,9 +422,10 @@
   const endToss=event=>{const node=tossGestures.get(event.pointerId);if(node){blockedPaperClicks.set(node,performance.now()+350);tossGestures.delete(event.pointerId);}};
   document.addEventListener('pointerup',endToss);document.addEventListener('pointercancel',endToss);
   window.addEventListener('blur',()=>{for(const node of tossGestures.values())blockedPaperClicks.set(node,performance.now()+350);tossGestures.clear();});
-  let mouseAnchor=null;
+  let mouseAnchor=null,pendingPointer=null;
   function followPointer(event){
     if(!event.isPrimary||dragging||tossGestures.has(event.pointerId)||event.target.closest('[data-draggable],dialog,.preview-tools,.settings-panel,.room-controls'))return;
+    if(paused||activeWindow||reducedMotion.matches||visitorCooldown>0||(visitor&&visitor.stage!=='chase'))return;
     const target=floorPoint(new DOMPoint(event.clientX,event.clientY).matrixTransform(byId('studio').getScreenCTM().inverse()));
     if(visitor){if(visitor.stage==='chase')visitor.target=target;return;}
     if(paused||reducedMotion.matches||activeWindow||visitorCooldown>0||!lastPose||lastPose.rabbit.onLap||lastPose.petPause)return;
@@ -410,7 +436,7 @@
     mouseAnchor={x:event.clientX,y:event.clientY};
     visitor={stage:'chase',elapsed:0,gaitClock:phase,resumePhase:phase,writingClock:lastPose.writingClock,position:{x:lastPose.rabbit.x,y:lastPose.rabbit.y},target,face:lastPose.rabbit.face,moving:false};
   }
-  workspace.addEventListener('pointermove',followPointer);
+  workspace.addEventListener('pointermove',event=>{if(event.isPrimary&&!dragging)pendingPointer=event;},{passive:true});
   workspace.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse')followPointer(event);});
   window.addEventListener('resize',compose);
   new ResizeObserver(()=>compose()).observe(workspace);
@@ -442,11 +468,11 @@
   const windows=Array.from(document.querySelectorAll('.studio-window'));
   const frame=workspace.querySelector('.scene-frame');
   const view={x:0,y:0,tx:0,ty:0,now:0};
+  const foreground=workspace.querySelectorAll('.studio-dock,.paper-litter');
   function aim(event){
     if(dragging || paused || activeWindow || reducedMotion.matches || !event.isPrimary)return;
-    const box=workspace.getBoundingClientRect();
-    view.tx=clamp((event.clientX-box.left)/box.width)*2-1;
-    view.ty=clamp((event.clientY-box.top)/box.height)*2-1;
+    view.tx=clamp(event.clientX/innerWidth)*2-1;
+    view.ty=clamp(event.clientY/innerHeight)*2-1;
   }
   function centerView(){view.tx=view.ty=0;}
   workspace.addEventListener('pointermove',aim,{passive:true});
@@ -454,19 +480,15 @@
   workspace.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')centerView();});
   window.addEventListener('blur',centerView);
   function updateView(now,reset=false){
-    const blend=1-Math.exp(-Math.min(now-view.now,50)/130);
+    const blend=1-Math.exp(-Math.min(now-view.now,50)/165);
     view.now=now;
     if(!reset&&(dragging||Math.abs(view.x-view.tx)+Math.abs(view.y-view.ty)<.0008))return;
     if(reset){centerView();view.x=view.y=0;}
     view.x+=(view.tx-view.x)*blend;view.y+=(view.ty-view.y)*blend;
     const x=view.x*(isMobile?.38:1),y=view.y*(isMobile?.52:1);
     // Keep the entire writing rig and the paper in the same focal plane.
-    scene.style.transform=`perspective(1450px) translate3d(${x*8}px,${y*6}px,0) rotateX(${-y*1.35}deg) rotateY(${x*2.35}deg)`;
-    for (const [id,depth] of [['wall-props',-13],['studio',10],['computer',-4],['floor-plant',10],['tote',7]]) {
-      byId(id).style.translate=`${x*depth}px ${y*depth*.68}px`;
-    }
-    workspace.style.setProperty('--drift-x',x*10+'px');
-    workspace.style.setProperty('--drift-y',y*5+'px');
+    scene.style.transform=`perspective(1450px) translate3d(${x*15}px,${y*10}px,0) rotateX(${-y*1.35}deg) rotateY(${x*2.35}deg)`;
+    for(const layer of foreground)layer.style.translate=x*14+'px '+y*9+'px';
   }
   reducedMotion.addEventListener('change',()=>updateView(performance.now(),true));
 
@@ -478,21 +500,27 @@
     frame.style.removeProperty('transform-origin');
   }
   // The lens is aimed at the glass in the live drawing, including portrait layout.
-  function fly(dialog,back,finish){
+  function lens(){return {r:byId('monitor-glass').getBoundingClientRect(),box:frame.getBoundingClientRect()};}
+  function fly(dialog,back,finish,geometry){
     stopFlight();
     const token=flightId;
     if(reducedMotion.matches||!wasPlaying){finish();return;}
-    const r=byId('monitor-glass').getBoundingClientRect(),box=frame.getBoundingClientRect();
+    const {r,box}=geometry||lens();
     const cx=r.x+r.width/2,cy=r.y+r.height/2,dx=innerWidth/2-cx,dy=innerHeight/2-cy;
     frame.style.transformOrigin=`${cx-box.left}px ${cy-box.top}px`;
     const duration=back?650:940;
     const animate=(target,frames)=>flight.push(target.animate(frames,{duration,fill:'both',direction:back?'reverse':'normal'}));
     const magnification=Math.min(22,Math.max(innerWidth/r.width,innerHeight/r.height)*1.2);
-    const camera=[];
-    for(let i=0;i<=40;i++){
-      const t=i/40, zoom=Math.pow(magnification,smooth((t-.05)/.95));
+    const camera=[],portal=[];
+    const width=innerWidth,height=innerHeight;
+    for(let i=0;i<=72;i++){
+      const t=i/72, zoom=Math.pow(magnification,smooth((t-.05)/.95));
       const track=smooth((t-.04)/.69);
       camera.push({offset:t,transform:`translate3d(${dx*track}px,${dy*track-24*Math.sin(track*Math.PI)}px,0) perspective(1200px) translateZ(${1200*(1-1/zoom)}px) rotateY(${-3*Math.sin(track*Math.PI)}deg)`});
+      const w=Math.min(1,r.width*zoom*.89/width),h=Math.min(1,r.height*zoom*.89/height);
+      const fill=smooth((t-.7)/.3);
+      portal.push({offset:t,opacity:smooth((t-.48)/.12),
+        transform:`translate3d(${dx*(track-1)}px,${dy*(track-1)-24*Math.sin(track*Math.PI)}px,0) scale(${w+(1-w)*fill},${h+(1-h)*fill})`});
     }
     animate(frame,camera);
     for(const node of workspace.querySelectorAll('.studio-dock,.paper-litter,.room-controls,.preview-tools')){
@@ -501,15 +529,6 @@
     // The destination grows from the glass with the same projected centre.
     // Fade the tiny screen lettering first to avoid two overlapping texts.
     animate(byId('monitor-mark'),[{opacity:1},{opacity:1,offset:.34},{opacity:0,offset:.52},{opacity:0}]);
-    const portal=[];
-    for(let i=0;i<=40;i++){
-      const t=i/40, zoom=Math.pow(magnification,smooth((t-.05)/.95));
-      const track=smooth((t-.04)/.69);
-      const w=Math.min(1,r.width*zoom*.89/innerWidth),h=Math.min(1,r.height*zoom*.89/innerHeight);
-      const fill=smooth((t-.7)/.3);
-      portal.push({offset:t,opacity:smooth((t-.48)/.12),
-        transform:`translate3d(${dx*(track-1)}px,${dy*(track-1)-24*Math.sin(track*Math.PI)}px,0) scale(${w+(1-w)*fill},${h+(1-h)*fill})`});
-    }
     animate(dialog,portal);
     animate(dialog.querySelector('.window-content'),[
       {opacity:0,transform:'translateY(25px)'},{opacity:0,transform:'translateY(25px)',offset:.71},
@@ -550,8 +569,9 @@
       turn?.skipTransition();stopFlight();
       if(previous)delete previous.dataset.leaving;
       if(!previous){
+        const geometry=lens();
         wasPlaying=!paused;paused=true;syncPlayback();
-        show(next);fly(next,false,()=>{});
+        show(next);fly(next,false,()=>{},geometry);
       }else if(previous!==next){
         const change=()=>{if(location.hash==='#'+name&&activeWindow&&!activeWindow.dataset.leaving)show(next);};
         if(document.startViewTransition&&wasPlaying&&!reducedMotion.matches)turn=document.startViewTransition(change);
@@ -577,7 +597,7 @@
       {scale:'1',offset:0},{scale:'.935 .88',offset:.19},
       {scale:'1.045 1.075',offset:.46},{scale:'.986 .978',offset:.68},
       {scale:'1.008 1.012',offset:.84},{scale:'1'}
-    ],{duration:420,easing:'ease-out'});
+    ],{duration:480,easing:'cubic-bezier(.22,.62,.34,1)'});
     presses.set(surface,impact);
   }
   document.addEventListener('click',event=>{
@@ -588,6 +608,8 @@
   if(query.has('clean')) workspace.classList.add('clean');
   if(query.get('layout')==='mobile') forcedMobile=true;
   compose(); renderAt(0); syncPlayback();
+  // Prepare the reading face before the first contact with a paper key.
+  document.fonts.load('700 18px Manrope','Занятия HSK').catch(()=>{});
   routeWindow();
   // Deterministic clock for offline export and repeatable QA. No production deps.
   window.maximAnimation = {
