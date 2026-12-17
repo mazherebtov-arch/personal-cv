@@ -107,7 +107,7 @@ function homeworkView(c){
   c.innerHTML=`<section class="homework-sheet" aria-labelledby="homework-title">
     ${icon('homework')}<div><h2 id="homework-title">Домашнее задание</h2>
       <p>${!available?'PDF к этому уроку пока не добавлен.':n===9?'Заполни кроссворд, пропиши новые слова и собери четыре предложения.':'Открой лист с заданиями к этому уроку.'}</p>
-      ${available?`<a class="pdf-link" href="homework/lesson-${n}.pdf" target="_blank" rel="noopener">Открыть PDF <svg class="pdf-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#e1ccf4" d="M9 3h6v3h3v3h4v6h-4v3h-3v3H9v-6H2V9h7z"/><path fill="#fff3d3" d="M11 5h2v3h3v3h4v2h-4v3h-3v3h-2v-6H4v-2h7z"/></svg></a>`:''}
+      ${available?`<a class="pdf-link" href="homework/lesson-${n}.pdf${n===9?'?v=20261217edited':''}" target="_blank" rel="noopener">Открыть PDF <svg class="pdf-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#e1ccf4" d="M9 3h6v3h3v3h4v6h-4v3h-3v3H9v-6H2V9h7z"/><path fill="#fff3d3" d="M11 5h2v3h3v3h4v2h-4v3h-3v3h-2v-6H4v-2h7z"/></svg></a>`:''}
     </div>
   </section>`;
 }
