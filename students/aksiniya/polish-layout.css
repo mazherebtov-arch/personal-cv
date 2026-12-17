@@ -1,0 +1,72 @@
+.ax-polished .app{max-width:1072px;padding-inline:clamp(12px,4vw,48px)}
+.ax-polished .ax-rail{min-height:0;gap:12px;padding:8px 0;margin:0 auto 16px;justify-content:space-between}
+.ax-rail-actions{display:flex;align-items:center;gap:8px}
+.ax-round-art{width:53px;height:53px;display:block;object-fit:contain;flex:0 0 auto;user-select:none;pointer-events:none}
+.ax-rail .ax-round-art{width:40px;height:40px}
+.ax-lesson-scene{position:relative;isolation:isolate;min-height:600px;display:flex;justify-content:end;align-items:center;padding:clamp(24px,5vw,56px);background:#d6b787;overflow:hidden}
+.ax-lesson-scene-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-3}
+.ax-school-cast{position:absolute;inset:auto 50% 7% 0;height:68%;display:flex;align-items:end;justify-content:center;pointer-events:none;z-index:-1}
+.ax-school-cast img{width:35%;height:74%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 11px 6px #30201d62);margin:0 -4%}
+.ax-school-cast .ax-kirin{height:92%;width:48%}
+.ax-lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(61%,600px);padding:16px}
+.ax-lesson-grid .ax-lesson-tile{min-height:92px;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;line-height:1.2;text-align:left;padding:8px}
+.ax-lesson-grid .ax-lesson-tile>svg{display:none}
+.ax-lesson-grid .ax-lesson-art>.ax-round-art{width:51px;height:51px}
+.ax-flow{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px;max-width:672px;margin:0 auto;gap:0;align-items:stretch}
+.ax-flow-glide{position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px)/5);transform:translateX(calc(var(--step)*100%));z-index:-1;pointer-events:none}
+.ax-polished .ax-flow .ax-flow-tab{margin:0;min-width:0;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;gap:2px;white-space:nowrap;line-height:1.1;font-size:clamp(11px,2.4vw,14px)}
+.ax-flow-tab .ax-round-art{width:43px;height:43px}
+.ax-blackboard-scene{background:var(--ax-painted-school) center / cover no-repeat,#38584a;min-height:370px;display:grid;place-items:center;padding:24px;border-radius:20px;overflow:hidden}
+.ax-board-text{border-radius:16px;max-width:min(550px,96%);width:100%;text-align:center;padding:clamp(12px,4vw,36px);background:#263e34eb;color:#fff4d7;box-shadow:0 2px 6px #241c1740}
+.ax-board-text .ax-zh{font-size:clamp(26px,5vw,57px);font-weight:770;line-height:1.2;overflow-wrap:anywhere}
+.ax-board-text .ax-latin,.ax-board-text .ax-trans{margin:8px auto 0}
+.ax-board-text .ax-icon-btn{margin:12px auto 0}
+.ax-pupil-tag{display:inline-flex;align-items:center;gap:8px;color:inherit;margin:0 0 8px}
+.ax-pupil-tag .avatar{width:42px;height:42px;object-fit:contain;border:0;background:none}
+.ax-polished .ax-practice-card ,.ax-polished .ax-homework,.ax-polished .ax-homework-hub{margin:16px auto;max-width:760px;padding:clamp(16px,5vw,44px)}
+.ax-practice-cue{font-size:clamp(17px,3vw,23px);line-height:1.35;margin:0 0 20px}
+.ax-cloze-sentence{font-size:clamp(24px,5.4vw,49px);line-height:1.62;font-weight:720;overflow-wrap:anywhere}
+.ax-blank{display:inline-block;min-width:2ch;border-bottom:3px solid #634a30;margin:0 .13em;line-height:1.2;text-align:center;color:#245948}
+.ax-cloze-options{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 8px}
+.ax-polished .ax-cloze-options button{min-width:72px;font-size:22px}
+.ax-polished .ax-cloze-options .ax-wrong{outline:2px solid #a34a4e}
+.ax-drill-feedback{min-height:26px;margin:8px 0 0;color:#3e4134}
+.ax-stepper{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 8px}
+.ax-polished .ax-text-link{display:block;width:fit-content;margin:6px auto 0;padding-inline:16px}
+.ax-homework-intro{display:flex;align-items:center;gap:10px}
+.ax-homework-intro h2{margin-bottom:0}
+.ax-homework .ax-archive-pages{display:grid;gap:16px}
+.ax-archive-page{width:100%;height:auto;display:block}
+.ax-homework li{white-space:pre-line}
+.ax-polished .ax-list .ax-round-art{width:49px;height:49px}
+.ax-game-choices .ax-link svg:last-child,.ax-homework-hub .ax-link svg:last-child{width:35px;height:35px;flex:none;margin-left:auto}
+.ax-polished .ax-scene-play{top:9px;right:9px}
+.ax-polished .ax-stepper span{font-variant-numeric:tabular-nums}
+.ax-polished .ax-mentor{max-width:820px;margin:14px auto 0}
+.ax-polished .ax-reply,.ax-polished .ax-current-student{max-width:820px;margin:4px auto 12px}
+@media(max-width:720px){.ax-lesson-scene{min-height:0;padding:16px 10px 196px}.ax-school-cast{inset:auto 1% 2%;height:204px}.ax-lesson-grid{width:100%;gap:8px;padding:8px}.ax-lesson-grid .ax-lesson-tile{min-height:80px;padding:5px;grid-template-columns:39px minmax(0,1fr);font-size:clamp(13px,3.8vw,16px)}.ax-lesson-grid .ax-lesson-art>.ax-round-art{width:37px;height:37px}.ax-blackboard-scene{min-height:296px;padding:14px}}
+@media(max-width:370px){.ax-polished .ax-flow .ax-flow-tab{font-size:9.5px}.ax-flow-tab .ax-round-art{width:36px;height:36px}.ax-lesson-grid .ax-lesson-tile{display:flex;flex-direction:column;text-align:center;min-height:87px;gap:3px}}
+.ax-polished{background:#e8cda8 var(--ax-painted-paper) center top / cover fixed no-repeat}
+.ax-polished .app{background:#eed4adcf;box-shadow:0 0 42px #40271f3e}
+.ax-polished .ax-lesson-scene{border:10px solid #6b432d;border-image:var(--ax-timber) 32 fill stretch;border-radius:4px}
+.ax-polished .ax-lesson-grid{border-radius:18px;background:#e8cc9fca;box-shadow:0 4px 11px #37291831}
+.ax-polished .ax-lesson-grid .ax-lesson-tile{color:#243b30}
+.ax-polished .ax-flow-glide{border-radius:14px;background:#c9b17a9e;box-shadow:inset 0 0 0 1px #8e6d44}
+@media(min-width:721px){.ax-school-cast{inset:auto 58% 7% 0;height:65%}.ax-school-cast img{margin:0 -4.5%}.ax-school-cast .ax-gosha{width:31%}.ax-lesson-grid{width:min(57%,600px)}}
+.ax-flow .ax-round-art{border-radius:50%}
+.ax-sheet-exercise{margin:28px 0 0}
+.ax-sheet-exercise h3{margin:0 0 8px;color:#23483f;font-size:clamp(20px,4vw,25px)}
+.ax-sheet-exercise p{margin:0 0 12px;line-height:1.55}
+.ax-copy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}
+.ax-copy-word{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:3px 8px;border-block-end:1px solid #9a6f4a66;padding-block:4px}
+.ax-copy-word b{font-size:clamp(20px,4.7vw,32px);color:#28483c;font-weight:720;grid-row:span 2}
+.ax-copy-word span{font-size:14px;min-width:0;overflow-wrap:anywhere}
+.ax-word-bank{display:flex;gap:10px 18px;flex-wrap:wrap;font-size:clamp(21px,4vw,27px);font-weight:690;color:#28483c;margin-bottom:12px}
+.ax-archive-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ax-archive-tile{width:100%;height:auto;display:block;mix-blend-mode:multiply;border:5px solid #b67a49;border-image:var(--ax-timber) 32 fill stretch}
+@media(max-width:620px){.ax-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:375px){.ax-copy-grid{grid-template-columns:minmax(0,1fr)}}
+.ax-mini-character{position:absolute;inset:auto 10% 5%;width:80%;height:72%;object-fit:contain;object-position:center bottom}
+.ax-scene-prop{display:block;width:100%;height:auto;object-fit:contain}
+.ax-polished .ax-homework-intro h2{flex:1 1 0;min-width:0;font-size:clamp(20px,4.7vw,31px);overflow-wrap:anywhere;line-height:1.15}
+.ax-polished .ax-homework-intro .ax-round-art{width:clamp(38px,12vw,53px);height:clamp(38px,12vw,53px)}

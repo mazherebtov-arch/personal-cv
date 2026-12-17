@@ -1,0 +1,51 @@
+.ax-lesson-id{display:block;color:#567466;font-weight:650;font-size:11px;line-height:1.05;margin-bottom:4px;text-transform:none;white-space:nowrap}
+.ax-v4-lesson-title{min-width:0;overflow-wrap:anywhere}
+body.ax-modern .ax-current-lesson .ax-lesson-id{font-size:10px}
+body.ax-modern .ax-current-lesson>span,.ax-topic-name{min-width:0}
+body.ax-shell.ax-modern.ax-direct .ax-lesson-grid button.ax-lesson-tile{min-height:84px}
+body.ax-modern .ax-dict-block{padding:10px 12px 9px;margin:12px 0;background:#f2f6e8;border:1px solid #d5e0cb;border-radius:16px}
+body.ax-modern .ax-dict-block:nth-child(even){background:#f8f2e4;border-color:#e4dac3}
+.ax-dict-group{text-align:center;border-bottom:1px solid #cfdbc6;padding:7px 4px 10px;margin-bottom:4px}
+body.ax-modern .ax-dict-group h3{margin:0 0 4px;color:#234e3d;font-size:18px;line-height:1.16}
+.ax-dict-group span{color:#466555;font-size:13px;font-weight:610}
+body.ax-modern .ax-dict-block .ax-entry:last-child{border-bottom:0}
+body.ax-modern .ax-dict-support{padding:0 8px}
+body.ax-modern .ax-dict-empty{text-align:center;margin:25px 0}
+body.ax-modern :is(.ax-game-emblem,.ax-game-now){display:inline-flex;align-items:center;justify-content:center;flex:none;color:#295b48}
+body.ax-modern .ax-game-emblem{width:48px;height:48px;border-radius:15px;background:#dce9d9}
+body.ax-modern .ax-game-emblem[data-game-icon="tic"],body.ax-modern .ax-game-emblem[data-game-icon="notes"]{background:#f5e3c9}
+body.ax-modern .ax-game-emblem[data-game-icon="memory13"],body.ax-modern .ax-game-emblem[data-game-icon="room13"]{background:#e8e4ef}
+body.ax-modern .ax-game-emblem[data-game-icon="search13"]{background:#dcebf0}
+body.ax-modern .ax-game-emblem>svg,body.ax-modern .ax-game-now>svg{width:25px;height:25px;margin:0}
+body.ax-modern .ax-game-now{display:flex;width:fit-content;margin:0 auto 10px;gap:8px;font-size:14px;font-weight:720;border-radius:15px;background:#fafbeee8;border:1px solid #fff9;padding:5px 12px}
+body.ax-modern .ax-game-choices .ax-game-emblem svg{margin:0!important;width:26px;height:26px}
+.ax-word-practice{max-width:680px;margin:clamp(16px,5vh,48px) auto 0;background:#faf8e9ed;border:1px solid #fff;border-radius:24px;box-shadow:0 10px 30px #254a3520;overflow:hidden}
+.ax-word-prompt{position:relative;text-align:center;padding:clamp(16px,4vw,36px) 20px 21px;background:#e8f0df;color:#244b3e}
+.ax-word-count{font-size:13px;font-weight:650;color:#537063;line-height:1.2;font-variant-numeric:tabular-nums;margin:0 0 8px}
+.ax-word-char{font-size:clamp(54px,11vw,96px);font-weight:680;line-height:1.05;overflow-wrap:anywhere;margin:8px auto 12px;width:fit-content}
+.ax-word-pinyin{font-size:20px;margin:0 0 12px}
+.ax-word-tools{display:flex;justify-content:center;gap:10px}
+.ax-word-question{padding:17px clamp(14px,4vw,36px) 14px}
+.ax-word-question>p:first-child{margin:0 0 13px;font-weight:690;text-align:center}
+.ax-word-answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:9px}
+body.ax-shell.ax-polished.ax-modern .ax-word-answers button{border:1px solid #bdcdb5;border-image:none;border-radius:13px;color:#22473a;background:#edf3e6;box-shadow:0 2px 0 #cbd9c5;min-height:56px;padding:8px 11px;font-size:clamp(15px,3vw,17px)}
+body.ax-shell.ax-polished.ax-modern :is(.ax-word-answers,.ax-cloze-options) button.ax-answer-wrong{color:#6e382e;background:#f5dfd5;border-color:#d6a99b}
+body.ax-shell.ax-polished.ax-modern :is(.ax-word-answers,.ax-cloze-options) button.ax-answer-correct{color:#144534;background:#cbe5d3;border-color:#9ebba7;opacity:1}
+.ax-answer-status{min-height:22px;text-align:center;font-size:14px;font-weight:600;margin:12px 0 0;color:#315d4b}
+@media(max-width:540px){.ax-word-answers{grid-template-columns:1fr}.ax-word-practice{margin-top:16px}.ax-word-prompt{padding-bottom:14px}body.ax-shell.ax-modern.ax-direct .ax-lesson-grid button.ax-lesson-tile{min-height:77px}body.ax-modern .ax-dict-block{padding-inline:7px}}
+body.ax-shell.ax-modern.ax-direct .ax-v4-games button.ax-link{display:grid;grid-template-columns:46px minmax(0,1fr) 24px;align-items:center;gap:12px;padding:8px 7px;text-align:left}
+body.ax-shell.ax-modern.ax-direct .ax-v4-games button.ax-link .ax-game-emblem{width:46px;max-width:46px;min-width:0}
+body.ax-shell.ax-modern.ax-direct #gamePanel:has(#raceTask){display:block;padding:12px 16px}
+body.ax-shell.ax-modern.ax-direct #gamePanel:has(#raceTask)>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px}
+body.ax-shell.ax-modern.ax-direct #gamePanel:has(#raceTask)>div:first-child h2{margin:0;font-size:19px}
+body.ax-shell.ax-modern.ax-direct #gamePanel:has([data-v4-answer])>div:first-child .dice-space{display:none}
+body.ax-shell.ax-modern.ax-direct #raceTask #roll{background:#e2edde;border:1px solid #bdcdb5;border-image:none;border-radius:17px;color:#23483b;box-shadow:0 3px 0 #c5d6bd}
+body.ax-shell.ax-modern.ax-direct #raceTask .choices{margin:8px 0;gap:7px}
+body.ax-shell.ax-modern.ax-direct #raceTask .choices [data-v4-answer]{background:#edf3e6;border:1px solid #c3d2bc;border-image:none;box-shadow:0 2px 0 #cbd9c5;text-align:left;color:#22473a;font-weight:650}
+body.ax-shell.ax-modern.ax-direct #raceTask .choices .ax-answer-wrong{color:#6e382e;background:#f5dfd5;border-color:#d6a99b}
+body.ax-shell.ax-modern.ax-direct #raceTask p{margin:7px 0}
+body.ax-shell.ax-modern.ax-direct #raceTask .han{text-align:left;font-size:clamp(28px,6.6vw,42px)}
+@media(max-width:720px){
+ body.ax-shell.ax-modern.ax-direct .split:has(#raceTask){display:flex;flex-direction:column;gap:10px}
+ body.ax-shell.ax-modern.ax-direct .split:has(#raceTask)>#gamePanel{order:-1}
+}

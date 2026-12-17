@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" shape-rendering="crispEdges">
+  <!-- A quiet sunlit study; the actual desk, book and cat are independent game sprites. -->
+  <path fill="#f3dfc5" d="M0 0h320v112H0z"/>
+  <path fill="#ead1bc" d="M0 0h320v9H0zm0 12h8v90H0zm312 0h8v102h-8z"/>
+  <path fill="#caa08f" d="M0 102h320v12H0z"/>
+  <path fill="#a88278" d="M0 108h320v8H0z"/>
+  <path fill="#e1ae8d" d="M0 115h320v65H0z"/>
+  <path fill="#edc0a0" d="M0 118h320v2H0zm0 12h320v5H0zm0 18h320v4H0zm0 22h320v2H0z"/>
+  <path fill="#cc977c" d="M0 126h320v3H0zm0 16h320v3H0zm0 22h320v3H0zM46 118h2v8h-2zm213 11h2v13h-2zM24 145h3v19h-3zm254 22h3v13h-3z"/>
+  <path fill="#e6caaa" d="M15 16h290v86H15z"/>
+  <path fill="#fae8cb" d="M17 16h289v85H17z"/>
+  <!-- Deep window recess and softly stepped hills. -->
+  <path fill="#af8380" d="M25 14h113v79H25z"/>
+  <path fill="#9d7775" d="M29 19h104v71H29z"/>
+  <path fill="#946967" d="M26 17h108v5h-3v61h-5V28H33v57h-3V22h-4z"/>
+  <path fill="#bc8d77" d="M32 22h96v62H32z"/>
+  <path fill="#c7dbe2" d="M37 27h86v52H37z"/>
+  <path fill="#d5e5e5" d="M37 27h86v4H37zm55 20h18v2H92z"/>
+  <path fill="#f8eaca" d="M93 35h7v3h4v7H87v-4h3v-3h3zM49 42h7v3h5v3H45v-3h4z"/>
+  <path fill="#acbdc9" d="M37 64h7v-4h9v-4h6v-4h7v4h6v4h10v5h6v-4h8v-4h7v-4h6v3h5v4h9v19H37z"/>
+  <path fill="#9eaaa9" d="M37 70h10v-4h8v-4h8v-3h6v4h7v4h13v6h6v-4h7v-4h7v-4h5v4h9v14H37z"/>
+  <path fill="#8f9ea0" d="M37 74h16v-3h9v-3h3v-4h4v4h3v3h10v4h15v-3h8v-4h6v-4h3v4h3v4h6v7H37z"/>
+  <path fill="#876b71" d="M77 26h6v53h-6zM36 50h88v5H36z"/>
+  <path fill="#d4aa8d" d="M79 26h2v53h-2zM36 51h88v2H36z"/>
+  <path fill="#d7a993" d="M28 81h105v5H28z"/>
+  <path fill="#815f68" d="M26 86h109v4H26z"/>
+  <!-- Drapery in the same lilac palette as the original cat world. -->
+  <path fill="#a382a1" d="M21 21h24v7h-3v20h-3v11h3v23H20V61h4V49h-3zm97 0h21v29h-3v11h4v22h-23V61h3V47h-2z"/>
+  <path fill="#cfacca" d="M23 23h18v9h-3v26h-4v8h4v13H23V63h4V51h-4zm97 0h16v29h-3v12h4v16h-16V62h3V49h-4z"/>
+  <path fill="#e1c4d2" d="M26 25h5v23h3v8h-4v-7h-4zm99 0h5v25h-4zm-99 36h5v18h-5zm101 3h4v15h-4z"/>
+  <path fill="#f9dda9" d="M21 54h18v5H21zm99 0h17v5h-17z"/>
+  <!-- Framed mountain print and small wall lamp. -->
+  <path fill="#e1ba9f" d="M228 18h65v41h-65z"/>
+  <path fill="#936c6d" d="M226 16h65v42h-65z"/>
+  <path fill="#c38e77" d="M229 19h59v36h-59z"/>
+  <path fill="#f1ddba" d="M233 23h51v28h-51z"/>
+  <path fill="#a3bbc1" d="M237 46h44v5h-44zm9-4h7v4h-7zm5-4h7v4h-7zm5-4h8v4h-8zm6-4h5v4h-5zm4 4h6v4h-6zm4 4h6v4h-6zm4 4h7v4h-7z"/>
+  <path fill="#d19e9c" d="M239 28h7v7h-7z"/>
+  <path fill="#b38977" d="M219 50h5v14h-5zM210 50h11v4h-11zm13 11h13v4h-13z"/>
+  <path fill="#f1c99b" d="M230 65h10v3h3v7h-17v-6h4z"/>
+  <path fill="#e4b898" d="M226 75h17v3h-17z"/>
+  <!-- A far-side plant; no extra books or furniture at the teaching target. -->
+  <path fill="#d5a28d" d="M272 106h30v5h-30z"/>
+  <path fill="#956d7c" d="M274 89h26v7h-2v7h-4v6h-15v-6h-3v-7h-2z"/>
+  <path fill="#b592a6" d="M277 91h20v7h-3v7h-14v-7h-3z"/>
+  <path fill="#caa6bb" d="M279 94h5v7h-5z"/>
+  <path fill="#738d77" d="M285 88h4V70h-4v6h-4v-5h-6v-5h-8v8h3v6h6v5h9zm4-10h8v-3h7v-5h4v-7h-7v4h-6v5h-6z"/>
+  <path fill="#8ea48a" d="M269 67h5v5h6v6h-5v-3h-4v-3h-2zm31 1h5v5h-6v4h-6v-5h7zm-14-6h4v8h-4v3h-3v-6h3z"/>
+  <!-- A lit patch on the floor and fine rug lines ground the moving book. -->
+  <path fill="#f1c99f" d="M37 115h74l5 8h6l6 8h7l8 9h-6l-7-7h-9l-5-7h-7l-6-6H37z"/>
+  <path fill="#bb918f" d="M55 150h12v-5h182v5h13v6h11v7H44v-7h11z"/>
+  <path fill="#c7a2a3" d="M59 152h13v-5h173v5h13v6h11v3H48v-3h11z"/>
+  <path fill="#d9b8ad" d="M68 154h184v2h9v3H56v-2h12z"/>
+  <path fill="#b8949d" d="M52 161h9v4h-9zm23 0h9v4h-9zm24 0h9v4h-9zm23 0h9v4h-9zm24 0h9v4h-9zm24 0h9v4h-9zm24 0h9v4h-9zm24 0h9v4h-9zm24 0h9v4h-9zm20 0h9v4h-9z"/>
+</svg>

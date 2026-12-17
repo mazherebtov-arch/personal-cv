@@ -4,10 +4,10 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=x=>String(x||'').normalize('NFKC').replace(/[\s\p{P}\p{S}]/gu,'').replace(/两/g,'二').replace(/〇/g,'零');
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const mix=a=>{let b=shuffle(a);if(b.length>1&&b.every((v,i)=>v===a[i]))b.push(b.shift());return b;};
-const SEC=[['words','Слова'],['reading','Чтение'],['grammar','Правило'],['build','Собери'],['questions','Ответь'],['errors','Исправь'],['fill','Вставь'],['translate','Переведи'],['scenes','Сценки'],['games','Игры']];
+const SEC=[['words','Слова'],['reading','Чтение'],['grammar','Правило'],['build','Собери'],['questions','Ответь'],['errors','Исправь'],['fill','Вставь'],['translate','Переведи'],['scenes','Сценки'],['games','Игры'],['homework','Домашнее задание']];
 const KEY='vasya-trainer-v1';let state={lesson:'routine',section:'words',home:true,positions:{},solved:{},game:'ttt',all:false,paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
 try{const p=JSON.parse(localStorage.getItem(KEY));if(p&&p.version===1){state={...state,...p};if(!L.some(l=>l.id===state.lesson))state.lesson='routine';if(!SEC.some(s=>s[0]===state.section))state.section='words';if(!state.positions||typeof state.positions!=='object'||Array.isArray(state.positions))state.positions={};if(!state.solved||typeof state.solved!=='object'||Array.isArray(state.solved))state.solved={};if(!['ttt','memo','search'].includes(state.game))state.game='ttt';}}catch{}
-state.view='welcome';state.paused=matchMedia('(prefers-reduced-motion: reduce)').matches;let loading=true;
+state.view='lessons';state.paused=matchMedia('(prefers-reduced-motion: reduce)').matches;let loading=true;
 let run={},queue=[],feedbackTimer,gameEpoch=0,previousFocus;const lesson=()=>L.find(l=>l.id===state.lesson)||L[0];
 function save(){try{localStorage.setItem(KEY,JSON.stringify({...state,version:1}));}catch{}}
 function say(s){$('#live').textContent=s;}
@@ -19,7 +19,9 @@ function img(name,cls='back'){return `<img class="${cls}" src="assets/${name}.pn
 function clock(t){return `<div class="clock" role="img" aria-label="Время ${t}">${t.split('').map(c=>c===':'?'<b>:</b>':`<span class="digit">${c}</span>`).join('')}</div>`;}
 function tower(t){const[h,m]=t.split(':').map(Number);return `<div class="tower-clock" aria-hidden="true"><i class="hour-hand" style="transform:rotate(${h%12*30+m*.5}deg)"></i><i class="minute-hand" style="transform:rotate(${m*6}deg)"></i></div>`;}
 const posNames={up:'上',down:'下',in:'里',front:'前面',behind:'后面',left:'左边',right:'右边',beside:'旁边',middle:'中间'};
-function scene(kind='read',time){if(['music','tv'].includes(kind))return `<div class="scene">${img(kind)}</div>`;if(posNames[kind])return `<div class="scene position" data-pos="${kind}">${img('room')}${img('desk','desk')}${img('book','book')}${['front','behind'].includes(kind)?sp('walk','position-actor'):''}</div>`;
+function scene(kind='read',time){if(['music','tv'].includes(kind))return `<div class="scene">${img(kind)}</div>`;if(posNames[kind])return `<div class="scene position" data-pos="${kind}"><img class="back book-study" src="assets/book-study.svg" alt="" decoding="async">
+<img class="back book-house" src="assets/room.png" alt="" decoding="async">
+<span class="book-light" aria-hidden="true"></span>${img('desk','desk')}${img('book','book')}${['front','behind'].includes(kind)?sp('walk','position-actor'):''}</div>`;
 let bg=['walk','return','telescope','near'].includes(kind)?'street':kind==='write'?'classroom':'room';let a=['near','return'].includes(kind)?'walk':kind;
 return `<div class="scene ${kind==='sleep'?'night':''}" data-kind="${kind}">${img(bg)}${sp(a,'actor')}${kind==='wake'?'<div class="curtains"><span></span><span></span></div>':''}${['telescope','near'].includes(kind)?'<div class="spot"></div>':''}${kind==='near'?'<div class="corner"></div>':''}${time?clock(time)+(bg==='street'?tower(time):''):''}</div>`;}
 function setSprite(el,name){if(!el)return;el.dataset.sprite=name;el.style.backgroundImage=`url('assets/${name}.png')`;el.dataset.frame='0';}
@@ -30,21 +32,86 @@ function mountScenes(){queue=[];$$('.scene').forEach(sc=>{const a=$('.actor',sc)
 function react(ok){clearTimeout(feedbackTimer);const r=$('#reaction');r.hidden=false;setSprite($('.sprite',r),ok?'happy':'cry');$('.sprite',r).classList.toggle('joy',ok);$('p',r).textContent=ok?'Верно! Продолжаем.':'Попробуй ещё раз. Ты справишься!';feedbackTimer=setTimeout(()=>r.hidden=true,2800);}
 function feedback(ok,text,target=$('.feedback',app)){if(target){target.textContent=text||(ok?'Верно!':'Попробуй ещё раз.');target.classList.toggle('bad',!ok);}say(text||(ok?'Верно!':'Попробуй ещё раз.'));react(ok);}
 const ICON_CELLS={words:0,book:0,grammar:1,practice:1,questions:2,fill:3,scenes:4,scene:4,games:5,game:5,translate:6,errors:7,build:8,reading:9,read:9,menu:10,check:11};
-function icon(id){if(id==='next'||id==='back')return `<svg class="icon pixel-arrow ${id==='back'?'arrow-back':''}" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3e315d" d="M9 2h4v4h4v4h4v4h-4v4h-4v4H9v-6h4v-2H3v-4h10V8H9Z"/><path fill="#ccb8e9" d="M10 3h2v4h4v4h-3V8h-3ZM4 11h9v1H4Z"/></svg>`;const cell=ICON_CELLS[id]??0;return `<i class="icon pixel-object" style="--ix:${cell%4};--iy:${Math.floor(cell/4)}" aria-hidden="true"></i>`;}
-const GROUPS=[['words','Слова','book'],['reading','Чтение','read'],['practice','Практика','practice'],['scenes','Сценки','scene'],['games','Игры','game']];
-const sectionGroup=id=>['words','reading','scenes','games'].includes(id)?id:'practice';
+function icon(id){if(id==='homework')return '<svg class="icon homework-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#564268" d="M4 3h12v2h2v2h2v14H4z"/><path fill="#fbe7ae" d="M6 5h9v5h3v9H6z"/><path fill="#d3a8df" d="M15 5h1v2h2v2h-3z"/><path fill="#a3628a" d="M8 11h8v2H8zm0 4h6v2H8z"/><path fill="#fff6d8" d="M6 5h2v14H6z"/></svg>';if(id==='next'||id==='back')return `<svg class="icon pixel-arrow ${id==='back'?'arrow-back':''}" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3e315d" d="M9 2h4v4h4v4h4v4h-4v4h-4v4H9v-6h4v-2H3v-4h10V8H9Z"/><path fill="#ccb8e9" d="M10 3h2v4h4v4h-3V8h-3ZM4 11h9v1H4Z"/></svg>`;const cell=ICON_CELLS[id]??0;return `<i class="icon pixel-object" style="--ix:${cell%4};--iy:${Math.floor(cell/4)}" aria-hidden="true"></i>`;}
+const GROUPS=[
+  ['words','Слова','words','Словарик и тренировка'],
+  ['reading','Текст','reading','История с котом'],
+  ['grammar','Правила','grammar','Как строить фразы'],
+  ['tasks','Задания','build','Упражнения, сценки и игры'],
+  ['homework','Домашнее задание','homework','PDF для печати']
+];
+const TASKS=[
+  ['build','Собери предложение'],['questions','Ответь на вопросы'],['errors','Исправь ошибку'],
+  ['fill','Вставь слово'],['translate','Переведи'],['scenes','Сценки'],['games','Игры']
+];
+const sectionGroup=id=>['words','reading','grammar','homework'].includes(id)?id:'tasks';
+const numberOf=l=>L.indexOf(l)+1;
+const HOMEWORK=new Set([3,9]);
 const switchNodes=new Map();
 function switchKey(box){return box.id||$('button',box)?.dataset.act||'switch';}
 function rememberSwitches(){for(const box of $$('.slide-switch')){const node=$('.switch-indicator',box);if(!node)continue;const css=getComputedStyle(node);switchNodes.set(switchKey(box),{node,width:css.width,height:css.height,transform:css.transform});}}
 function slideSwitches(){for(const box of $$('.slide-switch')){const key=switchKey(box),saved=switchNodes.get(key);let indicator=$('.switch-indicator',box),attached=false;if(!indicator){indicator=saved?.node||document.createElement('span');indicator.className='switch-indicator';indicator.setAttribute('aria-hidden','true');box.prepend(indicator);attached=true;}const active=$('button.chosen,button.selected,button[aria-selected="true"]',box)||$('button',box);if(!active)continue;const target={width:active.offsetWidth+'px',height:active.offsetHeight+'px',transform:`translate(${active.offsetLeft}px,${active.offsetTop}px)`},tag=JSON.stringify(target);if(indicator._pending===tag)continue;const apply=()=>{Object.assign(indicator.style,target);switchNodes.set(key,{node:indicator,...target});indicator._pending=null;};if(attached&&saved){indicator._pending=tag;const token=(indicator._epoch||0)+1;indicator._epoch=token;Object.assign(indicator.style,{transition:'none',width:saved.width,height:saved.height,transform:saved.transform});void indicator.offsetWidth;requestAnimationFrame(()=>{if(!indicator.isConnected||indicator._epoch!==token)return;indicator.style.transition='';apply();});}else if(attached){indicator.style.transition='none';apply();void indicator.offsetWidth;indicator.style.transition='';}else{indicator.style.transition='';apply();}}}
-function dock(){const el=$('#lesson-dock');el.hidden=state.view!=='activity';if(el.hidden)return;if(!$('[data-act=nav-group]',el))el.innerHTML=GROUPS.map(([id,label,ic])=>act(icon(ic)+`<span>${label}</span>`,'nav-group','',`data-group="${id}" role="tab"`)).join('');$$('[data-group]',el).forEach(button=>button.setAttribute('aria-selected',sectionGroup(state.section)===button.dataset.group));el.classList.add('slide-switch');el.setAttribute('role','tablist');slideSwitches();}
+function dock(){
+  const el=$('#lesson-dock'), taskMenu=state.view==='parts'&&state.partsFilter==='practice';
+  el.hidden=state.view!=='activity'&&!taskMenu;
+  if(el.hidden)return;
+  if(!$('[data-act=nav-group]',el))el.innerHTML=GROUPS.map(([id,label,ic])=>act(icon(ic)+`<span>${id==='homework'?'ДЗ':label}</span>`,'nav-group','',`data-group="${id}" aria-label="${label}"`)).join('');
+  $$('[data-group]',el).forEach(button=>{
+    const active=(taskMenu?'tasks':sectionGroup(state.section))===button.dataset.group;
+    button.classList.toggle('chosen',active);
+    if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+  });
+  el.classList.add('slide-switch');
+  slideSwitches();
+}
 function crumb(target,label){return `<button class="crumb-button" data-act="${target}">${icon('back')}<span>${label}</span></button>`;}
 function home(){app.innerHTML=`<div class="welcome"><div class="welcome-pair">${sp('write','welcome-cat')}<div class="writing-paper"><div class="hero-character cn" aria-label="学 — учиться">学</div></div></div>${act(`<span>${loading?'Загрузка…':'Начать'}</span>${icon('next')}`,'start','start',loading?'disabled':'')}</div>`;}
 function thumbnail(l){if(posNames[l.scene])return scene(l.scene);const bg=l.scene==='write'?'classroom':['walk','return','telescope'].includes(l.scene)?'street':'room';return `<div class="scene chapter-scene">${img(bg)}${sp(l.scene,'thumb-actor')}</div>`;}
-function lessonsView(){app.innerHTML=`<div class="page-heading">${crumb('welcome','К началу')}<h1>Выбери урок</h1></div><div class="chapter-list">${L.map(l=>`<button class="chapter" data-lesson="${l.id}">${thumbnail(l)}<span class="chapter-copy"><strong>${esc(l.title)}</strong><span class="chapter-words cn">${l.words.slice(0,3).map(w=>`<span>${w.han}</span>`).join('')}</span>${l.next?'<span class="chapter-tag">Новые слова о положении предметов</span>':''}</span>${icon('next')}</button>`).join('')}</div>`;mountScenes();}
-function partsView(filter){const l=lesson(),parts=filter==='practice'?SEC.filter(([id])=>sectionGroup(id)==='practice'):SEC;app.innerHTML=`<div class="page-heading">${crumb('lessons','Все уроки')}<h1>${esc(l.title)}</h1></div><h2 class="menu-title">${filter==='practice'?'Выбери упражнение':'Чем займёмся?'}</h2><div class="parts-grid">${parts.map(([id,n])=>`<button class="part-card" data-act="section" data-section="${id}">${icon(id)}<span>${n}</span>${icon('next')}</button>`).join('')}</div>`;}
-function chrome(){app.innerHTML=`<div class="page-heading">${crumb('parts','Задания урока')}<h1>${esc(lesson().title)}</h1></div><div id="content"></div><footer class="lesson-footer"><p>Выполнено заданий: <span id="solved-count">${count(lesson())}</span></p>${act('Пройти заново','reset-topic','secondary small')}</footer>`;}
-function render(){rememberSwitches();queue=[];$('#reaction').hidden=true;run={};document.body.dataset.view=state.view;$('#lesson-dock').hidden=state.view!=='activity';if(state.view==='welcome')home();else if(state.view==='lessons')lessonsView();else if(state.view==='parts')partsView(state.partsFilter);else{chrome();const c=$('#content');({words:wordsView,reading:readingView,grammar:grammarView,scenes:scenesView,games:gamesView}[state.section]||taskView)(c);mountScenes();if(state.section==='games'&&state.game==='ttt')placePawn();}dock();slideSwitches();save();}
+function lessonsView(){
+  app.innerHTML=`<header class="course-mast">
+    <div><h1>Китайский вместе с котом</h1><p>Выбери урок</p></div>
+    ${sp('read','mast-cat')}
+  </header>
+  <div class="chapter-list">${L.map(l=>`<button class="chapter" data-lesson="${l.id}">
+    ${thumbnail(l)}
+    <span class="chapter-copy">
+      <span class="lesson-number">Урок ${numberOf(l)}</span>
+      <strong>${esc(l.title)}</strong>
+      <span class="chapter-words cn" lang="zh-Hans">${l.words.slice(0,3).map(w=>`<span>${esc(w.han)}</span>`).join('')}</span>
+    </span>${icon('next')}
+  </button>`).join('')}</div>`;
+  mountScenes();
+}
+function lessonHeading(target,label,title=''){
+  const l=lesson();
+  return `<div class="page-heading lesson-heading">${crumb(target,label)}
+    <p class="lesson-number">Урок ${numberOf(l)}</p>
+    <h1>${esc(title||l.title)}</h1>${title?`<p class="lesson-topic">${esc(l.title)}</p>`:''}
+  </div>`;
+}
+function partsView(filter){
+  const practice=filter==='practice', parts=practice?TASKS:GROUPS;
+  app.innerHTML=`${practice?lessonHeading('parts','К разделам урока','Задания'):lessonHeading('lessons','Все уроки')}
+    <div class="parts-grid lesson-parts ${practice?'task-menu':'section-menu'}">
+      ${parts.map(([id,label,ic,sub])=>`<button class="part-card lesson-part ${id==='homework'?'homework-part':''}" data-act="${id==='tasks'?'task-menu':'section'}" data-section="${id}">
+        ${icon(ic||id)}<span class="part-copy"><strong>${label}</strong>${sub?`<small>${id==='homework'&&!HOMEWORK.has(numberOf(lesson()))?'PDF пока не добавлен':sub}</small>`:''}</span>${icon('next')}
+      </button>`).join('')}
+    </div>`;
+}
+function chrome(){
+  app.innerHTML=`${lessonHeading(sectionGroup(state.section)==='tasks'?'task-menu':'parts',sectionGroup(state.section)==='tasks'?'К заданиям':'К разделам урока')}
+    <div id="content"></div>${state.section==='homework'?'':`<footer class="lesson-footer"><p>Выполнено заданий: <span id="solved-count">${count(lesson())}</span></p>${act('Пройти заново','reset-topic','secondary small')}</footer>`}`;
+}
+function homeworkView(c){
+  const n=numberOf(lesson()),available=HOMEWORK.has(n);
+  c.innerHTML=`<section class="homework-sheet" aria-labelledby="homework-title">
+    ${icon('homework')}<div><h2 id="homework-title">Домашнее задание</h2>
+      <p>${!available?'PDF к этому уроку пока не добавлен.':n===9?'Заполни кроссворд, пропиши новые слова и собери четыре предложения.':'Открой лист с заданиями к этому уроку.'}</p>
+      ${available?`<a class="pdf-link" href="homework/lesson-${n}.pdf" target="_blank" rel="noopener">Открыть PDF <svg class="pdf-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#e1ccf4" d="M9 3h6v3h3v3h4v6h-4v3h-3v3H9v-6H2V9h7z"/><path fill="#fff3d3" d="M11 5h2v3h3v3h4v2h-4v3h-3v3h-2v-6H4v-2h7z"/></svg></a>`:''}
+    </div>
+  </section>`;
+}
+function render(){rememberSwitches();queue=[];$('#reaction').hidden=true;run={};document.body.dataset.view=state.view;$('#lesson-dock').hidden=state.view!=='activity';if(state.view==='welcome')home();else if(state.view==='lessons')lessonsView();else if(state.view==='parts')partsView(state.partsFilter);else{chrome();const c=$('#content');({words:wordsView,reading:readingView,grammar:grammarView,homework:homeworkView,scenes:scenesView,games:gamesView}[state.section]||taskView)(c);mountScenes();if(state.section==='games'&&state.game==='ttt')placePawn();}dock();slideSwitches();save();}
 let activeTransition,navAnimation;
 function navigate(update,back=false){
   activeTransition?.skipTransition();navAnimation?.cancel();
@@ -54,10 +121,18 @@ function navigate(update,back=false){
   if(document.startViewTransition){const transition=document.startViewTransition(commit);activeTransition=transition;transition.ready.catch(()=>{});transition.finished.catch(()=>{}).finally(()=>{if(activeTransition===transition)activeTransition=null;});}
   else{commit();navAnimation=app.animate([{opacity:.3,transform:`translateY(${back?-8:12}px)`},{opacity:1,transform:'translateY(0)'}],{duration:280,easing:'cubic-bezier(.16,1,.3,1)'});}
 }
-function chooseLesson(id){if(!L.some(l=>l.id===id))return;gameEpoch++;state.lesson=id;state.view='parts';state.partsFilter=null;matchState=null;game=null;memo=null;search=null;navigate(render);}
-function menu(view,filter=null){cancelRound();gameEpoch++;state.view=view;state.partsFilter=filter;navigate(render,view!=='lessons'||document.body.dataset.view!=='welcome');}
+function writeRoute(){
+  const url=new URL(location.href);
+  if(state.view==='lessons'||state.view==='welcome')url.searchParams.delete('lesson');else url.searchParams.set('lesson',state.lesson);
+  if(state.view==='activity')url.searchParams.set('section',state.section);
+  else if(state.view==='parts'&&state.partsFilter==='practice')url.searchParams.set('section','tasks');
+  else url.searchParams.delete('section');
+  if(url.href!==location.href)history.pushState(null,'',url);
+}
+function chooseLesson(id){if(!L.some(l=>l.id===id))return;gameEpoch++;state.lesson=id;state.view='parts';state.partsFilter=null;matchState=null;game=null;memo=null;search=null;writeRoute();navigate(render);}
+function menu(view,filter=null){cancelRound();gameEpoch++;state.view=view;state.partsFilter=filter;writeRoute();navigate(render,view!=='lessons'||document.body.dataset.view!=='welcome');}
 function cancelRound(){if(game?.busy){game.busy=false;game.pending=null;game.message='Продолжи игру. Брось кубик.';}if(memo?.busy){memo.busy=false;memo.flipped=[];}}
-function section(id){if(!SEC.some(x=>x[0]===id))return;cancelRound();gameEpoch++;state.section=id;state.home=false;state.view='activity';navigate(render);}
+function section(id){if(!SEC.some(x=>x[0]===id))return;cancelRound();gameEpoch++;state.section=id;state.home=false;state.view='activity';writeRoute();navigate(render);}
 function progressText(){const e=$('#solved-count');if(e)e.textContent=count(lesson());}
 let matchState=null;
 function wordsView(c){const l=lesson();run.wordMode='learn';c.innerHTML=`<div class="section-title"><h2>Слова и сочетания</h2><p class="muted">Прочитай слово. Нажми на иероглифы, чтобы потренироваться писать.</p><div class="actions">${act('Словарик','word-learn','secondary')}${act('Соедини пары','word-match')}</div></div><div id="word-body"></div>`;wordLearn();}
@@ -123,7 +198,7 @@ function clearInk(){const cv=$('#ink'),ctx=cv.getContext('2d');ctx.clearRect(0,0
 let drawing=false;const cv=$('#ink'),ctx=cv.getContext('2d');function point(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*800/r.width,(e.clientY-r.top)*320/r.height];}cv.onpointerdown=e=>{drawing=true;cv.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...point(e));};cv.onpointermove=e=>{if(!drawing)return;ctx.strokeStyle='#514071';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineTo(...point(e));ctx.stroke();};cv.onpointerup=cv.onpointercancel=()=>drawing=false;$('#writing').addEventListener('close',()=>previousFocus?.focus());
 app.addEventListener('dragstart',e=>{const b=e.target.closest('[data-token]');if(b)e.dataTransfer.setData('text/plain',b.dataset.token);});app.addEventListener('dragover',e=>{if(e.target.closest('.assembly'))e.preventDefault();});app.addEventListener('drop',e=>{const z=e.target.closest('.assembly');if(!z||!run.item?.tokens)return;e.preventDefault();const i=+e.dataTransfer.getData('text/plain');if(!Number.isInteger(i)||i<0||i>=run.item.tokens.length)return;run.order=run.order.filter(v=>v!==i);if(z.classList.contains('answer'))run.order.push(i);assembly();});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.lesson){chooseLesson(b.dataset.lesson);return;}const a=b.dataset.act;if(!a)return;
-if(a==='start'||a==='lessons')menu('lessons');if(a==='welcome')menu('welcome');if(a==='parts')menu('parts');if(a==='nav-group'){if(b.dataset.group==='practice')menu('parts','practice');else section(b.dataset.group);}if(a==='game-pool'){state.all=b.dataset.pool==='all';resetGames();render();}if(a==='section')section(b.dataset.section);
+if(a==='start'||a==='lessons')menu('lessons');if(a==='welcome')menu('welcome');if(a==='parts')menu('parts');if(a==='task-menu')menu('parts','practice');if(a==='nav-group'){if(b.dataset.group==='tasks'){if(!(state.view==='parts'&&state.partsFilter==='practice'))menu('parts','practice');}else if(state.view!=='activity'||b.dataset.group!==state.section)section(b.dataset.group);}if(a==='game-pool'){state.all=b.dataset.pool==='all';resetGames();render();}if(a==='section')section(b.dataset.section);
 if(a==='dismiss')$('#reaction').hidden=true;if(a==='word-learn')wordLearn();if(a==='word-match')matchStart();if(a==='word-remix')matchStart(true);if(a==='match')matchClick(b);if(a==='write')openWriting(+b.dataset.word);if(a==='clear-ink')clearInk();if(a==='close-writing')$('#writing').close();
 if(a==='reading-py'||a==='reading-ru'){const cls=a==='reading-py'?'show-py':'show-ru';const enabled=$('#story').classList.toggle(cls);b.setAttribute('aria-pressed',enabled);}if(a==='story-line'){$('#reading-scene').innerHTML=scene(kindFor(lesson().sentences[+b.dataset.sentence]));mountScenes();}if(a==='read-done'){mark('reading');progressText();feedback(true,'История прочитана. Теперь ответь на вопросы.');}if(a==='to-build')section('build');
 if(a==='choice'){run.choice=+b.dataset.choice;$$('[data-act=choice]').forEach(x=>x.classList.toggle('selected',x===b));}if(a==='add-token'){run.order.push(+b.dataset.token);assembly();}if(a==='remove-token'){run.order=run.order.filter(i=>i!==+b.dataset.token);assembly();}if(a==='clear-build'){run.order=[];assembly();}if(a==='check')checkTask();if(a==='hint')hint();if(a==='prev')nextTask(-1);if(a==='next')nextTask(1);
@@ -132,6 +207,22 @@ if(a==='game'){resetGames();state.game=b.dataset.game;render();}if(a==='roll')ro
 if(a==='reset-topic'){Object.keys(state.solved).filter(k=>k.startsWith(lesson().id+':')).forEach(k=>delete state.solved[k]);Object.keys(state.positions).filter(k=>k.startsWith(lesson().id+':')).forEach(k=>delete state.positions[k]);resetGames();matchState=null;render();say('Тема готова к повторению.');}save();});
 document.addEventListener('keydown',e=>{if(e.target.closest('#lesson-dock')&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){const tabs=$$('#lesson-dock button');let i=tabs.indexOf(e.target);i=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;e.preventDefault();tabs[i].focus();}if(e.key==='Escape')$('#reaction').hidden=true;if(e.key==='Enter'&&e.target.id==='typed'){e.preventDefault();checkTask();}});window.addEventListener('resize',()=>{placePawn();slideSwitches();});
 document.body.classList.toggle('paused',state.paused);
-const url=new URL(location.href),li=url.searchParams.get('lesson'),se=url.searchParams.get('section');if(L.some(l=>l.id===li)){state.lesson=li;state.home=false;state.view='parts';}if(SEC.some(s=>s[0]===se)){state.section=se;state.home=false;state.view='activity';}if(['time','location','schedule','position'].includes(url.searchParams.get('mode')))scMode=url.searchParams.get('mode');if(['ttt','memo','search'].includes(url.searchParams.get('game')))state.game=url.searchParams.get('game');
+function readRoute(){
+  const url=new URL(location.href),li=url.searchParams.get('lesson'),se=url.searchParams.get('section');
+  if(L.some(l=>l.id===li)){state.lesson=li;state.home=false;state.view='parts';}
+  else state.view='lessons';
+  state.partsFilter=null;
+  if(se==='tasks'){state.view='parts';state.partsFilter='practice';}
+  else if(SEC.some(s=>s[0]===se)){state.section=se;state.home=false;state.view='activity';}
+  if(['time','location','schedule','position'].includes(url.searchParams.get('mode')))scMode=url.searchParams.get('mode');
+  if(['ttt','memo','search'].includes(url.searchParams.get('game')))state.game=url.searchParams.get('game');
+}
+readRoute();
+window.addEventListener('popstate',()=>{
+  cancelRound();gameEpoch++;
+  const previous=state.lesson;readRoute();
+  if(previous!==state.lesson){matchState=null;game=null;memo=null;search=null;}
+  navigate(render,true);
+});
 window.VASYA_APP={L,state,lesson,section,chooseLesson,render,accepted,norm,roll,resetGames,gameQuestion,get run(){return run},get game(){return game},set game(v){game=v},get memo(){return memo},get search(){return search},get match(){return matchState},tttView,gameCheck,tCN,menu};render();Promise.allSettled([document.fonts.ready,...['write','read'].map(n=>{const im=new Image();im.src='assets/'+n+'.png';return im.decode();})]).then(()=>{loading=false;if(state.view==='welcome'){const b=$('[data-act=start]');if(b){b.disabled=false;b.innerHTML=`<span>Начать</span>${icon('next')}`;}}});
 })();

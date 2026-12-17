@@ -1,0 +1,100 @@
+body.ax-shell.ax-modern{--m-ink:#213b33;--m-soft:#506e62;--m-jade:#275c4a;--m-line:#ffffffe3;--m-paper:#fffff6bf;--m-shadow:0 10px 24px #2c403519;--m-edge:1px solid #ffffffb8;isolation:isolate;min-height:100dvh;background:#e6d6ad;color:var(--m-ink);font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+body.ax-modern::before,body.ax-modern::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-2}
+body.ax-modern::before{inset:-25px;background:var(--ax-painted-paper) center / cover no-repeat;filter:blur(19px) saturate(.78)}
+body.ax-modern::after{background:#e8e4c15c;z-index:-1}
+body.ax-shell.ax-modern .app{max-width:1070px;margin:0 auto;min-height:100dvh;padding:0 clamp(12px,4vw,36px) 38px;background:none;border:0;box-shadow:none}
+body.ax-shell.ax-modern :is(.panel,.word-sheet,.ax-homework,.ax-practice-card,.ax-mentor,dialog,.ax-list,.ax-lesson-grid,.ax-board-text,.ax-homework-hub){border:var(--m-edge);border-image:none;border-radius:20px;box-shadow:var(--m-shadow);background:var(--m-paper);color:var(--m-ink)}
+body.ax-shell.ax-modern :is(h1,h2,h3){color:var(--m-ink)}
+body.ax-shell.ax-modern :is(.ax-homework-hub,.ax-game-choices){max-width:720px}
+body.ax-shell.ax-modern .ax-homework-hub .ax-list{box-shadow:none;border:0;background:transparent;margin:0;padding:0}
+body.ax-shell.ax-modern .ax-homework-hub{padding:12px 20px}
+body.ax-shell.ax-modern .ax-rail{top:0;position:sticky;z-index:10;min-height:0;justify-content:center;gap:14px;width:max-content;max-width:100%;margin:0 auto 20px;padding:8px 0;background:none;border:none;box-shadow:none}
+.ax-modern-dock{display:flex;align-items:center;gap:3px;padding:4px;background:#fffdf1e8;border:1px solid #ffffffd6;border-radius:24px;box-shadow:0 5px 16px #2a473e22;backdrop-filter:blur(14px)}
+body.ax-shell.ax-modern button.ax-modern-nav{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:7px 15px;border:0;border-image:none;border-radius:17px;color:var(--m-soft);background:transparent;font-size:14px;font-weight:690;box-shadow:none}
+body.ax-shell.ax-modern button.ax-modern-nav[aria-current=page]{background:#d8e9dc;color:#1d503f}
+body.ax-modern :is(.ax-modern-nav,.ax-modern-tabs button,.ax-icon-btn) svg{width:26px;height:26px;flex-shrink:0;vertical-align:middle}
+body.ax-shell.ax-modern button.ax-icon-btn{display:inline-grid;place-items:center;min-height:48px;min-width:48px;width:48px;height:48px;padding:4px;border:var(--m-edge);border-image:none;border-radius:16px;background:#fffcef;color:#2d5a48;box-shadow:0 3px 0 #b6b99b87,0 6px 12px #334e3320;transition:transform .23s ease,box-shadow .3s ease,background-color .2s ease}
+body.ax-shell.ax-modern .ax-modern-settings{background:#fffcefdb}
+body.ax-shell.ax-modern :is(button.ax-modern-nav,button.ax-icon-btn,.ax-current-lesson,.ax-lesson-tile,.ax-modern-tabs button){background-image:none!important}
+body.ax-shell.ax-modern button.ax-icon-btn:disabled{opacity:.42;box-shadow:none}
+body.ax-shell.ax-modern button.primary:not(.ax-icon-btn){color:#fffdf0;background:#2c6350;border:1px solid #4d8169;border-image:none;border-radius:14px;box-shadow:0 4px 0 #214d3d}
+body.ax-shell.ax-modern button:not(.primary):not(.ax-modern-nav):not(.ax-modern-settings):not(.ax-lesson-tile):not(.ax-icon-btn):not(.ax-flow-tab):not(.ax-current-lesson):not(.ax-link):not(.tic-cell):not(.memory-card13):not(.place-plaque){border-image:none;border-radius:13px;border-color:#a9baa17a}
+body.ax-shell.ax-modern .ax-lesson-grid.ax-modern-grid{position:relative;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px;margin:0;width:100%;max-width:none;border-radius:25px;background:#fcfbede8}
+body.ax-shell.ax-modern .ax-lesson-grid .ax-lesson-tile{min-width:0;min-height:80px;text-align:left;display:grid;grid-template-columns:48px minmax(0,1fr) 22px;gap:9px;padding:8px 10px;color:var(--m-ink);border:1px solid #d5dac6;border-image:none;border-radius:17px;background:#f6f7eacc;box-shadow:0 2px 0 #dce5d2;transition:transform .25s ease,box-shadow .22s ease,background-color .21s ease}
+body.ax-modern .ax-lesson-grid .ax-lesson-art>.ax-round-art{width:48px;height:48px;filter:none;border-radius:50%}
+body.ax-modern .ax-topic-name{font-weight:680;line-height:1.15;overflow-wrap:anywhere}
+body.ax-modern .ax-topic-arrow{opacity:.74;display:block}
+body.ax-modern .ax-topic-arrow svg{width:21px;height:21px;display:block}
+.ax-modern-entry{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.58fr);align-items:end;gap:18px;min-height:min(65vh,490px);padding:16px 0 42px}
+.ax-ambient-cast{position:relative;display:flex;justify-content:center;align-items:end;isolation:isolate;height:100%;min-height:200px;max-height:378px;padding-bottom:8px}
+.ax-ambient-cast img{width:35%;height:75%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 11px 8px #2a331c43);margin:0 -4%}
+.ax-ambient-cast .ax-kirin{width:50%;height:94%;z-index:1}
+.ax-ambient-cast .ax-lilu,.ax-ambient-cast .ax-gosha{z-index:2}
+.ax-modern-lessonbar{max-width:790px;display:flex;align-items:center;gap:14px;justify-content:space-between;margin:0 auto 14px}
+body.ax-shell.ax-modern .ax-current-lesson{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:8px 12px;border:1px solid #ffffffa1;border-radius:16px;background:#fcfaebdb;border-image:none;box-shadow:none;text-align:left;line-height:1.13;color:#2b5b4b}
+.ax-current-lesson svg{width:23px;height:23px;flex:none}
+.ax-modern-tabs{flex:0 1 415px;isolation:isolate;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;gap:0;min-width:0;border-radius:19px;border:1px solid #fff9;background:#f9faedf2;box-shadow:0 4px 12px #2c403513}
+.ax-modern-segment{z-index:-1;position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/4);transform:translateX(calc(var(--step)*100%));border-radius:14px;background:#d9e8d8}
+body.ax-shell.ax-modern .ax-modern-tabs button{min-width:0;min-height:52px;padding:4px 7px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;box-shadow:none;border:0;border-image:none;border-radius:13px;background:transparent;color:#4e6d61;font-size:12px;font-weight:690;line-height:1}
+body.ax-shell.ax-modern .ax-modern-tabs button[aria-current=step]{color:#1e5743}
+body.ax-shell.ax-modern .ax-mentor{max-width:790px;grid-template-columns:60px minmax(0,1fr) 48px;gap:12px;margin:0 auto;padding:10px 12px;background:#edf3dfec;box-shadow:0 5px 16px #2d4d3819}
+body.ax-modern .ax-mentor-image{width:60px;height:64px;object-fit:contain}
+body.ax-modern .ax-mentor .ax-mentor-text p{color:#2c4035}
+body.ax-modern .ax-mentor .ax-mentor-text strong{color:#2c6451}
+body.ax-shell.ax-modern .stage{border:3px solid #fef8e3;border-image:none;border-radius:19px;box-shadow:var(--m-shadow)}
+body.ax-shell.ax-modern .ax-blackboard-scene{border:3px solid #fef8e8;border-image:none;box-shadow:var(--m-shadow);border-radius:21px;background-color:#72977d}
+body.ax-shell.ax-modern .ax-blackboard-scene .ax-board-text{background:#1e483bea;color:#fff4d8;border-color:#cfe1c56e}
+body.ax-modern .ax-blackboard-scene .ax-latin,body.ax-modern .ax-blackboard-scene .ax-trans{color:#fff5da}
+body.ax-shell.ax-modern :is(.ax-game-choices,.ax-homework-hub) .ax-link{border:0;border-bottom:1px solid #bbcaac;border-image:none;border-radius:10px;background:transparent;color:var(--m-ink);box-shadow:none}
+body.ax-shell.ax-modern :is(.ax-game-choices,.ax-homework-hub) .ax-link:hover{background:#dce7cf}
+body.ax-modern :is(.ax-game-choices,.ax-homework-hub) .ax-link svg:last-child{width:24px;height:24px}
+body.ax-modern .ax-archive-tile{border:1px solid #d9e0ca;border-image:none;border-radius:13px}
+body.ax-modern .ax-copy-word{border-color:#b4c6ac}
+body.ax-modern .ax-word-bank span{border-radius:9px;background:#e7eddb;padding:1px 5px}
+body.ax-modern .ax-modern-picker{max-width:505px;background:#fdfcf1}
+.ax-modern-picker-items{display:grid;margin-top:12px;gap:3px}
+body.ax-modern .ax-modern-picker-items button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:0;border-radius:12px;background:#f1f3e7;padding:8px 12px;box-shadow:none}
+body.ax-modern .ax-modern-picker-items button[aria-current=page]{background:#d9ebda}
+.ax-modern-picker-items svg{width:24px;height:24px;flex:none}
+body.ax-shell.ax-modern :is(.race-cell,.tic-cell,.place-plaque){border-image:none;border:1px solid #aebd9c;border-radius:9px}
+body.ax-shell.ax-modern .race-cell{background:#f2f1d8ed}
+body.ax-shell.ax-modern .tic-cell{background:#f5edd6eb}
+body.ax-shell.ax-modern .memory-inner13{border-image:none}
+body.ax-shell.ax-modern .ax-icon-btn:active,body.ax-shell.ax-modern .ax-lesson-tile:active,body.ax-shell.ax-modern button.primary:active{transform:translateY(3px) scale(.98);box-shadow:0 1px 0 #62775153;transition-duration:.075s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){body.ax-shell.ax-modern :is(.ax-icon-btn,.ax-lesson-tile):hover:not(:disabled){transform:translateY(-2px) scale(1.015);background:#fffff1;box-shadow:0 6px 0 #bdc59e87,0 10px 16px #254b3622}}
+@media(max-width:720px){
+ body.ax-shell.ax-modern .app{padding:12px 12px calc(88px + env(safe-area-inset-bottom))}
+ body.ax-shell.ax-modern .ax-rail{position:fixed;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);margin:0;padding:0;z-index:12;gap:6px;max-width:calc(100% - 18px);align-items:center}
+ .ax-modern-dock{gap:2px;padding:3px;border-radius:20px}
+ body.ax-shell.ax-modern button.ax-modern-nav{min-height:50px;min-width:58px;padding:4px 8px;display:flex;flex-direction:column;gap:2px;border-radius:16px;font-size:11px}
+ body.ax-shell.ax-modern button.ax-modern-nav svg{width:21px;height:21px}
+ body.ax-shell.ax-modern .ax-modern-settings{width:42px;height:47px;min-width:42px;min-height:47px;border-radius:15px}
+ .ax-modern-entry{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:0;min-height:0}
+ .ax-ambient-cast{order:-1;min-height:0;height:125px;padding:0 32px}
+ .ax-ambient-cast img{width:31%;height:81%;margin:0 -2%}
+ .ax-ambient-cast .ax-kirin{width:38%;height:100%}
+ body.ax-shell.ax-modern .ax-lesson-grid.ax-modern-grid{gap:7px;padding:8px;margin:0}
+ body.ax-shell.ax-modern .ax-lesson-grid .ax-lesson-tile{min-height:78px;grid-template-columns:34px minmax(0,1fr);gap:5px;padding:5px;font-size:13px}
+ body.ax-modern .ax-topic-arrow{display:none}
+ body.ax-modern .ax-lesson-grid .ax-lesson-art>.ax-round-art{width:34px;height:34px}
+ .ax-modern-lessonbar{display:grid;gap:8px;margin-bottom:12px}
+ body.ax-shell.ax-modern .ax-current-lesson{min-height:44px;font-size:14px}
+ body.ax-shell.ax-modern .ax-mentor{grid-template-columns:44px minmax(0,1fr) 44px;padding:8px;gap:5px}
+ body.ax-modern .ax-mentor-image{width:42px;height:56px}
+ body.ax-shell.ax-modern .ax-mentor .ax-icon-btn{min-width:42px;width:42px;height:44px;min-height:44px}
+ body.ax-shell.ax-modern .ax-homework-hub{padding:8px 13px}
+}
+@media(max-width:350px){.ax-ambient-cast{height:104px}.ax-modern-entry{gap:4px}body.ax-shell.ax-modern .ax-lesson-grid .ax-lesson-tile{min-height:69px}}
+@media(prefers-reduced-motion:reduce){body.ax-shell.ax-modern *,body.ax-shell.ax-modern *::before,body.ax-shell.ax-modern *::after{transition:none!important}}
+/* The printed illustration stays; controls use one consistent silhouette. */
+body.ax-shell.ax-polished.ax-modern .ax-lesson-grid button.ax-lesson-tile{border-image:none;border:1px solid #d5dac6;border-radius:17px;background:#f3f6e8d9;color:#233f34;box-shadow:0 2px 0 #dce5d2;padding:8px 10px}
+body.ax-shell.ax-polished.ax-modern .ax-lesson-grid button.ax-lesson-tile:hover:not(:disabled){background:#e8f0df}
+body.ax-shell.ax-polished.ax-modern :is(.ax-modern-dock button[aria-current],.ax-modern-tabs button[aria-current],.ax-modern-picker-items button[aria-current]){color:#1b513e!important}
+body.ax-shell.ax-polished.ax-modern button.ax-text-link{border-image:none;border:1px solid #afc3a2aa;background:#f4f6e9e3;border-radius:13px;font-size:14px;box-shadow:none;padding:7px 14px}
+body.ax-shell.ax-polished.ax-modern .ax-link{border-image:none}
+body.ax-shell.ax-polished.ax-modern .word-actions button:not(.primary){border-image:none;border:1px solid #c1ceb491;background:#f5f8e9;box-shadow:none;border-radius:13px}
+body.ax-shell.ax-polished.ax-modern .toggle input+.switch{border-image:none;background:#d8e0ce;border:1px solid #bdc9b3;border-radius:30px}
+body.ax-shell.ax-polished.ax-modern .toggle input:checked+.switch{background:#5e8a73}
+body.ax-shell.ax-polished.ax-modern .toggle input+.switch::after{border:0;background:#fdfbf1;box-shadow:0 1px 5px #204a344a}
+@media(max-width:720px){body.ax-shell.ax-polished.ax-modern .ax-lesson-grid button.ax-lesson-tile{padding:5px}}
+body.ax-shell.ax-modern :is(.ax-modern-nav,.ax-modern-tabs button,.ax-lesson-tile,.ax-current-lesson,.ax-icon-btn):is(:hover,:active){translate:none;scale:none;rotate:none}
