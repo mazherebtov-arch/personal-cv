@@ -2456,4 +2456,150 @@ openCourse=function(n){
  }root.prepend(jump)
 };
 })();
+</script><!-- family --><style>#start,#lessons button,#family .btn,#all-lessons{
+ --edge:#ac91c3;position:relative;border:2px solid var(--ink);border-radius:8px;
+ box-shadow:inset 0 4px #ffffffaa,0 5px var(--edge),0 7px var(--ink),0 11px 12px #4523511a;
+ transition:transform .17s ease-out,box-shadow .16s;touch-action:manipulation}
+#start:before,#lessons button:before,#family .btn:before,#all-lessons:before{display:none}
+#start,#family .btn.primary{background:#7552a5;color:white;--edge:#53366c}
+#start{font-weight:bold;min-width:190px}
+@media(hover:hover){:is(#start,#lessons button,#family .btn,#all-lessons):not(:disabled):hover{transform:translateY(-3px) scale(1.015);z-index:2}}
+:is(#start,#lessons button,#family .btn,#all-lessons):not(:disabled):active{transform:translateY(5px) scale(.99);box-shadow:inset 0 3px #331d4821,0 2px var(--ink);transition-duration:.065s}
+#lessons .course-list{row-gap:28px}
+#lessons #holiday{margin:30px 0;background:#fff0d6;--edge:#dfad63}
+#holiday .course-illustration{border-radius:4px}
+#family h1{font-size:clamp(25px,4vw,36px)}
+#family .book-nav{gap:15px;margin-bottom:32px}
+#family .book-nav button{flex:auto}
+#family .source-note{margin:10px 0 18px}
+#family details{padding:14px 0;border-bottom:1px solid #cbb8da}
+#family summary{font-weight:650;color:#62428c;cursor:pointer;font-size:1.13em}
+#family details p{margin:8px 0}
+#family .fest-columns{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+#family h2{font-size:1.35em;margin:12px 0}
+#family .fest-lines{background:#fffaf1;border:2px solid #584068;padding:14px 20px;border-radius:8px;box-shadow:0 5px #cbb8da}
+#family .fest-lines details:last-child{border:0}
+#family .fest-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#family .fest-list span{display:flex;flex-direction:column;border-bottom:1px solid #d5c6df;padding:8px 0}
+#family .fest-list b{color:#694893}
+.hunt{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,1.9fr);gap:30px;align-items:start}
+.hunt-grid{display:grid;grid-template-columns:repeat(10,1fr);aspect-ratio:1;width:100%;max-width:640px;gap:2px;padding:4px;background:#d6c6e4;border:2px solid var(--ink);border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.hunt-grid button{padding:0;border:none;background:#fffaf1;font-size:clamp(14px,3vw,26px);font-weight:600;line-height:1;text-transform:uppercase;box-shadow:none;transform:none;border-radius:2px}
+.hunt-grid .done{background:#c9e6d3;color:#18492e}
+.hunt-grid .marked{background:#70509d;color:white}
+.hunt-list{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.hunt-list span{font-size:17px;font-weight:600;padding:4px 8px;background:#eee3f5;border-radius:5px}
+.hunt-list .done{background:#c9e6d3;text-decoration:line-through}
+#tonebox{padding:10px 0;scroll-margin:20px}
+#tonebox .btn{min-width:42px;padding:8px;margin:4px 9px 10px 0}
+#tonebox strong{font-size:24px;color:var(--purple)}
+#hunt-msg{font-weight:600;min-height:1.5em;margin:8px 0}
+@media(max-width:740px){#family .fest-columns,.hunt{grid-template-columns:1fr;gap:14px}.hunt-list span{font-size:15px}.hunt-grid{justify-self:center}.hunt-grid button{font-size:clamp(14px,4.7vw,24px)}#family .book-nav{gap:12px}#family .book-nav button{font-size:15px;padding:9px 7px}.hunt-list{margin:6px 0}}
+@media(prefers-reduced-motion:no-preference){
+.intro-cat{animation:floatCat 3s ease-in-out infinite;transform-origin:center bottom}
+#lessons .course-illustration{animation:floatCat 3.8s ease-in-out infinite;will-change:transform;contain:paint}
+#lessons.view.enter-right,#lessons.view.enter-left{animation:appearCat .24s ease-out}
+.intro-cat{will-change:transform}
+#lessons button:nth-child(even) .course-illustration{animation-delay:-1.6s}
+@keyframes floatCat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
+#lessons .course-item,#lessons .homework-entry,#lessons .control-course{animation:appearCat .35s ease-out backwards}
+@keyframes appearCat{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+}
+@media(prefers-reduced-motion:reduce){#start,#lessons button,#family .btn{transition:none!important;transform:none!important}}
+@media(min-width:741px){#family .hunt-grid{max-width:clamp(390px,calc(100dvh - 350px),640px);justify-self:center}}
+#family .hunt-grid{grid-template-rows:repeat(10,minmax(0,1fr))}
+#family .hunt-grid button{min-height:0}
+#lessons #holiday{display:grid;width:100%}
+@media(hover:hover){:is(#start,#lessons button,#family .btn,#all-lessons):not(:disabled):hover:active{transform:translateY(5px) scale(.99)}}
+#family .hunt{overflow-anchor:none}
+@media(max-width:740px){#family #tonebox:not(:empty){position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fffaf1;border-top:2px solid #70509d;text-align:center;padding:8px 8px max(16px,env(safe-area-inset-bottom))}#family #tonebox:not(:empty)+#hunt-msg{position:fixed;top:0;left:0;right:0;text-align:center;background:#fffaf1;z-index:101;margin:0}#family #tonebox:not(:empty)+#hunt-msg:empty{display:none}}
+</style><script>(()=>{
+const words=[
+['Xīnnián','Новый год','xin nian','12'],['kuàilè','радостный','kuai le','44'],['zhù','желать','zhu','4'],['shēngri','день рождения','sheng ri','10'],['lǐwù','подарок','li wu','34'],['dàngāo','торт','dan gao','41'],['péngyou','друг','peng you','20'],['jiějie','старшая сестра','jie jie','30'],['xuéxiào','школа','xue xiao','24'],['shǒu','рука','shou','3']];
+const page=document.createElement('section');page.hidden=true;page.id='family';page.className='view';$('#lessons').after(page);
+const prior=renderCourseList;
+renderCourseList=function(){
+ prior();
+ const card=document.createElement('button');card.id='holiday';card.className='course-item';
+ card.innerHTML='<div class="course-illustration" style="'+artStyle(artCell('routine',3,4,3))+'"></div><div class="course-label"><strong>Семья, друзья и праздники</strong><span>Поздравления и игра «Найди слово»</span><small>Повторение · 17 декабря</small></div>';
+ $('#open-control').after(card);
+ card.onclick=()=>{originalNavigate('family');sectionNav.hidden=true;$('#lesson-home').hidden=true;draw(0)}
+};renderCourseList();
+function draw(i){
+ page.innerHTML='<h1>Семья, друзья и праздники</h1><div class="book-nav">'+['Разбор','Собери фразу','Найди слово'].map((t,j)=>'<button class="btn '+(i===j?'primary':'')+'" data-fest="'+j+'">'+t+'</button>').join('')+'</div><div id="fest-content"></div>';
+ page.querySelectorAll('[data-fest]').forEach(b=>b.onclick=()=>draw(+b.dataset.fest));
+ const host=$('#fest-content');
+ if(i===2)return hunt(host);
+ if(i===1){
+ const items=[
+ ['Nà shì shuíde dàngāo?','Чей это торт?','РТ, с. 37, № 4.7'],
+ ['Nà shì wǒ de tóngxué.','Это мой одноклассник.','РТ, с. 37, № 4.6'],
+ ['Lánlán hé Míngming shì jiěmèi.','Ланьлань и Минмин — сёстры.','РТ, с. 37, № 4.8'],
+ ['Māma gěi Lónglóng hěn duō wánjù.','Мама дала Лунлуну много игрушек.','РТ, с. 37, № 4.3'],
+ ['Kuài yào Xīnnián le!','Скоро Новый год!','Учебник, с. 107, № 7'],
+ ['Zhù nǐ Xīnnián kuàilè!','Поздравляю тебя с Новым годом!','Учебник, с. 107, № 8']
+ ].map(([answer,ru,source])=>({answer,ru,source,tokens:answer.slice(0,-1).split(' ')}));
+ createPuzzle(host,items,'family17');return}
+ const lines=arr=>arr.map(([s,t])=>'<details><summary>'+s+'</summary><p>'+t+'</p></details>').join('');
+ host.innerHTML='<div class="fest-columns"><div><h2>Письмо Ланьлань</h2><p class="source-note">Учебник, с. 107, № 7–8</p><div class="fest-lines">'+lines([
+ ['Ālìsà, nǐ hǎo!','Алиса, привет!'],
+ ['Kuài yào Xīnnián le!','Скоро Новый год! Между kuài yào и le назови событие, которое скоро наступит.'],
+ ['Zhù nǐ Xīnnián kuàilè!','Поздравляю тебя с Новым годом! Zhù nǐ значит «желаю тебе».']
+ ])+'</div><h2>Ответь на вопрос</h2>'+lines([['Kuài yào shénme le?','Какой праздник скоро наступит? Скажи вместо shénme название праздника.'],['Как поздравить одноклассника?','Назови его по имени и скажи «Zhù nǐ Xīnnián kuàilè!»'],['А с днём рождения?','Shēngri hǎo!']])+'<h2>Семья и друзья</h2>'+lines([['Nǐ jiāli yǒu jǐ kǒu rén?','Сколько человек в твоей семье? Wǒ jiāli yǒu … kǒu rén.'],['Nǐ yǒu duōshao péngyou?','Сколько у тебя друзей? Wǒ yǒu hěn duō péngyou. У меня много друзей.'],['Nà shì shuíde dàngāo?','Чей это торт? Nà shì tóngxuéde dàngāo. Это торт одноклассника.']])+'</div><div><h2>Слова для игры</h2><div class="fest-list">'+words.map(([p,r])=>'<span><b>'+p+'</b>'+r+'</span>').join('')+'</div></div></div>'
+}
+function hunt(host){
+ const grid=Array(100).fill(''),keys=words.map(w=>w[2].replace(' ','')),solved=new Set();
+ const dirs=[[1,0],[0,1],[1,1],[-1,1]];
+ function path(n,x,y,dx,dy){return Array.from({length:n},(_,i)=>{let a=x+i*dx,b=y+i*dy;return a<0||a>9||b<0||b>9?-1:b*10+a})}
+ function place(i){
+ if(i===keys.length)return true;
+ const key=keys[i], [dx,dy]=dirs[i%4];
+ for(const start of shuffled([...grid.keys()])){
+ const line=path(key.length,start%10,Math.floor(start/10),dx,dy);
+ if(line.some((v,j)=>v<0||grid[v]&&grid[v]!==key[j]))continue;
+ const old=grid.slice();line.forEach((v,j)=>grid[v]=key[j]);
+ if(place(i+1))return true;grid.splice(0,100,...old)
+ }return false}
+ place(0);
+ host.innerHTML='<p>Выдели слово по горизонтали, вертикали или диагонали. Затем выбери тоны по слогам. 0 означает нейтральный тон.</p><div class="hunt"><div><b id="score"></b><div class="hunt-list">'+keys.map(k=>'<span>'+k+'</span>').join('')+'</div><div id="tonebox"></div><div id="hunt-msg" role="status"></div></div><div class="hunt-grid" aria-label="Поле поиска"></div></div><div class="tools"><button class="btn" id="restart-hunt">Новое поле</button></div>';
+ const board=$('.hunt-grid'),box=$('#tonebox'),msg=$('#hunt-msg'),labels=[...host.querySelectorAll('.hunt-list span')];
+ $('#restart-hunt').onclick=()=>hunt(host);
+ const score=()=>$('#score').textContent='Найдено '+solved.size+' из '+words.length;score();
+ const alphabet='aeioubpmdtnlgkhjqxzhcsr';
+ let first=null,active=null,drag=null,range=[];
+ const tiles=grid.map((v,i)=>{const b=document.createElement('button');b.textContent=v||alphabet[Math.floor(Math.random()*alphabet.length)];b.dataset.huntCell=i;board.append(b);return b});
+ function mark(indices){range.forEach(n=>tiles[n].classList.remove('marked'));range=indices;indices.forEach(n=>tiles[n].classList.add('marked'))}
+ function line(end){
+ const x=first%10,y=Math.floor(first/10),dx=end%10-x,dy=Math.floor(end/10)-y;
+ return dx&&dy&&Math.abs(dx)!==Math.abs(dy)?[]:path(Math.max(Math.abs(dx),Math.abs(dy))+1,x,y,Math.sign(dx),Math.sign(dy))}
+ function finish(end){
+ const result=line(end);first=null;mark(result);
+ const s=result.map(n=>tiles[n].textContent).join('');
+ const id=keys.findIndex(k=>k===s||k===[...s].reverse().join(''));
+ if(id<0||solved.has(id)){mark([]);msg.textContent=id<0?'Попробуй ещё раз.':'Это слово уже найдено.';return}
+ active=id;msg.textContent='';let step=0;
+ const [pn,ru,syllables,tones]=words[id];
+ function askTone(){
+ box.innerHTML='<strong>'+syllables.split(' ').map((s,i)=>i===step?'<u>'+s+'</u>':s).join(' ')+'</strong><div>Выбери тон слога</div>'+[1,2,3,4,0].map(t=>'<button class="btn" data-tone="'+t+'">'+t+'</button>').join('')+'<div><button class="btn" id="cancel-tone">Вернуться к поиску</button></div>';
+ $('#cancel-tone').onclick=()=>{active=null;box.replaceChildren();mark([]);msg.textContent=''};
+ box.querySelectorAll('[data-tone]').forEach(b=>b.onclick=()=>{
+ if(b.dataset.tone!==tones[step]){msg.textContent='Попробуй другой тон.';return}
+ msg.textContent='';if(++step<tones.length)return askTone();
+ solved.add(id);active=null;labels[id].className='done';labels[id].textContent=pn;range.forEach(n=>tiles[n].classList.add('done'));mark([]);box.replaceChildren();score();
+ msg.textContent=pn+' · '+ru+(solved.size===words.length?' ✓ Все слова найдены!':'')
+ })
+ }askTone();if(box.getBoundingClientRect().top<0)box.scrollIntoView({block:'center',behavior:'instant'})
+ }
+ function cell(e){const t=document.elementFromPoint(e.clientX,e.clientY);return t?.parentElement===board&&t.dataset.huntCell!=null?+t.dataset.huntCell:null}
+ board.onpointerdown=e=>{
+ const n=cell(e);if(n===null||active!==null||!e.isPrimary)return;
+ board.setPointerCapture(e.pointerId);drag=n;
+ if(first===null)first=n;mark(line(n))
+ };
+ board.onpointermove=e=>{if(drag!==null&&e.isPrimary){const n=cell(e);if(n!==null)mark(line(n))}};
+ board.onpointerup=e=>{if(drag===null||!e.isPrimary)return;drag=null;const n=cell(e);if(n===null){first=null;mark([])}else if(first!==n)finish(n);else mark([n])};
+ board.onpointercancel=()=>{if(drag!==null){first=drag=null;mark([])}};
+ board.onclick=e=>{if(e.detail||active!==null||e.target.dataset.huntCell==null||e.pointerType)return;const n=+e.target.dataset.huntCell;if(first===null){first=n;mark([n])}else finish(n)}
+}
+})();
 </script></body></html>
