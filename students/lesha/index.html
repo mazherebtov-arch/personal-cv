@@ -2513,6 +2513,36 @@ openCourse=function(n){
 @media(hover:hover){:is(#start,#lessons button,#family .btn,#all-lessons):not(:disabled):hover:active{transform:translateY(5px) scale(.99)}}
 #family .hunt{overflow-anchor:none}
 @media(max-width:740px){#family #tonebox:not(:empty){position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fffaf1;border-top:2px solid #70509d;text-align:center;padding:8px 8px max(16px,env(safe-area-inset-bottom))}#family #tonebox:not(:empty)+#hunt-msg{position:fixed;top:0;left:0;right:0;text-align:center;background:#fffaf1;z-index:101;margin:0}#family #tonebox:not(:empty)+#hunt-msg:empty{display:none}}
+/* studio */
+body:has(#family:not([hidden])){background:#f3e5c9;color:#46332e;--purple:#963a2d;--ink:#49362e}
+#family .book-nav{gap:12px}
+#family .btn{background:#fff7e2;--edge:#ca9864;color:#49362e;padding:10px 14px;font-size:16px}
+#family .btn.primary,#family .btn:hover{background:#963a2d;color:white;--edge:#692d22}
+#family .source-note{display:block;color:#80553b;font-size:14px;margin:4px 0}
+.desk-spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:5px solid #74422f;border-radius:12px;background:#fffae9;box-shadow:0 4px #d4ae80,0 8px #74422f,0 14px 19px #582e161c;margin:18px 0 34px}
+.desk-spread>section{padding:clamp(16px,3vw,34px);min-width:0}
+.desk-spread>section+section{border-left:2px solid #d5b997;box-shadow:inset 9px 0 12px -10px #9a6f42}
+#family h2,.desk-spread strong,.qa b{color:#245444}
+#family .lex{display:grid;grid-template-columns:1fr 1.1fr;border-bottom:1px solid #dfc9ab;padding:9px 0;gap:3px}
+#family .lex small{grid-column:1/-1}
+.lex b,.pattern b{font-size:21px;color:#963a2d}
+.illustration{display:block;width:100%;border-radius:5px;box-shadow:0 0 0 2px #623c2b;margin:4px auto 18px}
+#family article{font:500 clamp(20px,2vw,26px)/1.85 system-ui;background:repeating-linear-gradient(transparent 0 calc(1.85em - 1px),#dbccaf calc(1.85em - 1px) 1.85em);margin:18px 0 28px}
+.pattern{padding:14px 0;border-bottom:1px solid #dbc29e}
+.pattern p{margin:5px 0}
+.studio-end,.letterbank{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 26px}
+.letter{font-size:22px;min-height:100px;border:2px dashed #aa805d;padding:12px}
+.qa form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;align-items:center;gap:12px;padding:18px;background:#fff9e8;border-bottom:1px solid #c8ae8a;line-height:2}
+.qa input{width:128px;max-width:100%;padding:2px 6px;border:none;border-bottom:2px solid #a25436;background:#f9edcf;font-size:18px}
+.qa .ok input{background:#d5ead9;color:#194630}
+.qa form span:not(:empty){grid-column:1/-1;font-weight:600;color:#963a2d}
+.qa form.ok span{color:#245444}
+.triples{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0}
+.triples button{background:#29594c;color:#fff4cd;min-height:75px;border:3px double #f1d89e;box-shadow:0 3px #4c3424;border-radius:7px;font-size:18px;font-weight:600}
+.triples .open{background:#fff8df;color:#49362e}
+.triples button:disabled{background:#cde4c8;opacity:1}
+@media(max-width:820px){.desk-spread,.qa form{grid-template-columns:1fr}.desk-spread>section+section{border:none;border-top:2px solid #d5b997;box-shadow:none}.triples{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.triples button{font-size:14px;padding:3px;min-height:64px}.qa form{padding:12px;line-height:1.75}#family .book-nav button{flex:1 1 40%}#family .lex{font-size:16px}.lex b{font-size:18px}}
+@media(max-width:420px){.triples{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style><script>(()=>{
 const words=[
 ['Xīnnián','Новый год','xin nian','12'],['kuàilè','радостный','kuai le','44'],['zhù','желать','zhu','4'],['shēngri','день рождения','sheng ri','10'],['lǐwù','подарок','li wu','34'],['dàngāo','торт','dan gao','41'],['péngyou','друг','peng you','20'],['jiějie','старшая сестра','jie jie','30'],['xuéxiào','школа','xue xiao','24'],['shǒu','рука','shou','3']];
@@ -2525,11 +2555,31 @@ renderCourseList=function(){
  $('#open-control').after(card);
  card.onclick=()=>{originalNavigate('family');sectionNav.hidden=true;$('#lesson-home').hidden=true;draw(0)}
 };renderCourseList();
+const titles=['Слова','Собери фразу','Найди слово','Правила','Чтение','Вопросы','Мемо','Открытки'];
+const refs=['107, № 7','107, № 7','107, № 7','115','115','15','12, № 7','7, № 7','75, № 2','74, № 1'];
+const actions=[0,3,4,5,1,2,6,7];
+const jump=i=>'<button class="btn" data-go="'+i+'">'+titles[i]+' →</button>';
+const ref=s=>'<small class="source-note">Учебник, с. '+s+'</small>';
+const foot='<div class="studio-end">'+jump(7)+'</div>';
 function draw(i){
- page.innerHTML='<h1>Семья, друзья и праздники</h1><div class="book-nav">'+['Разбор','Собери фразу','Найди слово'].map((t,j)=>'<button class="btn '+(i===j?'primary':'')+'" data-fest="'+j+'">'+t+'</button>').join('')+'</div><div id="fest-content"></div>';
- page.querySelectorAll('[data-fest]').forEach(b=>b.onclick=()=>draw(+b.dataset.fest));
+ page.innerHTML='<h1>Семья, друзья и праздники</h1><div class="book-nav">'+actions.map(j=>'<button class="btn '+(i===j?'primary':'')+'" data-fest="'+j+'" aria-pressed="'+(i===j)+'">'+titles[j]+'</button>').join('')+'</div><div id="fest-content"></div>';
+ page.onclick=e=>{const b=e.target.closest('[data-fest],[data-go]');if(b){draw(+(b.dataset.fest??b.dataset.go));scrollTo(0,0)}};
  const host=$('#fest-content');
  if(i===2)return hunt(host);
+ if(i===6)return memo(host);
+ if(i===7)return cards(host);
+ if(i===5)return questions(host);
+ if(i===0){
+ host.innerHTML='<div class="desk-spread"><section><h2>Праздники</h2>'+list(0,6)+'</section><section><canvas class="illustration"></canvas><h2>Повторение</h2>'+list(6,10)+'</section></div><div class="studio-end"><b>Игры с этими словами</b>'+jump(2)+jump(6)+'</div>'+foot;
+ scene(host.querySelector('canvas'),false);return
+ }
+ if(i===3){
+ host.innerHTML='<div class="desk-spread"><section><h2>Как поздравить</h2>'+ref('107, № 7–8')+rule('Kuài yào … le','Скоро наступит какое-то событие.','Kuài yào Xīnnián le!','Скоро Новый год!')+rule('Zhù + кому + праздник + kuàilè','После zhù назови того, кого поздравляешь.','Zhù nǐ Xīnnián kuàilè!','Поздравляю тебя с Новым годом!')+'</section><section><h2>О семье и друзьях</h2>'+ref('7, № 7 · с. 12, № 7')+rule('Jǐ kǒu rén?','Когда считаешь членов семьи, используй kǒu.','Wǒ jiāli yǒu sān kǒu rén.','В моей семье три человека.')+rule('Duōshao péngyou?','Duōshao означает «сколько».','Wǒ yǒu hěn duō péngyou.','У меня много друзей.')+ref('37, № 5')+rule('Shuíde?','Чтобы спросить, кому принадлежит вещь, скажи shuíde.','Nà shì shuíde dàngāo?','Чей это торт?')+'</section></div><div class="studio-end">'+jump(5)+'</div>'+foot;return
+ }
+ if(i===4){
+ host.innerHTML='<div class="desk-spread"><section><h2>Письмо Ланьлань</h2>'+ref('107, № 7')+'<article>Ālìsà, nǐ hǎo!<br>Kuài yào Xīnnián le!<br>Zhù nǐ Xīnnián kuàilè!</article><canvas class="illustration"></canvas></section><section><h2>День рождения кота</h2><article>Jīntiān shì Xiǎomāo de shēngri. Jiějie hé péngyou cóng xuéxiào lái le. Jiějie shǒu li yǒu yí ge lǐwù. Péngyou dài lái le yí ge dà dàngāo.<br><br>“Xiǎomāo, shēngri kuàilè!”<br>“Xièxie!”</article><p>Xiǎomāo · котёнок<br>cóng xuéxiào lái le · пришли из школы<br>shǒu li · в руках<br>dài lái le · принёс</p></section></div><div id="reading-questions"></div>';
+ scene(host.querySelector('canvas'),false);questions($('#reading-questions'),true);return
+ }
  if(i===1){
  const items=[
  ['Nà shì shuíde dàngāo?','Чей это торт?','РТ, с. 37, № 4.7'],
@@ -2539,14 +2589,104 @@ function draw(i){
  ['Kuài yào Xīnnián le!','Скоро Новый год!','Учебник, с. 107, № 7'],
  ['Zhù nǐ Xīnnián kuàilè!','Поздравляю тебя с Новым годом!','Учебник, с. 107, № 8']
  ].map(([answer,ru,source])=>({answer,ru,source,tokens:answer.slice(0,-1).split(' ')}));
- createPuzzle(host,items,'family17');return}
- const lines=arr=>arr.map(([s,t])=>'<details><summary>'+s+'</summary><p>'+t+'</p></details>').join('');
- host.innerHTML='<div class="fest-columns"><div><h2>Письмо Ланьлань</h2><p class="source-note">Учебник, с. 107, № 7–8</p><div class="fest-lines">'+lines([
- ['Ālìsà, nǐ hǎo!','Алиса, привет!'],
- ['Kuài yào Xīnnián le!','Скоро Новый год! Между kuài yào и le назови событие, которое скоро наступит.'],
- ['Zhù nǐ Xīnnián kuàilè!','Поздравляю тебя с Новым годом! Zhù nǐ значит «желаю тебе».']
- ])+'</div><h2>Ответь на вопрос</h2>'+lines([['Kuài yào shénme le?','Какой праздник скоро наступит? Скажи вместо shénme название праздника.'],['Как поздравить одноклассника?','Назови его по имени и скажи «Zhù nǐ Xīnnián kuàilè!»'],['А с днём рождения?','Shēngri hǎo!']])+'<h2>Семья и друзья</h2>'+lines([['Nǐ jiāli yǒu jǐ kǒu rén?','Сколько человек в твоей семье? Wǒ jiāli yǒu … kǒu rén.'],['Nǐ yǒu duōshao péngyou?','Сколько у тебя друзей? Wǒ yǒu hěn duō péngyou. У меня много друзей.'],['Nà shì shuíde dàngāo?','Чей это торт? Nà shì tóngxuéde dàngāo. Это торт одноклассника.']])+'</div><div><h2>Слова для игры</h2><div class="fest-list">'+words.map(([p,r])=>'<span><b>'+p+'</b>'+r+'</span>').join('')+'</div></div></div>'
+ createPuzzle(host,items,'family17');host.insertAdjacentHTML('beforeend',foot);return
+ }
 }
+function list(a,b){return words.slice(a,b).map(([p,r],j)=>'<div class="lex"><b>'+p+'</b><span>'+r+'</span>'+ref(refs[a+j])+'</div>').join('')}
+function rule(key,ex,p,r){return '<div class="pattern"><b>'+key+'</b><p>'+ex+'</p><strong>'+p+'</strong><br>'+r+'</div>'}
+const answers={};
+function questions(host,reading=false){
+ const qs=[
+ ['Kuài yào shénme le?','Kuài yào','Xīnnián','le!','107, № 7'],
+ ['Jīntiān shì shéi de shēngri?','Jīntiān shì','Xiǎomāo','de shēngri.',''],
+ ['Jiějie shǒu li yǒu shénme?','Jiějie shǒu li yǒu yí ge','lǐwù','.',''],
+ ['Péngyou dài lái le shénme?','Péngyou dài lái le yí ge dà','dàngāo','.',''],
+ ['Nǐ jiāli yǒu jǐ kǒu rén?','Wǒ jiāli yǒu','yī|liǎng|sān|sì|wǔ|liù|qī|bā|jiǔ|shí','kǒu rén.','7, № 7'],
+ ['Nǐ yǒu duōshao péngyou?','Wǒ yǒu hěn','duō','péngyou.','12, № 7'],
+ ['Nà shì shuíde dàngāo? (tóngxué)','Nà shì','tóngxué','de dàngāo.','37, № 5']
+ ];
+ host.innerHTML='<h2>Впиши пропущенные слова</h2><div class="qa"></div><div class="studio-end">'+jump(reading?1:4)+'</div>'+foot;
+ qs.slice(0,reading?4:7).forEach(([q,start,key,end,src],idx)=>{
+ const row=document.createElement('form');row.innerHTML='<div><b>'+q+'</b>'+(src?ref(src):'')+'</div><div>'+start+' <input aria-label="'+q+'" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="пиньинь">'+(end==='.'?'':' ')+end+'</div><button class="btn">Вставить</button><span role="status"></span>';host.querySelector('.qa').append(row);
+ const field=row.querySelector('input'),status=row.querySelector('span'),opts=key.split('|');
+ function check(e){e?.preventDefault();let v=field.value.trim();let hit=opts.find(w=>norm(w)===norm(v));
+ if(idx===4&&/^([1-9]|10)$/.test(v))hit=opts[+v-1];
+ if(hit){field.value=answers[idx]=hit;status.textContent='Верно!';row.classList.add('ok')}else{status.textContent='Попробуй ещё раз';field.focus()}}
+ row.onsubmit=check;field.oninput=()=>{delete answers[idx];row.classList.remove('ok');status.textContent=''};
+ if(answers[idx]){field.value=answers[idx];check()}
+ })
+}
+function memo(host){
+ const deck=shuffled(words.flatMap(([p,r,s,t],id)=>[p,r,s.split(' ').map((v,i)=>v+t[i]).join(' ')].map(v=>({id,v}))));
+ let turn=[],moves=0,done=0,lock=false;
+ host.innerHTML='<h2>Мемо «Найди тройку»</h2><p>Открой три карточки одного слова — пиньинь, перевод и запись с цифрами тонов.</p><b role="status"></b><div class="triples"></div><div class="studio-end"><button class="btn" data-go="6">Заново</button>'+jump(7)+'</div>';
+ const score=()=>host.querySelector('[role=status]').textContent=(done===10?'Готово! ':'')+'Собрано '+done+' из 10 · Ходов '+moves;score();
+ deck.forEach(({id,v},i)=>{
+ const b=document.createElement('button');b.textContent=i+1;host.querySelector('.triples').append(b);
+ b.onclick=()=>{if(lock||b.disabled||turn.includes(b))return;b.textContent=v;b.className='open';b.dataset.group=id;turn.push(b);
+ if(turn.length===3){moves++;if(turn.every(t=>t.dataset.group===String(id))){turn.forEach(t=>t.disabled=true);done++;turn=[]}else{lock=true;setTimeout(()=>{turn.forEach(t=>{t.textContent=[...t.parentNode.children].indexOf(t)+1;t.className=''});turn=[];lock=false},1450)}score()}}
+ })
+}
+
+function scene(canvas,bday,caption=[]){
+ const c=canvas.getContext('2d');canvas.width=1200;canvas.height=caption.length?1080:690;
+ c.scale(6,6);
+ const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+ const dark='#482d38',cream='#ffdfa8',paper='#fff2d6',red='#bc443c',gold='#ffc452',lilac='#9865b1',pine='#215948';
+ const oval=(x,y,w,h,col)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);c.fill()};
+ const star=(x,y,col)=>{rect(x-1,y-4,2,8,col);rect(x-4,y-1,8,2,col);rect(x-2,y-2,4,4,col)};
+ rect(0,0,200,180,paper);rect(0,0,200,100,'#b55d43');
+ for(let i=0;i<200;i+=10)rect(i,0,4,96,'#a45240');
+ rect(9,8,182,85,dark);rect(12,11,176,79,'#eba85d');rect(15,14,170,73,bday?'#7b557c':'#29465f');
+ for(let i=0;i<70;i++)rect(16+i*31%168,16+i*i*7%67,1,1,paper);
+ for(let i=0;i<9;i++){let x=19+i*19;rect(x,72-i%3*5,18,16+i%3*5,'#4e6170');rect(x+5,75-i%3*5,4,5,gold)}
+ rect(44,13,3,75,'#bd794f');rect(152,13,3,75,'#bd794f');
+ for(let i=0;i<199;i++){let y=Math.round(6+10*Math.abs(Math.sin(i*Math.PI/99)));rect(i,y,1,1,dark);if(i%12===4){rect(i,y,1,5,dark);oval(i,y+6,2.4,3,i%24===4?gold:paper)}}
+ if(!bday){
+ rect(32,70,7,23,dark);
+ for(let k=0;k<3;k++)for(let y=0;y<27;y++){let r=Math.floor(y*.65)+k*4;rect(35-r,49-k*11+y,2*r+1,2,k===0?pine:'#388263')}
+ star(35,26,gold);for(let i=0;i<10;i++)oval(35+(i*13%21-10),43+i*3,2,2,i%2?red:gold)
+ }else{
+ for(let [x,y,col] of [[36,46,gold],[20,56,red],[50,54,'#77c3b1']]){rect(x,y,1,40,cream);oval(x,y,10,14,col);oval(x-4,y-5,2,4,paper)}
+ }
+ rect(0,93,200,22,'#ac6542');rect(0,93,200,3,'#e7a25e');
+ // Siamese kitten in a pompom hat
+ oval(99,88,30,22,dark);oval(99,88,27,20,cream);
+ for(let i=0;i<25;i++){rect(65,32+i,i+1,2,dark);rect(133-i,32+i,i+1,2,dark)}
+ oval(99,65,37,29,dark);oval(99,65,35,27,cream);oval(99,69,28,21,'#724133');
+ for(let x of [85,113]){oval(x,65,6,8,dark);oval(x,66,4,6,'#65adc6');oval(x,64,3,5,'#241e2e');oval(x-2,62,1.8,2,paper)}
+ oval(99,74,3,2,'#ee9991');rect(98,76,2,3,dark);rect(94,79,5,1,dark);rect(100,79,5,1,dark);rect(93,77,2,2,dark);rect(104,77,2,2,dark);oval(81,75,4,1.5,red);oval(117,75,4,1.5,red);
+ oval(99,40,28,15,'#653c86');oval(99,40,26,14,lilac);oval(100,24,7,7,paper);
+ rect(68,43,62,10,dark);rect(69,44,60,8,'#c7a2eb');for(let x=72;x<128;x+=5)rect(x,46,2,6,lilac);
+ for(let x of [77,121]){oval(x,98,10,7,dark);oval(x,97,8,5,'#895541')}
+ rect(144,80,40,24,red);rect(142,77,44,6,'#ed7452');rect(161,77,6,27,gold);oval(158,74,7,4,gold);oval(170,74,7,4,gold);
+ if(bday){rect(16,87,42,18,cream);rect(16,95,42,3,red);rect(14,86,46,6,paper);for(let x of [26,37,48]){rect(x,77,2,9,red);oval(x+1,74,1.5,3,gold)}}
+ else{rect(18,86,34,19,red);rect(32,86,5,19,gold);star(170,41,gold);star(156,55,cream);star(179,61,paper)}
+ if(caption.length){
+ for(let i=0;i<200;i+=10)rect(i,116,6,1,i%20?red:pine);
+ c.setTransform(1,0,0,1,0,0);c.textAlign='center';c.fillStyle=dark;
+ caption.forEach((s,i)=>{c.font=(i===1?'bold 61px':'48px')+' Arial';c.fillText(s,600,795+i*98,1100)})
+ }
+}
+function cards(host){
+ let birthday=false;
+ function reset(){
+ const lines=birthday?['Xiǎomāo, nǐ hǎo!','Zhù nǐ shēngri kuàilè!']:['Bàba, māma, nǐmen hǎo!','Zhù nǐmen Xīnnián kuàilè!'];
+ const target=lines.join(' ').split(' '),bank=shuffled(target.map((v,i)=>i)),used=[];
+ host.innerHTML='<div class="book-nav"><button id="ny" class="btn '+(!birthday?'primary':'')+'">Новый год</button><button id="bd" class="btn '+(birthday?'primary':'')+'">День рождения</button></div><div class="desk-spread postcard"><section><canvas class="illustration"></canvas></section><section><h2>'+(birthday?'Поздравь котёнка с днём рождения':'Поздравь маму и папу с Новым годом')+'</h2><p>Собери приветствие и поздравление.</p><div class="letter"></div><div class="letterbank"></div><p role="status"></p><div class="studio-end"><button class="btn" id="undo">Назад</button><button class="btn primary" id="ready">Проверить</button></div></section></div>';
+ const pic=host.querySelector('canvas'),msg=host.querySelector('[role=status]');scene(pic,birthday);
+ $('#ny').onclick=()=>{birthday=false;reset()};$('#bd').onclick=()=>{birthday=true;reset()};
+ const refresh=()=>{host.querySelector('.letter').textContent=used.map(k=>target[k]).join(' ')||'…';msg.textContent='';$('#undo').disabled=!used.length;host.querySelectorAll('.letterbank button').forEach((b,i)=>b.disabled=used.includes(bank[i]))};
+ for(const k of bank){const b=document.createElement('button');b.className='btn';b.textContent=target[k];b.onclick=()=>{used.push(k);refresh()};host.querySelector('.letterbank').append(b)}
+ $('#undo').onclick=()=>{used.pop();refresh()};refresh();
+ $('#ready').onclick=()=>{
+ if(used.length!==target.length||used.some((k,j)=>target[k]!==target[j])){msg.textContent='Проверь порядок слов.';return}
+ scene(pic,birthday,[...lines,'♡']);msg.textContent='Открытка готова!';$('#undo').hidden=true;
+ const b=$('#ready');b.textContent='Сохранить PNG';b.onclick=()=>{const a=document.createElement('a');a.download=birthday?'birthday.png':'new-year.png';a.href=pic.toDataURL();a.click()}
+ }
+ }reset()
+}
+
 function hunt(host){
  const grid=Array(100).fill(''),keys=words.map(w=>w[2].replace(' ','')),solved=new Set();
  const dirs=[[1,0],[0,1],[1,1],[-1,1]];
