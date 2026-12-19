@@ -190,6 +190,7 @@ ul.rule-list{list-style:none;padding-inline-start:0}
 .photo-lesson .count-writing-nav{gap:10px}.photo-lesson .count-writing-nav>span{text-align:center}.photo-family-layout{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}.photo-family-layout figure{margin:0;border:2px solid #536e59;background:var(--paper);border-radius:20px;overflow:hidden}.photo-family-layout img{display:block;width:100%;height:400px;object-fit:contain;background:#fff}.photo-family-layout figcaption{padding:14px 18px;font-size:20px;background:#edf5d8}.photo-answer{min-width:0}.photo-answer .count-speech{padding:16px}.photo-answer label.cn{display:block;font-size:34px}.photo-answer input{width:100%;box-sizing:border-box;font-size:32px;background:var(--paper);border:2px solid #536e59;border-radius:14px;padding:12px;min-width:0}.photo-answer .count-keyboard{margin:16px 0}.photo-answer .count-keyboard button{font-size:27px;min-height:44px}.maxim-story-card{border:2px solid #536e59;background:var(--paper);border-radius:20px;padding:12px 28px}.maxim-story-card p{padding:14px 0;margin:0;border-bottom:1px solid #d5ddc8}.maxim-story-card p:last-child{border:0}.maxim-story-card .cn{font-size:32px;display:block;line-height:1.55}.maxim-story-card .py{font-size:20px}.maxim-story-card .ru{font-size:20px}.story-names{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.story-names>span{padding:10px 16px;border:2px solid #536e59;background:#edf5d8;border-radius:14px;font-size:23px}.story-names .py{display:inline;font-size:20px}.own-family-list{display:grid;grid-template-columns:1fr 1fr;gap:18px}.own-family-question{border:2px solid #536e59;border-radius:18px;padding:18px;background:var(--paper)}.own-family-question label>span{display:block}.own-family-question label .cn{font-size:30px}.own-family-question label .py{font-size:19px}.own-family-question label .ru{font-size:19px}.own-family-question textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:100px;border:2px solid #82976e;border-radius:12px;padding:12px;font-size:28px;background:#f6faeb;margin-top:12px}.own-family-question:last-child{grid-column:1/-1}.own-family #own-family-result{margin-top:20px}.photo-answer .count-feedback{min-height:28px}#own-family-result[hidden]{display:none}
 @media(max-width:700px){.photo-family-layout{grid-template-columns:1fr;gap:18px}.photo-family-layout img{height:320px}.photo-answer label.cn{font-size:28px}.photo-answer input{font-size:27px}.photo-lesson .count-writing-nav{font-size:17px}.photo-lesson .count-writing-nav button{padding:10px}.maxim-story-card{padding:8px 16px}.maxim-story-card .cn{font-size:27px}.maxim-story-card .py{font-size:18px;overflow-wrap:anywhere}.own-family-list{grid-template-columns:1fr}.own-family-question{padding:14px}.own-family-question label .cn{font-size:27px}.own-family-question textarea{font-size:25px}.story-names>span{font-size:21px}}
 
+.course-homework-card{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:center;max-width:900px;margin:24px auto}.course-homework-card>img{width:100%;height:auto;border:1px solid #a6bc9a;border-radius:16px;box-shadow:0 6px 0 #e1e8d5}.course-homework-card p{font-size:24px;line-height:1.5}.course-homework-card .course-download{display:inline-block}@media(max-width:700px){.course-homework-card{grid-template-columns:1fr;gap:12px;margin:10px auto}.course-homework-card>img{width:200px;justify-self:center}.course-homework-card p{font-size:21px}}
 </style></head><body><div id="app"><header id="course-header"><div class="course-shell">
 <div class="course-top"><a class="course-brand" href="#lessons" data-lesson-home>Тренажёр китайского</a><div class="course-switch" id="course-switch" hidden><a class="course-back" id="course-back" href="#lessons" data-lesson-home hidden></a><select id="course-lesson" aria-label="Перейти к уроку"></select></div></div>
 <div class="course-heading"><h1 id="title" tabindex="-1"></h1><button id="pinyin" data-action="pinyin" aria-pressed="true" aria-label="Показать или скрыть пиньинь" hidden>Пиньинь</button></div>
@@ -847,7 +848,7 @@ function familyRules(){
  '<li><strong>的: чей или чья</strong><p><span class="cn">她的朋友<span class="py">tā de péngyou</span></span> её друг или подруга.</p></li>'+
  '</ul></div>';
 }
-const COURSE_ASSET={'course-video-bytes':'./assets/calligraphy.mp4','course-homework-bytes':'./assets/family-homework.pdf','course-family-poster':'./assets/family-poster.jpg','course-count-poster':'./assets/count-poster.jpg'};
+const COURSE_ASSET={'course-count-homework-bytes':'./assets/count-family-story.pdf','course-video-bytes':'./assets/calligraphy.mp4','course-homework-bytes':'./assets/family-homework.pdf','course-family-poster':'./assets/family-poster.jpg','course-count-poster':'./assets/count-poster.jpg'};
 function embeddedUrl(id){return COURSE_ASSET[id]}
 function brushPage(isCounting){
  return '<div class="calligraphy"><h2>'+(isCounting?'Числа и счётные слова':'Пишем кистью: семья и друзья')+'</h2>'+
@@ -863,13 +864,13 @@ function applyCourseMedia(){
   video.addEventListener('error',()=>{const line=document.createElement('p');line.setAttribute('role','status');line.textContent='Не удалось открыть ролик. Попробуй открыть тренажёр в Chrome или Edge.';video.replaceWith(line)},{once:true});
   video.src=embeddedUrl('course-video-bytes','video/mp4');
  }
+ const countLink=$('#lesson-count-sheet');
+ if(countLink)countLink.href=embeddedUrl('course-count-homework-bytes','application/pdf');
  const link=$('#lesson-family-sheet');
  if(link)link.addEventListener('click',()=>{link.href=embeddedUrl('course-homework-bytes','application/pdf')},{once:true});
 }
 function homeworkPage(isCounting){
- if(isCounting)return '<div class="reading-sheet"><h2>Сколько вас дома?</h2><ol class="rule-list">'+
- '<li>Напиши числа от 一 до 十.</li><li>Спроси по-китайски, сколько человек в семье.</li>'+
- '<li>Ответь полным предложением по образцу: <span class="cn">我家有三口人。</span></li></ol></div>';
+ if(isCounting)return '<div class="course-homework-card"><img src="./assets/count-family-story-preview.jpg" alt="Карточки с именами семьи Кирилла" width="480" height="679"><div><p>Напиши рассказ о своей семье. Имена, вопросы и подсказки есть в задании.</p><a class="course-download" id="lesson-count-sheet" href="#" download="Кирилл_Рассказ_о_семье.pdf">Скачать задание (PDF)</a></div></div>';
  return '<div class="reading-sheet"><h2>Моя семья</h2><p>Обведи иероглифы в прописях, заполни семейное дерево и напиши три фразы о семье.</p>'+
  '<a class="course-download" id="lesson-family-sheet" href="#" download="Прописи — семья и друзья.pdf">Скачать прописи и домашнее задание (PDF)</a></div>';
 }
