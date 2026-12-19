@@ -1,0 +1,62 @@
+body:before{content:"";position:fixed;inset:0;pointer-events:none;backdrop-filter:blur(5px);background:#ecdafa29;z-index:-1}
+body{isolation:isolate}body:before{background:inherit;filter:blur(5px);inset:-10px}button,.chapter{transition:scale .35s ease,filter .35s,box-shadow .3s,translate .2s!important}
+body:not(.hobby) :is(.chapter,.word-card,.panel,.match-card,.task-card,.start-button,.tab,.icon-btn,.token,.choice,.btn){box-shadow:inset 0 4px 2px #ffffff94,inset 0 -4px 3px #8e39621c,0 4px 0 #9152765e,0 7px 12px #542a5620;border-radius:20px}
+body:not(.hobby) :is(.chapter,.word-card,.panel,.task-card){border:3px solid #ba7899;outline:1px dashed #bb85aa;outline-offset:-8px;background-color:#fffaee}
+@media(hover:hover){button:enabled:hover{scale:1.04 1.025;filter:brightness(1.035)}button.chapter:hover{scale:1.012}}
+button:enabled:active{translate:0 3px;scale:.97;filter:brightness(.95)}
+.hobby{margin:0 auto;width:min(1140px,94%);min-height:100vh;background:#ecddff url(assets/background.jpg) center/cover fixed;font:600 18px/1.45 YaroslavaUI,"Microsoft YaHei",sans-serif;color:#55334f;padding:18px 0 50px}
+.hobby *{box-sizing:border-box}
+.hobby :where(button,input,a,header,article,footer,dialog,.list section,.rank,#line){font:inherit;color:inherit;text-decoration:none;background:#fff9ed;border:2px solid #a6597a;border-radius:19px;padding:10px 18px;box-shadow:inset 0 4px 1px #fff9,inset 0 -4px 0 #cd83952b,0 4px #98516f,0 9px 14px #59366324}
+.hobby :where(button,a){cursor:pointer;background:linear-gradient(#ffecf6,#ffcddd);font-weight:750}
+.hobby :where(header,footer,.choices,#bank,#line,.rank){display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.hobby :where(header,article,.list section,dialog,.tiles button,.memory button){outline:1.5px dashed #d794ac;outline-offset:-8px}
+.hobby header{justify-content:space-between;margin-bottom:24px;padding:16px 22px}
+.hobby h1{font-size:clamp(23px,3vw,34px);margin:0}
+.hobby article{padding:clamp(16px,3vw,40px);text-align:center;border-radius:30px}
+.hobby footer{width:fit-content;margin:22px auto;gap:20px}
+.hobby button:disabled{cursor:default}
+.prev:disabled{opacity:.45}
+.hobby #py{display:none;padding-left:58px;position:relative;font-size:15px}
+.hobby:has(.strip,.rank) #py{display:block}
+#py:before,#py:after{content:"";position:absolute;left:11px;top:calc(50% - 10px);width:38px;height:20px;border-radius:20px;background:#b787a4}
+#py:after{width:16px;height:16px;margin:2px;background:white;transition:transform .35s}
+.py #py:after{transform:translateX(18px)}.py #py:before{background:#418775}
+.hobby:not(.py) rt{display:none}rt{font-size:14px;color:#884269}
+.tiles,.list,.strip,.memory,.cinema,.puzzle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tiles{grid-template-columns:repeat(4,1fr)}
+.hobby .tiles button,.hobby .list section{background:#fff9ed;padding:17px 8px;font-size:clamp(16px,1.7vw,21px)}
+.hobby i{display:block;background:url(cards.png) 0 0/400% 300%;width:min(190px,85%);aspect-ratio:1;margin:0 auto 6px;mix-blend-mode:multiply}
+.tiles i{width:min(15vh,90%);border-radius:24%}
+.hobby b,.hobby small,.hobby em{display:block}.hobby b{font-size:32px}.hobby small{color:#96416d;font-size:18px;margin:4px 0}.hobby em{font-size:14px;margin:8px;color:#726084}
+.hobby .list section,.hobby #line{box-shadow:0 3px #dcaabb}
+.cinema{grid-template-columns:1.65fr 1fr;align-items:start}
+video{width:100%;border-radius:16px;background:#241526;aspect-ratio:16/9}
+.script{position:relative;height:min(65vh,570px);overflow:auto;text-align:left}
+.hobby .script button,.hobby .caption button{background:none;border:none;box-shadow:none;text-align:left;font-size:21px;line-height:1.75;padding:10px;font-weight:500;scale:1}
+.hobby .on,.hobby .caption button:hover,.hobby .script button:hover{background:#ffe5a7!important}
+.strip section{background:#fff1c8;border:3px solid #482815;box-shadow:4px 5px #4e291e44}
+.scene{aspect-ratio:1;background:url(comic.png) 0 0/300% 300%;border-bottom:3px solid #482815}
+.caption{padding:10px 14px;color:#19443e}
+.hobby .caption button{font-size:25px;padding:1px;font-weight:700;border-radius:5px}
+.hobby dialog{text-align:center;padding:35px;min-width:230px}
+dialog::backdrop{background:#34182b66;backdrop-filter:blur(4px)}
+.hobby h2,#msg,.choices button,#line button,#bank button{font-size:clamp(21px,2.4vw,30px)}
+#msg{color:#783860;min-height:1.5em}
+.hobby #line{min-height:96px;margin:25px auto;background:#f6eafa}
+.hobby .good{background:#bcedd2!important}.hobby .bad{background:#ffa3a1}
+.memory{grid-template-columns:repeat(5,1fr)}
+.hobby .memory button{min-width:0;min-height:125px;position:relative;overflow-wrap:anywhere;padding:10px}
+.memory button:not([class]) span{visibility:hidden}
+.memory button:not([class]):after{content:"";position:absolute;inset:25%;background:url(assets/paw.svg) center/contain no-repeat}
+.hobby .memory .open{background:#fff3c9}
+.hobby .rank{justify-content:flex-start;background:linear-gradient(90deg,var(--d) 58px,#fffaf1 58px);margin:7px auto;padding:5px;box-shadow:0 2px #ad7097;gap:7px}
+.hobby .rank button:first-child{width:48px;padding:4px;background:none;border:none;box-shadow:none;font-size:23px}
+.rank i{width:54px}.hobby .rank [data-id]{padding:6px;background:#fff8e6;font-size:17px}
+.puzzle{grid-template-columns:1.6fr 1fr}
+.grid{display:grid;margin:auto;max-width:560px}
+.hobby .grid button{min-width:0;width:100%;aspect-ratio:1;padding:0;position:relative;border-radius:5px;box-shadow:none;background:#fff;border:1px solid #ba89a4;font-size:clamp(13px,2vw,24px)}
+.grid sup{position:absolute;font-size:9px;top:0;left:1px}.grid span{position:relative;top:2px}
+.hobby .clue{display:block;width:100%;text-align:left;margin-bottom:9px;font-size:16px;padding:8px 13px}.clue strong{float:right}
+#entry{width:100%;margin-top:15px;text-align:center;letter-spacing:2px}
+@media(max-width:800px){.tiles,.list,.memory{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.strip,.cinema,.puzzle{grid-template-columns:100%}.hobby{font-size:16px}.hobby header{padding:12px;gap:6px}.hobby header a{padding:8px;font-size:14px}.hobby .memory button{min-height:86px}.script{height:40vh}.tiles i{width:90px}.hobby .list section{overflow-wrap:anywhere}.hobby b{font-size:23px}.hobby .rank{flex-wrap:wrap}.hobby .rank:last-of-type{background:#fff4da}.grid sup{font-size:7px}}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}}
