@@ -1,0 +1,34 @@
+.axg23{--g-ink:#3b2b24;--g-cream:#ffedc8;--g-jade:#31544b;--g-wood:#ebaf72;color:var(--g-ink);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.78fr);gap:clamp(16px,3vw,34px);align-items:center;margin:8px auto 26px;max-width:1120px;padding-inline:0;text-wrap:pretty}
+.axg23 button{font:inherit;min-height:50px}
+.axg23-frame{position:relative;margin:0;isolation:isolate;background:#46372d;box-shadow:0 12px 25px #21150f40;overflow:hidden;border-radius:20px}
+.axg23-frame img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;animation:axg23-in .35s ease-out both}
+.axg23-frame figcaption{color:#fff3dd;background:#304940;padding:11px 16px 13px;font-size:clamp(15px,1.6vw,19px);line-height:1.35;text-align:left}
+.axg23-paper{padding:clamp(14px,2.4vw,25px);background:#f7d8a6 url("assets/gift23/desk.svg") center/cover;border-radius:17px 19px 14px 18px;box-shadow:0 9px 22px #24170d48,inset 0 1px 0 #fff0c7}
+.axg23-paper p{margin:12px 0 0;line-height:1.38}
+.axg23-word,.axg23-ask{background:none!important;color:var(--g-ink)!important;border:0!important;box-shadow:none!important;padding:0 4px;display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;text-align:left}
+.axg23-word{flex-wrap:wrap}
+.axg23-word strong,.axg23-ask strong,.axg23-finale,.axg23-choice strong,.axg23-model strong{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:650;font-feature-settings:"palt"}
+.axg23-word strong{font-size:clamp(30px,5vw,47px);line-height:1.08}.axg23-ask strong{font-size:clamp(23px,3vw,32px);line-height:1.2}
+.axg23-word span{font-size:16px}
+.axg23-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.axg23-model,.axg23-choice,.axg23-action{width:100%;color:#39291d!important;background:#ffedc8!important;border:1px solid #9a5d38!important;border-radius:13px!important;box-shadow:0 4px 0 #9a623f,0 6px 9px #28190928,inset 0 2px 0 #fff8e4!important;padding:10px 6px 9px!important;transition:translate .18s,box-shadow .18s,background .18s}
+.axg23-model strong,.axg23-choice strong{display:block;font-size:clamp(17px,2.1vw,25px);line-height:1.28;white-space:nowrap;letter-spacing:0}
+.axg23-model span,.axg23-choice span,.axg23-model small,.axg23-choice small{display:block;margin-top:3px;font-size:clamp(12px,1.5vw,15px);line-height:1.15}
+.axg23-model small,.axg23-choice small{color:#624e3f}
+.axg23-action{background:#386256!important;color:#fff4d9!important;border-color:#26473f!important;box-shadow:0 4px 0 #23443a,0 6px 9px #28190928,inset 0 2px 0 #76a090!important;margin-top:15px}
+.axg23-replay{display:block;margin:10px auto 0;background:none!important;border:0!important;color:#633f2b!important;box-shadow:none!important;text-decoration:underline}
+.axg23-feedback{min-height:1.3em;font-size:15px;text-align:left}
+.axg23-finale{font-size:34px}
+.axg23-choice.axg23-correct{background:#dce7bf!important;border-color:#739366!important;box-shadow:0 4px 0 #6d8d64,inset 0 2px 0 #f6f7d7!important}
+.axg23-choice.axg23-retry{animation:axg23-shake .21s ease both}
+.axg23 .axg23-choice:active,.axg23 .axg23-model:active,.axg23 .axg23-action:active{translate:0 3px;box-shadow:0 1px 0 #7f5135,inset 0 1px 0 #fff1d2!important}
+.axg23 button:focus-visible{outline:2px solid #225f55;outline-offset:3px}
+@media (hover:hover){.axg23-model:hover,.axg23-choice:hover,.axg23-action:hover{translate:0 -2px}}
+@media(max-width:790px){.axg23{grid-template-columns:minmax(0,1fr);gap:13px;max-width:610px}.axg23-frame{border-radius:15px}.axg23-paper{padding:13px 14px 15px}.axg23-word,.axg23-ask{margin-bottom:7px}.axg23-paper p{margin-top:10px}.axg23-round .axg23-feedback:empty{min-height:0;margin:0}.axg23-hero img{aspect-ratio:1.83;object-position:center 55%}}
+@keyframes axg23-in{from{opacity:.42;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
+@keyframes axg23-shake{0%,100%{translate:0 0}29%{translate:-3px 0}71%{translate:3px 0}}
+@media(prefers-reduced-motion:reduce){.axg23 *, .axg23 *::before,.axg23 *::after{animation:none!important;transition:none!important}}
+.app:has(#content[data-ax-section="gift23"]) #axGuide,.app:has(#content[data-ax-section="gift23"]) .ax-back-activities{display:none!important}
+.app:has(#content[data-ax-section="gift23"]) .ax-modern-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ax-modern-tabs[data-gift-lesson="23"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ax-modern-tabs[data-gift-lesson="23"] .ax-modern-segment{width:calc((100% - 8px)/5)}
