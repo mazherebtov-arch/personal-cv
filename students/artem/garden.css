@@ -90,3 +90,5 @@ body .game-cell .pet-sprite{width:100%;height:auto}
 body .stripbook figure{animation:appear .5s ease-out both}
 @keyframes appear{from{transform:translateY(8px)}}
 @media(max-width:659px){body .welcome .buddy{width:21%;min-width:0}body .welcome h1{font-size:22px}body .welcome .silk{font-size:12px}body .bar strong{font-size:12px}body .bar .silk{font-size:12px}}
+
+.kr-link{margin:38px 0 0;padding-top:12px}.kr-link .box{max-width:760px;margin:auto;font-size:clamp(23px,3vw,32px);padding:14px 22px;gap:18px}.kr-link .buddy{width:85px;flex:none}.kr-link small{margin:8px 0 0;font-size:16px}.kr-link b{margin-left:auto;font-size:34px}
