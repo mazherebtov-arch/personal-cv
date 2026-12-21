@@ -357,3 +357,7 @@ body.arcade #app{min-height:0;max-width:1140px;padding:18px 24px}
  .ten.arcade #app .memo [data-card].covered small{font-size:13px}
  .ten.arcade #app .memo [data-card].covered svg{width:25px}
 }
+
+.ten-shell .ten-bar .homework-ten{border:10px solid transparent;border-image:var(--frame-primary) 16 fill / 10px / 0 stretch;color:white;text-decoration:none;padding:2px 18px;font:normal 24px/1.1 var(--pixel-font);min-height:44px}
+.homework-ten:hover{translate:0 -2px;filter:brightness(1.09)}
+.homework-ten:focus-visible{outline:3px solid #137d9a;outline-offset:3px}

@@ -179,7 +179,7 @@ function paint(){
   if(section==='memo')api.memoView();
   return;
  }
- app.innerHTML=`<div class="ten-shell"><div class="ten-bar">${home?crumb('lessons','Все уроки'):crumb('parts','Урок 10')}${home?'':`<span>${section==='words'?'Словарь':section==='grammar'?'Правило':'Прогулка с котом'}</span>`}</div>${home?hub():section==='words'?study():section==='grammar'?grammar():gameLinks()+play()}</div>`;
+ app.innerHTML=`<div class="ten-shell"><div class="ten-bar">${home?crumb('lessons','Все уроки'):crumb('parts','Урок 10')}${home?'<a class="ten-btn homework-ten" href="homework/lesson-10.pdf" target="_blank" rel="noopener" aria-label="ДЗ (PDF)">ДЗ</a>':`<span>${section==='words'?'Словарь':section==='grammar'?'Правило':'Прогулка с котом'}</span>`}</div>${home?hub():section==='words'?study():section==='grammar'?grammar():gameLinks()+play()}</div>`;
 }
 function win(){
  r.win=true;r.hint='';api.state.positions['mood:walk']=r.index+1;api.mark('walk'+r.index);api.say('Верно!');
