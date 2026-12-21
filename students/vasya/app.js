@@ -113,8 +113,8 @@ function homeworkView(c){
 }
 function render(){rememberSwitches();queue=[];$('#reaction').hidden=true;run={};document.body.dataset.view=state.view;$('#lesson-dock').hidden=state.view!=='activity';const ten=state.lesson==='mood'&&['parts','activity'].includes(state.view);
 document.body.classList.toggle('ten',ten);
-document.body.classList.toggle('arcade',!ten&&state.view==='activity'&&state.section==='games');
-if(ten){$('#lesson-dock').hidden=true;window.VasyaTen.render({app,state,act,icon,crumb,mark,save,say,shuffle,mix,section});save();return;}
+document.body.classList.toggle('arcade',state.view==='activity'&&(!ten&&state.section==='games'||ten&&['ttt','memo'].includes(state.section)));
+if(ten){$('#lesson-dock').hidden=true;window.VasyaTen.render({app,state,act,icon,crumb,mark,save,say,shuffle,mix,section,tttView,memoView});save();return;}
 if(state.view==='welcome')home();else if(state.view==='lessons')lessonsView();else if(state.view==='parts')partsView(state.partsFilter);else{chrome();const c=$('#content');({words:wordsView,reading:readingView,grammar:grammarView,homework:homeworkView,scenes:scenesView,games:gamesView}[state.section]||taskView)(c);mountScenes();}dock();slideSwitches();save();}
 let activeTransition,navAnimation;
 function navigate(update,back=false){
@@ -136,7 +136,8 @@ function writeRoute(){
 function chooseLesson(id){if(!L.some(l=>l.id===id))return;gameEpoch++;state.lesson=id;state.view='parts';state.partsFilter=null;matchState=null;game=null;memo=null;search=null;writeRoute();navigate(render);}
 function menu(view,filter=null){cancelRound();gameEpoch++;state.view=view;state.partsFilter=filter;writeRoute();navigate(render,view!=='lessons'||document.body.dataset.view!=='welcome');}
 function cancelRound(){if(memo?.busy){memo.busy=false;memo.flipped=[];}}
-function section(id){if(!SEC.some(x=>x[0]===id))return;cancelRound();gameEpoch++;state.section=id;state.home=false;state.view='activity';writeRoute();navigate(render);}
+const boardMode=id=>state.lesson==='mood'&&['ttt','memo','race'].includes(id);
+function section(id){if(!boardMode(id)&&!SEC.some(x=>x[0]===id))return;cancelRound();gameEpoch++;state.section=id;state.home=false;state.view='activity';writeRoute();navigate(render);}
 function progressText(){const e=$('#solved-count');if(e)e.textContent=count(lesson());}
 let matchState=null;
 function wordsView(c){const l=lesson();run.wordMode='learn';c.innerHTML=`<div class="section-title"><h2>Слова и сочетания</h2><p class="muted">Прочитай слово. Нажми на иероглифы, чтобы потренироваться писать.</p><div class="actions">${act('Словарик','word-learn','secondary')}${act('Соедини пары','word-match')}</div></div><div id="word-body"></div>`;wordLearn();}
@@ -187,7 +188,7 @@ if(scMode==='schedule'){const e=schedule()[event];ok=[tCN(e[0]),tCN(e[0],true)].
 stampScene(ok);if(ok){mark('scene:'+id);progressText();}feedback(ok,ok?'Верно! Выбери другую сценку.':scMode==='time'?'Проверь часть дня, часы с 点 и минуты с 分.':'Проверь порядок слов: кто, время (если нужно), место или действие.');}
 // Three games use the selected topic, or the complete review bank.
 let game=null,memo=null,search=null;const WINS=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-const pool=()=>state.all?L.filter(l=>!l.next&&l.id!=="mood"):[lesson()];
+const pool=()=>state.all&&lesson().id!=='mood'?L.filter(l=>!l.next&&l.id!=="mood"):[lesson()];
 const treasure=window.VasyaTen.prop;
 function gamesView(c){rememberSwitches();c.innerHTML=`<div class="lesson-chrome"><h2>Игры с котом</h2><div class="pool-switch slide-switch" aria-label="Темы для игры">${act('Эта тема','game-pool',state.all?'':'chosen','data-pool="current"')}${act('Все темы','game-pool',state.all?'chosen':'','data-pool="all"')}</div></div><div class="games-menu slide-switch">${[['ttt','Крестики-нолики'],['memo','Мемо'],['search','Найди слова']].map(([id,t])=>act(treasure(id==='search'?'lens':id)+'<span>'+t+'</span>','game',state.game===id?'chosen':'',`data-game="${id}"`)).join('')}</div><div id="game-content"></div>`;({ttt:tttView,memo:memoView,search:searchView}[state.game])();slideSwitches();}
 function resetGames(){gameEpoch++;game=null;memo=null;search=null;}
@@ -226,15 +227,15 @@ function gameAssembly(){const q=game.pending;$('.game-bank').hidden=q.order.leng
 function gameCheck(){const q=game?.pending;
  if(!q||game.done||game.board[q.cell]!=='')return;
  const ok=q.type==='choice'?q.choice!==null&&q.options[q.choice].correct:norm(q.order.map(i=>q.item.tokens[i]).join(''))===norm(q.item.han);if(!ok){const sample=q.type==='choice'?q.options.find(a=>a.correct).text:q.item.han;feedback(false,'Попробуй ещё. Начало фразы — '+sample.slice(0,1)+'…');return;}mark('game:'+Date.now());progressText();game.board[q.cell]=game.turn;game.pending=null;game.win=WINS.find(w=>w.every(i=>game.board[i]===game.turn));if(game.win){game.done=true;game.message='Победа '+game.turn+'!';}else if(game.board.every(Boolean)){game.done=true;game.message='Ничья!';}else{game.turn=game.turn==='X'?'O':'X';}tttView();if(innerWidth<850)$('.board').scrollIntoView({block:'start'});react(true);}
-function memoView(){if(!memo){const w=shuffle(pool().flatMap(l=>l.words)).filter((w,i,a)=>a.findIndex(v=>v.han===w.han)===i).slice(0,6);memo={cards:shuffle(w.flatMap((w,i)=>[{id:i,text:w.han,han:true},{id:i,text:w.ru,han:false}])),flipped:[],done:[],busy:false,round:Date.now()};}const m=memo;
+function memoView(){const twins=lesson().id==='mood';if(!memo){const w=shuffle(pool().flatMap(l=>l.words)).filter((w,i,a)=>a.findIndex(v=>v.han===w.han)===i).slice(0,twins?8:6);memo={cards:shuffle(w.flatMap((w,i)=>[{id:i,text:w.han,han:true},{id:i,text:twins?w.han:w.ru,han:twins}])),flipped:[],done:[],busy:false,round:Date.now()};}const m=memo;
 m.owners??={};m.player??=1;
 const end=m.done.length===m.cards.length/2;
 $('#game-content').innerHTML=`<div class="memo-table">
  <div class="play-head">${score(m,end)}${act('Другие карточки','reset-game','secondary')}</div>
- <div class="feedback" role="status">${end?'Все пары найдены!':m.note||'Найди слово и перевод. Ошибся — передай ход.'}</div>
+ <div class="feedback" role="status">${end?(twins?m.note.split(' · Игрок')[0]+' · Все пары найдены!':'Все пары найдены!'):m.note||(twins?'Открой два одинаковых слова.':'Найди слово и перевод. Ошибся — передай ход.')}</div>
  <div class="memo">${m.cards.map((c,i)=>{
   const won=m.done.includes(c.id),open=m.flipped.includes(i);
-  return act(won||open?'<span class="'+(c.han?'cn':'')+'">'+esc(c.text)+'</span>'+(won?'<b>'+m.owners[c.id]+'</b>':''):treasure('paw')+'<small>'+(i+1)+'</small>', 'memo-card',won?'done owner'+m.owners[c.id]:open?'revealed':'covered',`data-card="${i}" aria-label="${won||open?esc(c.text):'Закрытая карточка '+(i+1)}" ${won?'disabled':''}`);
+  return act(won||open?'<span class="'+(c.han?'cn':'')+'">'+esc(c.text)+'</span>'+(won?'<b>'+m.owners[c.id]+'</b>':''):treasure('paw')+'<small>'+(i+1)+'</small>', 'memo-card',won?'done owner'+m.owners[c.id]:open?(twins&&i!==m.flipped.at(-1)?'face-up':'revealed'):(twins&&m.closing?.includes(i)?'covered closing':'covered'),`data-card="${i}" aria-label="${won||open?esc(c.text):'Закрытая карточка '+(i+1)}" ${won?'disabled':''}`);
  }).join('')}</div></div>`;}
 function score(m,end){
  const count=p=>Object.values(m.owners).filter(x=>x===p).length;
@@ -242,19 +243,20 @@ function score(m,end){
 }
 async function flipMemo(i){
  const m=memo;if(!m||m.busy||m.flipped.includes(i)||m.done.includes(m.cards[i].id))return;
- m.flipped.push(i);m.note=m.cards[i].han?'Найди перевод.':'Найди слово по-китайски.';
+ m.flipped.push(i);m.note=lesson().id==='mood'?'Найди такое же слово.':m.cards[i].han?'Найди перевод.':'Найди слово по-китайски.';
  memoView();if(m.flipped.length<2)return;
  m.busy=true;const[a,b]=m.flipped;
  if(m.cards[a].id===m.cards[b].id){
   const id=m.cards[a].id;
-  m.done.push(id);m.owners[id]=m.player;m.note='Пара! Игрок '+m.player+' ходит ещё раз.';
+  m.done.push(id);m.owners[id]=m.player;const pair=lesson().id==='mood'&&lesson().words.find(w=>w.han===m.cards[a].text);
+  m.note=(pair?pair.han+' · '+pair.py+' · '+pair.ru:'Пара!')+' · Игрок '+m.player+' ходит ещё раз.';
   mark('memo:'+m.round+':'+id);progressText();
  }else{
   const epoch=gameEpoch;
   await new Promise(resolve=>setTimeout(resolve,1200));if(epoch!==gameEpoch)return;
   m.player=3-m.player;m.note='Разные слова. Ход игрока '+m.player+'.';
  }
- m.flipped=[];m.busy=false;memoView();
+ m.closing=m.cards[a].id===m.cards[b].id?[]:[a,b];m.flipped=[];m.busy=false;memoView();m.closing=[];
 }
 function searchView(){if(!search){const words=shuffle(pool().flatMap(l=>l.words)).filter((w,i,a)=>w.han.length>=1&&w.han.length<=5&&a.findIndex(v=>v.han===w.han)===i).slice(0,6);if(!words.length)words.push(...lesson().words.slice(0,4));const grid=Array(81).fill(''),placed=[];for(const w of words){let done=false;for(let n=0;n<100&&!done;n++){const vertical=Math.random()<.5,x=Math.floor(Math.random()*(vertical?9:10-w.han.length)),y=Math.floor(Math.random()*(vertical?10-w.han.length:9)),ids=[...w.han].map((_,i)=>(y+(vertical?i:0))*9+x+(vertical?0:i));if(ids.every((v,i)=>!grid[v]||grid[v]===w.han[i])){ids.forEach((v,i)=>grid[v]=w.han[i]);placed.push({...w,ids});done=true;}}}const chars=[...new Set(pool().flatMap(l=>l.words).map(w=>w.han).join(''))];for(let i=0;i<81;i++)if(!grid[i])grid[i]=chars[Math.floor(Math.random()*chars.length)]||'我';search={grid,words:placed,selected:[],found:[],foundPaths:[],round:Date.now()};}const s=search;s.owners??={};s.player??=1;
 const end=s.found.length===s.words.length;
@@ -277,7 +279,7 @@ if(a==='dismiss')$('#reaction').hidden=true;if(a==='word-learn')wordLearn();if(a
 if(a==='reading-py'||a==='reading-ru'){const cls=a==='reading-py'?'show-py':'show-ru';const enabled=$('#story').classList.toggle(cls);b.setAttribute('aria-pressed',enabled);}if(a==='story-line'){$('#reading-scene').innerHTML=scene(kindFor(lesson().sentences[+b.dataset.sentence]));mountScenes();}if(a==='read-done'){mark('reading');progressText();feedback(true,'История прочитана. Теперь ответь на вопросы.');}if(a==='to-build')section('build');
 if(a==='choice'){run.choice=+b.dataset.choice;$$('[data-act=choice]').forEach(x=>x.classList.toggle('selected',x===b));}if(a==='add-token'){run.order.push(+b.dataset.token);assembly();}if(a==='remove-token'){run.order=run.order.filter(i=>i!==+b.dataset.token);assembly();}if(a==='clear-build'){run.order=[];assembly();}if(a==='check')checkTask();if(a==='hint')hint();if(a==='prev')nextTask(-1);if(a==='next')nextTask(1);
 if(a==='scene-mode'){scMode=b.dataset.mode;scenesView($('#content'));}if(a==='part'){daypart=+b.dataset.part;timeVersion=0;sceneContent();}if(a==='other-time'){timeVersion=(timeVersion+1)%3;sceneContent();$$('.clock .digit').forEach(d=>d.classList.add('flip'));}if(a==='replay-scene')sceneContent();if(a==='switch-location'){locationNear=!locationNear;sceneContent();}if(a==='location-answer'){const ok=b.dataset.location===(locationNear?'here':'there');stampScene(ok);if(ok){mark('scene:location:'+locationNear);progressText();}feedback(ok,ok?'Верно!':locationNear?'Кот уже у школы.':'Кот смотрит на школу издалека.');}if(a==='weekday'){weekDay=+b.dataset.day;event=0;sceneContent();}if(a==='event'){event=+b.dataset.event;sceneContent();}if(a==='set-position'){run.pos=b.dataset.pos;stampScene(false);const sc=$('.position');sc.dataset.pos=run.pos;$('#scene-answer').value='';$('.feedback').textContent='';$$('[data-act=set-position]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b);});}if(a==='check-scene')checkScene();
-if(a==='game'&&state.game!==b.dataset.game){cancelRound();gameEpoch++;state.game=b.dataset.game;render();}if(a==='pick-cell')pickCell(+b.dataset.cell);if(a==='game-choice'){$('#game-question .feedback').textContent='';game.pending.choice=+b.dataset.choice;$$('[data-act=game-choice]').forEach(x=>x.classList.toggle('selected',x===b));}if(a==='game-add'){$('#game-question .feedback').textContent='';game.pending.order.push(+b.dataset.token);gameAssembly();}if(a==='game-remove'){game.pending.order=game.pending.order.filter(i=>i!==+b.dataset.token);gameAssembly();}if(a==='game-clear'){game.pending.order=[];gameAssembly();}if(a==='game-check')gameCheck();if(a==='reset-game'){resetGames();gamesView($('#content'));}if(a==='memo-card')flipMemo(+b.dataset.card);if(a==='search-cell')searchClick(+b.dataset.cell);
+if(a==='game'&&state.game!==b.dataset.game){cancelRound();gameEpoch++;state.game=b.dataset.game;render();}if(a==='pick-cell')pickCell(+b.dataset.cell);if(a==='game-choice'){$('#game-question .feedback').textContent='';game.pending.choice=+b.dataset.choice;$$('[data-act=game-choice]').forEach(x=>x.classList.toggle('selected',x===b));}if(a==='game-add'){$('#game-question .feedback').textContent='';game.pending.order.push(+b.dataset.token);gameAssembly();}if(a==='game-remove'){game.pending.order=game.pending.order.filter(i=>i!==+b.dataset.token);gameAssembly();}if(a==='game-clear'){game.pending.order=[];gameAssembly();}if(a==='game-check')gameCheck();if(a==='reset-game'){if(boardMode(state.section)){gameEpoch++;if(state.section==='ttt'){game=null;tttView()}else{memo=null;memoView()}}else{resetGames();gamesView($('#content'))}}if(a==='memo-card')flipMemo(+b.dataset.card);if(a==='search-cell')searchClick(+b.dataset.cell);
 if(a==='reset-topic'){Object.keys(state.solved).filter(k=>k.startsWith(lesson().id+':')).forEach(k=>delete state.solved[k]);Object.keys(state.positions).filter(k=>k.startsWith(lesson().id+':')).forEach(k=>delete state.positions[k]);resetGames();matchState=null;render();say('Тема готова к повторению.');}save();});
 document.addEventListener('keydown',e=>{if(e.target.closest('#lesson-dock')&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){const tabs=$$('#lesson-dock button');let i=tabs.indexOf(e.target);i=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;e.preventDefault();tabs[i].focus();}if(e.key==='Escape')$('#reaction').hidden=true;if(e.key==='Enter'&&e.target.id==='typed'){e.preventDefault();checkTask();}});window.addEventListener('resize',()=>{slideSwitches();});
 document.body.classList.toggle('paused',state.paused);
@@ -287,7 +289,7 @@ function readRoute(){
   else state.view='lessons';
   state.partsFilter=null;
   if(se==='tasks'){state.view='parts';state.partsFilter='practice';}
-  else if(SEC.some(s=>s[0]===se)){state.section=se;state.home=false;state.view='activity';}
+  else if(boardMode(se)||SEC.some(s=>s[0]===se)){state.section=se;state.home=false;state.view='activity';}
   if(['time','location','schedule','position'].includes(url.searchParams.get('mode')))scMode=url.searchParams.get('mode');
   if(['ttt','memo','search'].includes(url.searchParams.get('game')))state.game=url.searchParams.get('game');
 }

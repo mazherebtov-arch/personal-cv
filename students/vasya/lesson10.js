@@ -5,7 +5,8 @@ const words=[
  ['高兴','gāoxìng','радостный'],['难过','nánguò','грустный'],['累','lèi','уставший'],['饿','è','голодный']
 ].map(([han,py,ru])=>({han,py,ru}));
 const title='Какой кот и как он себя чувствует?';
-window.VASYA_LESSONS.push({id:'mood',title,words,scene:'walk'});
+const sentences=words.map(({han},i)=>({han:'猫很'+han+'。',tokens:['猫','很',han],ru:'Кот '+['большой','маленький','высокий','невысокий','рад','грустит','устал','голоден'][i]+'.'}));
+window.VASYA_LESSONS.push({id:'mood',title,words,scene:'walk',sentences});
 // Pixel props share a 24-unit grid and the cat's plum outline.
 const shapes={
  heart:`<path fill="#fa6178" d="M3 5h6v2h2v2h2V7h2V5h6v2h2v7h-3v3h-3v2h-3v3h-4v-3H7v-2H4v-3H1V7h2z"/><path stroke="#ffdef2" d="M5 10V8h3"/>`,
@@ -70,8 +71,8 @@ function hub(){
  const {icon,act,state}=api;
  const p=state.positions['mood:walk']||0;
  return `<div class="trail-home">${scene(`<div class="solo-cat">${cat('walk','arrive')}</div><div class="garden-title"><small>Урок 10</small><h1>${title}</h1></div>`)}
- <div class="ten-links">${act(icon('words')+'8 слов','section','secondary','data-section="words"')}${act(icon('grammar')+'Правило','section','secondary','data-section="grammar"')}${act(prop('lens')+(p>0&&p<14?'Продолжить':'Играть')+icon('next'),'section','','data-section="games"')}</div></div>
- <div class="waypoints">${steps.map((name,i)=>button('go'+i,prop(symbols[i])+name+(complete(i)?icon('check'):''),'soft')).join('')}</div>`;
+ <div class="ten-links">${act(icon('words')+'8 слов','section','secondary','data-section="words"')}${act(icon('grammar')+'Правило','section','secondary','data-section="grammar"')}${act(prop('lens')+(p>0&&p<14?'Продолжить':'Прогулка с котом')+icon('next'),'section','','data-section="games"')}</div></div>
+ ${gameLinks()}<div class="waypoints">${steps.map((name,i)=>button('go'+i,prop(symbols[i])+name+(complete(i)?icon('check'):''),'soft')).join('')}</div>`;
 }
 function study(){
  const i=r.index;
@@ -117,9 +118,68 @@ function play(){
  return `${nav()}<div class="ten-board"><div class="stage-art">${pic}<div class="pearls" aria-label="Раунд ${r.index%4+1} из ${k===3?2:4}">${Array.from({length:k===3?2:4},(_,n)=>`<i class="${n<r.index%4||n===r.index%4&&r.win?'earned':n===r.index%4?'now':''}">${prop('paw')}</i>`).join('')}</div></div>
  <section class="controls-ten"><div>${controls}</div><div class="ten-status" role="status">${r.win?button('next',(['Дальше','Дальше','Дальше','Кот просит помощи','Дальше','Дальше','Дальше','К съёмкам','Дальше','Дальше','Дальше','Играть вдвоём','Поменяться ролями','Завершить'][r.index])+api.icon('next')):r.hint}</div></section></div>`;
 }
+
+const path=[[10,85],[30,85],[50,85],[70,85],[90,85],[90,61],[70,61],[50,61],[30,61],[10,61],[10,36],[30,36],[50,36],[70,36],[90,36]];
+let race;
+function track(){
+ race??={p:[0,0],turn:0,deck:[],round:Date.now()};
+ const g=race,goal=g.p[g.turn]===14;
+ const points=path.map(([x,y])=>x*6+','+y*4).join(' ');
+ const labels=['Фиолетовый','Бирюзовый'];
+ const face=['','⚀','⚁','⚂'][g.roll||0];
+ const q=g.q;
+ const route=path.map(([x,y],i)=>`<span class="stone ${q&&i===g.to?'target':''}" style="left:${x}%;top:${y}%">${i===14?prop('star'):i||'◆'}</span>`).join('');
+ const runners=g.p.map((p,j)=>`<span class="runner team${j}" aria-label="${labels[j]} кот" style="left:${path[p][0]}%;top:${path[p][1]}%">${cat('walk')}</span>`).join('');
+ const action=goal?button('again','Ещё гонку'):q?`<p>${q.reverse?'Как это по-китайски?':'Выбери перевод'}</p><div class="race-clue">${q.reverse?words[q.id].ru:cn(words[q.id].han)}</div><div class="race-choices">${q.options.map(n=>button('answer'+n,q.reverse?cn(words[n].han):words[n].ru,'soft')).join('')}</div>`:button('toss','Бросить кубик');
+ return `<div class="race-layout"><div class="race-field"><svg viewBox="0 0 600 400" aria-hidden="true"><polyline points="${points}" fill="none" stroke="#66394e" stroke-width="22"/><polyline points="${points}" fill="none" stroke="#f7c078" stroke-width="15"/><polyline points="${points}" fill="none" stroke="#fff5cb" stroke-width="4" stroke-dasharray="8 9"/></svg>${route}${runners}</div>
+ <div class="race-panel"><h2>${labels[g.turn]} кот${goal?' победил!':''}</h2>${goal?prop('star'):q?`<div class="roll-result"><b>${face}</b> Выпало ${g.roll}</div>`:'<p>Бросай кубик и отвечай, чтобы пройти вперёд. Кто первым доберётся до звезды?</p>'}${action}<div class="race-note" role="status">${g.note||''}</div></div></div>`;
+}
+function raceMove(id){
+ const g=race;
+ if(!g||g.busy)return;
+ if(id==='again'){race=null;paint();return}
+ if(id==='toss'&&!g.q){
+  g.roll=1+Math.floor(Math.random()*3);
+  g.to=Math.min(14,g.p[g.turn]+g.roll);
+  if(!g.deck.length)g.deck=api.shuffle(words.map((_,i)=>i));
+  const n=g.deck.pop();
+  const options=api.shuffle([n,n^1,api.shuffle(words.map((_,i)=>i).filter(i=>i!==n&&i!==(n^1)))[0]]);
+  g.q={id:n,reverse:Math.random()<.5,options};g.note='';paint();return;
+ }
+ if(!id.startsWith('answer')||!g.q)return;
+ const w=words[g.q.id],note=api.app.querySelector('.race-note');
+ if(+id.slice(-1)!==g.q.id){
+  note.textContent='Подсказка · '+w.py+' · '+['Занимает много места.','Совсем крошечный.','Рост выше других.','Рост ниже других.','Кот получил подарок.','Кот скучает.','Пора отдохнуть.','Хочется есть.'][g.q.id];
+  return;
+ }
+ g.busy=true;g.note=w.han+' · '+w.py+' · '+w.ru;note.textContent=g.note;
+ const actor=api.app.querySelector('.runner.team'+g.turn);
+ api.app.querySelectorAll('.race-choices button').forEach(b=>b.disabled=true);
+ api.mark('race:'+g.round+':'+g.turn+':'+g.to);
+ function step(){
+  const pos=++g.p[g.turn];
+  if(actor.isConnected){actor.style.left=path[pos][0]+'%';actor.style.top=path[pos][1]+'%'}
+  if(pos<g.to)return setTimeout(step,api.state.paused?0:260);
+  if(pos<14)g.turn=1-g.turn;
+  g.q=null;g.roll=0;g.busy=false;
+  setTimeout(()=>{if(race===g&&api.state.lesson==='mood'&&api.state.view==='activity'&&api.state.section==='race')paint()},api.state.paused?0:320);
+ }
+ step();
+}
+function gameLinks(){
+ return `<div class="board-links">${[['ttt','Крестики-нолики'],['race','Ходилка'],['memo','Мемо']].map(([id,t])=>api.act(prop(id==='race'?'paw':id)+`<span>${t}</span>`,'section',api.state.view==='activity'&&api.state.section===id?'chosen':'secondary',`data-section="${id}"`)).join('')}</div>`;
+}
+
 function paint(){
  const {app,state,crumb}=api,home=state.view==='parts',section=state.section;
- app.innerHTML=`<div class="ten-shell"><div class="ten-bar">${home?crumb('lessons','Все уроки'):crumb('parts','Урок 10')}${home?'':`<span>${section==='words'?'Словарь':section==='grammar'?'Правило':'Прогулка с котом'}</span>`}</div>${home?hub():section==='words'?study():section==='grammar'?grammar():play()}</div>`;
+ const board=!home&&['ttt','memo','race'].includes(section);
+ if(board){
+  app.innerHTML=`<div class="ten-shell"><div class="ten-bar">${crumb('parts','Урок 10')}${api.act('К прогулке','section','secondary','data-section="games"')}</div>${gameLinks()}</div><div id="game-content">${section==='race'?track():''}</div>`;
+  if(section==='ttt')api.tttView();
+  if(section==='memo')api.memoView();
+  return;
+ }
+ app.innerHTML=`<div class="ten-shell"><div class="ten-bar">${home?crumb('lessons','Все уроки'):crumb('parts','Урок 10')}${home?'':`<span>${section==='words'?'Словарь':section==='grammar'?'Правило':'Прогулка с котом'}</span>`}</div>${home?hub():section==='words'?study():section==='grammar'?grammar():gameLinks()+play()}</div>`;
 }
 function win(){
  r.win=true;r.hint='';api.state.positions['mood:walk']=r.index+1;api.mark('walk'+r.index);api.say('Верно!');
@@ -136,6 +196,7 @@ document.addEventListener('click',e=>{
  if(!b||b.disabled||!b.isConnected||!document.body.classList.contains('ten'))return;
  const id=b.dataset.ten,n=Number(id.slice(-1)),i=order[r.index];
  r.hint='';
+ if(api.state.section==='race'&&api.state.view==='activity'){raceMove(id);return}
  if(id.startsWith('go')){api.state.positions['mood:walk']=n*4;api.section('games');return;}
  if(id.startsWith('stage')){prepare(n*4);api.state.positions['mood:walk']=n*4;api.save();}
  else if(id.startsWith('word'))prepare(n);

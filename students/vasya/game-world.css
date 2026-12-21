@@ -317,3 +317,43 @@ body.arcade #app{min-height:0;max-width:1140px;padding:18px 24px}
  .arcade #app .turn-panel #game-message{font-size:26px}
  .arcade .turn-title{margin:8px 0}
 }
+/* Table games in lesson 10 */
+.ten .board-links{display:grid;grid-template-columns:1.6fr 1fr .9fr;gap:8px;margin:14px 0}
+.ten .board-links button{display:flex;align-items:center;justify-content:center;gap:10px;font:normal clamp(20px,2vw,28px)/1.05 var(--pixel-font);padding:6px;min-width:0}
+.ten .board-links .paw{color:#de8863}
+.ten .board-links .chosen{color:white}
+.ten .board-links+.waypoints{margin-top:6px}
+.ten .ten-bar [data-section=games]{font:normal 20px/1 var(--pixel-font);padding:4px}
+.ten.arcade #game-content .memo{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ten.arcade #app .memo [data-card]{min-height:84px}
+.ten.arcade #app .memo [data-card] .cn{font-size:clamp(21px,2.3vw,32px)}
+.ten.arcade #app .memo .covered.closing{animation:turn-over .2s ease-out}
+.race-layout{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:20px}
+.race-field{position:relative;background:url(assets/garden.png) center/cover;aspect-ratio:3/2;border:3px solid #5d3754;border-radius:10px;box-shadow:0 4px #ad7959;image-rendering:pixelated}
+.race-field>svg{position:absolute;inset:0;width:100%}
+.race-field .stone{position:absolute;display:grid;place-items:center;translate:-50% -50%;width:11.5%;aspect-ratio:1;border:3px solid #5b3747;border-radius:24%;box-shadow:0 4px #965937,inset 0 -4px #e7ac70;background:#fff1c6;color:#53374f;font:normal clamp(19px,2.4vw,32px)/1 var(--pixel-font)}
+.race-field .target{background:#ffdc49;outline:4px solid #fff6c6}
+.race-field .runner{position:absolute;width:13%;aspect-ratio:1;translate:-84% -83%;transition:left .25s linear, top .25s linear;filter:drop-shadow(1px 2px 0 white)}
+.race-field .team1{translate:-17% -48%;scale:-1 1}
+.race-field .team1 .garden-cat{filter:hue-rotate(-95deg)}
+.race-panel{text-align:center}
+.race-panel h2{font:normal clamp(23px,2.4vw,32px)/1.15 var(--pixel-font);margin:4px 0}
+.race-panel p{font:650 17px/1.45 VasyaUI,system-ui;margin:10px auto}
+.race-panel .ten-btn{font:normal 24px/1.2 var(--pixel-font)}
+.roll-result{display:flex;justify-content:center;align-items:center;gap:10px}
+.roll-result b{font:42px/1 "Segoe UI Symbol",sans-serif}
+.race-choices{display:grid;gap:5px}
+.race-clue{background:#ffecc1;padding:6px;font-size:24px;font-weight:700;margin:8px 0;border-radius:6px}
+.race-clue .cn{font-size:34px}
+.race-note{min-height:30px;font:600 17px/1.4 "Segoe UI",Arial,sans-serif;margin-top:10px}
+@media(max-width:800px){
+ .ten .board-links{gap:4px;margin:10px auto}
+ .ten .board-links button{flex-direction:column;font-size:clamp(15px,4.3vw,20px);gap:4px;padding:3px 0;border-width:6px;white-space:normal}
+ .ten .board-links button:first-child span{max-width:96px}
+ .race-layout{grid-template-columns:1fr;gap:15px}
+ .race-field{width:100%;max-width:540px;margin:auto}
+ .race-choices .ten-btn{padding:1px;font-size:20px}
+ .ten.arcade #app .memo [data-card]{min-height:72px}
+ .ten.arcade #app .memo [data-card].covered small{font-size:13px}
+ .ten.arcade #app .memo [data-card].covered svg{width:25px}
+}
