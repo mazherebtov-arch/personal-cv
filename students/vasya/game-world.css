@@ -1,0 +1,319 @@
+/* One continuous landscape behind the clear pixel stage. */
+body {isolation:isolate}
+body::before{content:"";position:fixed;inset:-14px;z-index:-1;pointer-events:none;background:url(assets/garden.png) center/cover;filter:blur(9px) saturate(.76);opacity:.62}
+body.ten{display:block;padding:clamp(10px,3vw,42px) 12px;background:#bfdad7}
+body.ten #app{max-width:1130px;width:100%;margin:auto;padding:clamp(12px,2.1vw,28px);min-height:0;background:#fff9e9;color:#3b2d50;border:4px solid #483655;border-radius:16px;box-shadow:inset 0 0 0 4px #f2dab3,0 6px #705068,0 14px 26px #392e5840}
+#app .py,dialog .py{font-family:"Segoe UI",Arial,sans-serif;font-weight:600;line-height:1.5;color:#674185;letter-spacing:.015em;font-size:clamp(17px,1.5vw,21px);text-shadow:none}
+.ten-shell{max-width:100%;font:650 clamp(16px,1.5vw,20px)/1.42 VasyaUI,system-ui,sans-serif}
+.ten-shell h1,.ten-shell h2{color:#3b2b50;font-family:VasyaUI,system-ui,sans-serif;letter-spacing:-.035em;line-height:1.15;text-wrap:balance;margin:0 0 16px}
+.ten-shell h1{font-size:clamp(26px,3vw,42px)}
+.ten-shell h2{font-size:clamp(22px,2.2vw,30px)}
+.ten-shell p{font:inherit;margin:10px 0 16px;text-wrap:pretty}
+.ten-bar,.ten-links,.ten-shell .sample,.ten-shell .example,.formula-ten,.pearls,.trail,.waypoints,.word-bank,.script-line{display:flex;align-items:center;gap:12px;justify-content:center}
+.ten-bar{justify-content:space-between;margin:0 0 16px;color:#6b467f}
+.ten-bar>span{font:normal clamp(20px,2.2vw,30px)/1 var(--pixel-font)}
+.ten-shell button{min-height:46px;cursor:pointer;touch-action:manipulation}
+.ten-shell button:focus-visible{outline:4px solid #137d9a;outline-offset:2px}
+.treasure{width:1.55em;height:1.55em;display:inline-block;vertical-align:middle;flex:none;filter:drop-shadow(0 2px #55394c2b)}
+.ten-shell .ten-btn,.ten-links button{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:0;max-width:100%;white-space:normal;font:normal clamp(20px,2vw,28px)/1.12 var(--pixel-font);padding:8px 15px;transition:translate .16s,filter .16s}
+.ten-shell button.ten-btn.soft,.waypoints .ten-btn,.ten-shell .trail button:not(.current){border:10px solid transparent;border-image:var(--frame-secondary) 16 fill / 10px / 0 stretch;color:#412b54;text-shadow:none;background:transparent;box-shadow:none}
+.ten-shell button:disabled{cursor:default}
+.ten-shell button:not(:disabled):active{translate:0 2px}
+.ten-links{margin-top:18px;flex-wrap:wrap}
+.ten-links button{min-width:24%}
+.trail-home .panorama{aspect-ratio:2.7;background-position:center 64%}
+.panorama,.garden-thumb{position:relative;overflow:hidden;isolation:isolate;background:#a9dce8 url(assets/garden.png) center/cover;image-rendering:pixelated}
+.panorama{width:100%;aspect-ratio:1.52;border:3px solid #503550;box-shadow:0 4px #bc917a;border-radius:10px}
+.panorama.den{background-image:url(assets/book-study.svg)}
+.panorama.kitchen{background-image:url(assets/room.png)}
+.panorama.street{background-image:url(assets/street.png)}
+.garden-title{position:absolute;top:12%;left:5%;padding:2% 3%;width:49%;box-shadow:0 5px #72496a,0 8px 0 #43274230;border-radius:10px;border:3px solid #462f4d;background:#fff9e9f7}
+.garden-title small{display:block;font:normal clamp(18px,2vw,28px)/1 var(--pixel-font);color:#895196;margin-bottom:10px}
+.ten-shell .garden-title h1{margin:0;font-size:clamp(24px,3vw,44px)}
+.garden-cat{display:block;position:absolute;width:100%;aspect-ratio:1;bottom:0;background:no-repeat left top/200% 200%;image-rendering:pixelated;filter:drop-shadow(0 4px 0 #673b403d);pointer-events:none}
+.solo-cat{position:absolute;bottom:1%;width:47%;left:25%;animation:step-in .32s ease-out}
+.trail-home .solo-cat{width:27%;left:61%;bottom:1%}
+.solo-cat:before,.kitten:before{content:"";position:absolute;bottom:7%;left:12%;width:77%;height:8%;border-radius:50%;background:#6b39423b}
+.solo-cat:after{content:"";display:block;aspect-ratio:1}
+.solo-cat .garden-cat{animation:breathe-cat 3.6s steps(2) infinite}
+.solo-cat.reward .garden-cat,.picked .garden-cat{animation:cheer .42s ease-out}
+.reward>.star,.kitten>.star{position:absolute;top:-9%;left:45%;width:20%;height:auto}
+.thought{position:absolute;left:79%;top:0;min-width:32%;background:ivory;border:3px solid #452c51;padding:3%;border-radius:34%;font:bold clamp(18px,2vw,32px)/1.2 monospace;text-align:center;white-space:nowrap}
+.thought:empty{display:none}
+.thought .treasure{width:100%;height:auto}
+.gift{animation:step-in .3s ease-out}
+.trail,.waypoints{margin:10px 0 18px;gap:8px}
+.waypoints{margin:24px 0 0}
+.ten-shell .trail button,.ten-shell .waypoints button{flex:1;min-width:0;padding:5px;position:relative;font-size:clamp(19px,1.8vw,25px)}
+.trail .passed:after{content:"";width:11px;height:11px;background:#63dfa4;border:2px solid #3d3459;position:absolute;top:-11px;right:-9px}
+.ten-study,.ten-board{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:clamp(14px,2.2vw,30px);align-items:center}
+.ten-board{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);text-align:center}
+.ten-grid,.answers,.props{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ten-shell :is(.ten-grid,.answers,.props) .ten-btn{flex-direction:column;gap:0;font:700 clamp(14px,1.3vw,18px)/1.32 VasyaUI,system-ui,sans-serif;padding:4px 2px}
+.ten-shell .cn{font-size:clamp(25px,2.4vw,35px);line-height:1.27;font-weight:600}
+.ten-shell .answers .cn{font-size:clamp(29px,3vw,40px)}
+.ten-shell .active .py{color:#fff3c1!important}
+.ten-shell .sample,.ten-shell .example{flex-wrap:wrap;margin-top:12px}
+.ten-shell .example{justify-content:start}
+.ten-note p{font-size:clamp(16px,1.5vw,19px)}
+.ten-note .cn{font-size:1.35em}
+.formula-ten{font:normal clamp(20px,2vw,28px)/1.05 var(--pixel-font)}
+.formula-ten b{background:#fde7ae;padding:10px;color:#593653;border-radius:6px;text-align:center;font-weight:400}
+.formula-ten b:nth-child(2){background:#ded3f8}
+.formula-ten .py,.clue .py{display:block}
+.pearls{gap:16px;margin:14px auto 0}
+.pearls i{color:#d7c6bb;display:flex}
+.pearls .earned{color:#208273}
+.pearls .now{color:#8650b4}
+.controls-ten{min-width:0}
+.clue{margin:12px 0;padding:12px 3px;background:#ffedbb;border-radius:10px;box-shadow:0 3px #e3ba80}
+.ten-shell .clue .cn{font-size:clamp(28px,3vw,42px)}
+.clue .py:not(:last-child){margin-bottom:10px}
+.ten-status{margin:12px 0 0;min-height:1.5em;font-size:17px;color:#994625;font-weight:700}
+.ten-shell .props svg{width:52px;height:52px}
+#app .panorama :is(.kitten,.spot){position:absolute;border:0;border-image:none;box-shadow:none;background:none;min-height:0;min-width:0;max-width:none;padding:0;margin:0;aspect-ratio:1;bottom:4%;overflow:visible;transform:none;opacity:1;filter:none}
+#app .panorama .kitten{width:43%;left:4%}
+#app .panorama .kitten.side1{left:53%}
+#app .panorama :is(.k1,.k3){width:26%;margin-left:8%;margin-bottom:1.4%}
+.kitten.side1 .garden-cat{scale:-1 1}
+.kitten .garden-cat{transition:translate .17s}
+.yardstick{position:absolute;bottom:9%;right:1%;height:105%;width:12px;background:repeating-linear-gradient(0deg,#81472f 0 3px,#ffcf74 3px 12px);border:2px solid #704536}
+.k3 .yardstick{height:174%;right:-31%}
+.working,.script-line,.word-bank{margin:12px auto;gap:7px}
+.script-line i{width:23%;height:54px;border-bottom:4px dashed #b997b4}
+.script-line .ten-btn,.word-bank .ten-btn{padding:3px 6px;min-width:0}
+.word-bank .ten-btn:disabled{opacity:.25}
+.waiting{bottom:0;left:32%;width:35%}
+.take{position:absolute;top:6%;left:5%;background:#fff6d6;padding:8px;border-radius:6px}
+.table-ten{width:41%;left:30%;bottom:-4%}
+.panorama :is(.on-left,.on-right){width:28%;left:2%;bottom:3%}
+.panorama .on-right{left:71%}
+#app .panorama .spot{font:bold clamp(40px,5vw,64px)/1 var(--pixel-font);color:white;text-shadow:3px 3px #553764;outline:3px dashed white;background:#8662a180}
+#app .panorama .spot:disabled{background:none;outline:none;color:transparent;text-shadow:none}
+.finish-ten{margin:auto;text-align:center;max-width:610px}
+.finish-ten h1{margin-top:26px}
+@keyframes cheer{50%{translate:0 -13%}}
+@keyframes breathe-cat{50%{translate:0 -1.5%}}
+@keyframes step-in{from{translate:-16px 0;opacity:.25}}
+@media(hover:hover){
+ .ten-shell button:not(:disabled):hover{translate:0 -2px;filter:brightness(1.04)}
+ button.kitten:hover .garden-cat{translate:0 -7%}
+}
+@media(max-width:800px){
+ body.ten{padding:8px}
+ body.ten #app{padding:12px}
+ .ten-shell{max-width:580px;margin:auto}
+ .ten-board,.ten-study{grid-template-columns:1fr;gap:10px}
+ .stage-art .panorama,.ten-study .panorama{aspect-ratio:1.79}
+ .ten-bar{margin-bottom:8px}
+ .ten-shell .trail,.ten-shell .waypoints{gap:4px;align-items:stretch;margin:8px 0 12px}
+ .ten-shell .trail button,.ten-shell .waypoints button{flex-direction:column;gap:4px;padding:2px 0;font-size:clamp(13px,4vw,20px);border-width:6px}
+ .ten-shell :is(.trail,.waypoints) button:nth-child(3){flex:1.24}
+ .ten-shell .waypoints .icon{display:none}
+ .waypoints .treasure,.trail .treasure{width:27px;height:27px}
+ .trail-home .panorama{aspect-ratio:1.03}
+ .garden-title{top:5%;left:5%;width:90%;padding:10px;text-align:center}
+ .garden-title small{margin-bottom:5px}
+ .trail-home .solo-cat{width:52%;left:28%;bottom:1%}
+ .ten-links{gap:6px}
+ .ten-links button{min-width:45%;padding:5px}
+ .trail-home .ten-links button:last-child{width:94%}
+ .pearls{margin:9px 0 0}
+ .pearls svg{width:19px;height:19px}
+ .ten-shell h1,.ten-shell h2{margin-bottom:8px}
+ .ten-shell .ten-status{margin:10px auto 0}
+ .ten-shell .clue{padding:6px}
+ .ten-shell .clue .cn{font-size:clamp(23px,6.5vw,32px)}
+ .ten-shell .answers .ten-btn,.ten-shell .ten-grid .ten-btn{padding:2px 0;border-width:7px}
+ .ten-shell .ten-grid .py{font-size:16px!important}
+ .ten-shell .sample{gap:5px}
+ .ten-shell .sample .cn{font-size:22px}
+ .word-bank{gap:4px}
+ .word-bank .ten-btn{padding:3px;border-width:7px}
+ .ten-shell .word-bank .cn{font-size:23px}
+ .formula-ten{gap:4px}
+ .formula-ten b{padding:6px}
+}
+
+/* Separate physical surfaces for the three tabletop games. */
+.arcade .games-menu button{display:flex;align-items:center;justify-content:center;gap:9px}
+.arcade .games-menu .treasure{width:34px;height:34px}
+.arcade #game-content{margin:18px auto 0;max-width:1020px}
+.arcade #game-content .split{align-items:center;gap:clamp(14px,2vw,28px)}
+.arcade #game-content :is(.memo,.board,.wordsearch){padding:clamp(6px,1.2vw,14px);background-color:#926350;border:3px solid #51314e;box-shadow:inset 0 0 0 4px #f3bd7a,0 5px #684457;border-radius:14px}
+.arcade .ttt-table .board{background:#94654c;position:relative;isolation:isolate;scroll-margin-top:16px}
+.arcade .ttt-table .cell{border:2px solid #543650;background:#ffefd6;box-shadow:inset 0 -4px #eec292;color:#8c469d}
+.arcade .ttt-table .cell.o{color:#11788a}
+.arcade .ttt-table .cell.landing{background:#ffe587;box-shadow:inset 0 0 0 4px #ee9932}
+.arcade .ttt-table .cell.win{background:#a0e3b9;animation:cheer .4s ease-out}
+.arcade #game-message{font-weight:750;margin:8px 0}
+.arcade .ttt-table .choices button{font-size:clamp(19px,2.1vw,29px)}
+.arcade .play-head,.two-score,.two-score span{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.arcade .play-head{justify-content:space-between}
+.arcade .owner1{--team:#d9c3f4;--teamInk:#64418a}
+.arcade .owner2{--team:#96dfd1;--teamInk:#135e5c}
+.two-score span{color:var(--teamInk);padding:8px 12px;font-size:clamp(14px,1.5vw,18px);font-weight:bold;border-radius:10px;border:2px solid transparent;background:#fffaf2}
+.two-score span.playing{background:var(--team);border-color:var(--teamInk);box-shadow:0 3px var(--teamInk)}
+.two-score b{font-size:1.25em}
+.two-score .treasure{width:22px;height:22px}
+.arcade #game-content .memo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;background:#45756a}
+#app .memo [data-card]{min-width:0;position:relative;border-radius:8px;border:2px solid #48314f;border-image:none;background:#fff1cc;color:#44304f;text-shadow:none;box-shadow:inset 0 -4px #4523422b,0 2px #462e48;min-height:100px;padding:12px 5px;font:700 clamp(16px,1.5vw,20px)/1.18 VasyaUI,system-ui,sans-serif;overflow-wrap:anywhere}
+#app .memo [data-card].covered{color:#fce9af;background:repeating-linear-gradient(45deg,#765499 0 8px,#835faa 8px 16px);outline:2px solid #e6baed;outline-offset:-7px}
+#app .memo [data-card].covered small{position:absolute;left:10px;top:9px;color:white;font:normal 18px/1 var(--pixel-font)}
+#app .memo [data-card] .treasure{width:36px;height:36px}
+#app .memo [data-card].done{opacity:1;background:var(--team);color:#382a45}
+#app .memo [data-card].done b{position:absolute;bottom:3px;right:5px;color:var(--teamInk);font-size:14px}
+#app .memo [data-card].revealed{animation:turn-over .2s ease-out}
+@keyframes turn-over{from{transform:rotateY(80deg)}}
+.arcade #game-content .wordsearch{gap:3px;background:#916643}
+#app .wordsearch [data-cell]{min-width:0;min-height:0;aspect-ratio:1;background:#fff4d6;color:#39294d;border:0;border-image:none;text-shadow:none;box-shadow:inset 0 -2px #613f4b3d;border-radius:4px;font-size:clamp(19px,2.2vw,28px);padding:0}
+#app .wordsearch [data-cell].ray{background:#ffdf8b}
+#app .wordsearch [data-cell].selected{color:white;background:#a3414c}
+#app .wordsearch [data-cell].found,.arcade .search-list span.found{background:var(--team);color:var(--teamInk);opacity:1;text-decoration:none}
+.arcade .search-list .found small{display:block;font:700 13px/1.3 VasyaUI,system-ui,sans-serif}
+.pair-count{display:inline-block;background:#ffe5a3;padding:4px 10px;border-radius:6px}
+@media(max-width:850px){
+ .arcade #game-content .split{display:flex;flex-direction:column;align-items:stretch}
+ .arcade #game-content .wordsearch,.arcade #game-content .board{width:min(100%,385px);margin:auto}
+ .arcade #game-content .memo{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #app .memo [data-card]{font-size:14px;min-height:86px;padding:14px 3px}
+ #app .memo [data-card] .cn{font-size:20px}
+ .arcade .games-menu button{flex-direction:column;gap:3px}
+ .arcade .games-menu .treasure{height:27px;width:27px}
+ .arcade .play-head,.two-score{gap:6px;justify-content:center}
+ .two-score span{gap:6px;padding:5px}
+ .arcade .search-intro{font-size:15px;margin:8px 0}
+ .arcade .search-list{gap:5px}
+ .arcade .search-list span{padding:3px 5px;font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+
+/* Leave the entire playing surface available, including on a narrow phone. */
+body.arcade{padding-bottom:16px;background:#d8e7ee}
+body.arcade #lesson-dock{position:relative;inset:auto;transform:none;translate:none;margin:16px auto;max-width:calc(100% - 16px)}
+body.arcade #app{min-height:0;max-width:1140px;padding:18px 24px}
+.arcade #app .lesson-heading{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.arcade .lesson-heading :is(p,h1,button){margin:0}
+.arcade .lesson-heading h1{font-size:clamp(20px,2vw,30px);flex:1}
+.arcade #content{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}
+.arcade #app .lesson-chrome{grid-column:2;grid-row:1;margin:0}
+.arcade #app .lesson-chrome h2{display:none}
+.arcade #app .games-menu{grid-column:1;grid-row:1;width:100%;margin:0;display:flex;flex-wrap:nowrap}
+.arcade #app .games-menu button{flex:auto;padding:6px 3px;min-width:0;line-height:1.05;font-size:clamp(18px,1.55vw,23px)}
+.arcade #app .pool-switch{margin:0}
+.arcade #app #game-content{width:100%;grid-column:1/-1;margin:12px auto 0}
+.arcade #app .lesson-footer{margin-top:18px}
+.arcade #game-content .wordsearch button:hover{box-shadow:inset 0 0 0 2px #bb6732}
+.arcade #game-content .wordsearch button.trace{background:#fca652}
+.arcade .two-score b{padding:0 4px}
+.arcade #app .search-list span.found{border-radius:6px;box-shadow:0 2px var(--teamInk);padding:4px 8px}
+.arcade .board .cell span{font-family:var(--pixel-font);font-size:clamp(42px,6vw,76px)}
+.arcade #game-content .board .cell.landing span{animation:cheer .32s ease-out}
+.arcade .feedback:empty{display:none}
+.ten-shell .table-ten{background-size:contain;aspect-ratio:1.77;bottom:7%;width:42%;left:29%}
+#app .panorama button.spot .garden-cat{left:0;bottom:0}
+#app .panorama button.spot:disabled{font-size:0}
+#app .panorama .kitten.k2{bottom:1%}
+#app .panorama .kitten.k3{bottom:2.2%}
+.k3 .yardstick{bottom:10%}
+.k2 .yardstick{bottom:12%}
+.ten-shell .example{display:grid;grid-template-columns:auto 1fr;gap:0 12px}
+.ten-shell .example span:last-child{grid-column:1/-1}
+.ten-shell .reward .gift{animation:gift-drop .46s ease-out}
+.ten-shell .clue{animation:appear .23s ease-out}
+.ten-shell .spot .garden-cat{animation:step-in .25s ease-out}
+@keyframes gift-drop{from{translate:0 -25px;scale:.65}65%{translate:0 5px;scale:1.1}}
+@keyframes appear{from{opacity:.6;translate:0 5px}}
+@media(max-width:980px){
+ .arcade #app #content{display:flex;flex-direction:column;gap:5px;align-items:stretch}
+ .arcade #app .lesson-chrome{display:flex;justify-content:center}
+ .arcade #app .pool-switch button{font-size:18px;padding:3px;min-height:39px}
+ .arcade #app .lesson-heading h1{display:none}
+ .arcade #app .lesson-heading{justify-content:space-between;margin:0}
+ .arcade #app .lesson-heading .lesson-number{margin:0}
+ .arcade #app .games-menu button{flex:1 1 0;padding:2px 0;min-height:45px;font-size:17px;overflow-wrap:normal;line-height:1}
+ .arcade #app .games-menu button:first-of-type{flex:1.5 1 0}
+ .arcade #app .games-menu button:first-of-type span{font-size:0}
+ .arcade #app .games-menu button:first-of-type span:after{content:"Крестики-нолики";font-size:16px}
+ .arcade #app #game-content{margin:8px auto 0}
+ body.arcade #app{padding:8px 12px}
+ .arcade #app :is(.memo-table,.search-table) [data-act=reset-game]{font-size:16px;min-height:44px;padding:1px 5px}
+ .arcade #app .memo-table{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+ .arcade #app .play-head{display:contents}
+ .arcade .memo-table [data-act=reset-game]{order:4;align-self:center;margin-top:4px}
+ .arcade #app .feedback{margin:0;min-height:0}
+ .arcade #app .ttt-table .actions button{font-size:18px;padding:5px;min-height:46px}
+ .arcade #app .ttt-table :is(h3,.actions,.small,#game-message){margin:0}
+ .arcade #app #game-content .ttt-table .small{font-size:13px;text-align:center;margin-top:10px}
+ .arcade #app .ttt-table .actions{gap:6px;justify-content:center}
+ .arcade #app #game-message{font-size:15px;text-align:center}
+ .arcade #game-question{width:100%;text-align:center}
+ .arcade #app .ttt-table .board{max-width:300px}
+ .arcade #game-content .split{gap:6px}
+ .arcade #app .slide-switch{padding:2px;border-width:6px}
+ .arcade #app .games-menu button span{white-space:normal}
+}
+@media(max-width:480px){
+ .ten-shell .ten-grid{gap:5px}
+ .ten-shell .ten-grid .ten-btn{padding:0;border-width:6px}
+ .ten-shell .ten-grid .cn{line-height:1.13}
+ .ten-shell .ten-grid .py{line-height:1.27!important}
+ .ten-shell .ten-grid+.ten-links,.ten-study+.ten-links{margin-top:8px}
+ .ten-shell .ten-grid .ten-btn span:last-child{padding-bottom:3px}
+}
+
+.arcade #game-content .memo{width:100%}
+.arcade #app .games-menu button:first-of-type span:after{white-space:normal}
+.arcade #app{margin-bottom:18px}
+.arcade .garden-walk{position:relative;width:100%;aspect-ratio:4.4;margin:14px 0;background:url(assets/garden.png) center 65%/cover;image-rendering:pixelated;border:3px solid #51314e;border-radius:10px;overflow:hidden}
+.arcade .garden-walk .garden-cat{width:20%;bottom:-4%;animation:step-in .3s ease-out}
+.arcade .walk-line{position:absolute;inset:0 4% auto 17%;display:flex;justify-content:space-between}
+.arcade .walk-line .treasure{width:24px;height:24px}
+.arcade .walk-line span:not(.collected){filter:grayscale(1);opacity:.7}
+.arcade .walk-line .collected{filter:drop-shadow(0 0 4px ivory)}
+.scene-star{position:absolute;right:6%;bottom:8%;font-size:32px;z-index:11;animation:gift-drop .32s ease-out}
+@media(max-width:980px){
+
+ .arcade #app .games-menu button:first-of-type{flex:1 1 0}
+ .arcade #app .games-menu button{gap:3px}
+ .arcade #app .search-table>div:last-child{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+ .arcade .search-table .garden-walk{order:1;margin:0}
+ .arcade .search-table [data-act=reset-game]{order:2;align-self:center}
+ .arcade .search-table .search-intro{margin:0}
+ .arcade .search-table .search-list{margin:0}
+ .arcade .search-table .search-list span{font-size:18px}
+ .arcade #app .play-head+.feedback{font-size:15px;text-align:center;min-height:2.6em}
+ .arcade #app .lesson-footer{flex-direction:row;align-items:center}
+ .arcade #app .lesson-footer button{font-size:16px}
+}
+
+.arcade #app #game-message:empty{display:none}
+.ten-shell .garden-cat.act-out{animation:cheer .4s ease-out,act-out 1.45s steps(1,end) .32s 2}
+.ten-shell .garden-cat.arrive{animation:walk-in 1.5s ease-out,act-out .75s steps(1,end) 2}
+@keyframes walk-in{from{translate:-70% 0}to{translate:0 0}}
+@keyframes act-out{0%,100%{background-position:0 0}25%{background-position:100% 0}50%{background-position:0 100%}75%{background-position:100% 100%}}
+@media(max-width:980px){
+ .arcade #app .games-menu button:first-of-type span:after{content:"Крестики-\Aнолики";white-space:pre;font-size:16px}
+ .arcade #app .games-menu button span{line-height:1}
+ .arcade #game-question .assembly{padding:5px;gap:5px;min-height:55px;margin:8px 0}
+ .arcade #game-question button.token{padding:4px;min-height:44px;font-size:21px}
+}
+.arcade #game-content .ttt-table .board{width:100%;grid-template-rows:repeat(3,minmax(0,1fr));grid-template-columns:repeat(3,minmax(0,1fr))}
+.arcade #game-content .ttt-table button.cell{min-width:0;min-height:0;width:100%;height:100%;border-image:none;border-radius:6px;padding:0;margin:0;text-shadow:none;opacity:1;filter:none;line-height:1;transition:background-color .14s ease}
+.arcade #game-content .ttt-table .cell small{font:700 14px/1 VasyaUI,system-ui;color:#69496c;top:7px;left:7px}
+.arcade #game-content .ttt-table .cell:not(:disabled):is(:hover,:focus-visible){background:#ffe392;outline:3px solid #824db1;outline-offset:-4px}
+.arcade #game-content .ttt-table .cell:disabled{cursor:default;transform:none}
+.arcade .turn-panel{text-align:center;min-width:0}
+.arcade .turn-title{display:flex;align-items:center;justify-content:center;gap:12px}
+.arcade .turn-title .referee{position:relative;inset:auto;width:100px}
+.arcade .turn-panel #game-message{scroll-margin-top:16px;font:normal clamp(26px,2.7vw,38px)/1.1 var(--pixel-font)}
+.arcade .ttt-table .turn-panel .actions{justify-content:center}
+@media(max-width:850px){
+ .arcade .turn-title .referee{width:62px}
+ .arcade .turn-panel p{font-size:16px;line-height:1.4;margin:6px auto 12px}
+ .arcade #app .turn-panel #game-message{font-size:26px}
+ .arcade .turn-title{margin:8px 0}
+}
