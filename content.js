@@ -163,7 +163,7 @@ Object.assign(window.maximSite.translations.ru.ui, {students:'Для учени�
 Object.assign(window.maximSite.translations.zh.ui, {students:'学习资料'});
 window.maximSite.translations.ru.students = {
   title:'Материалы для учеников', intro:'Откройте свой тренажёр.',
-  items:[{id:'oral-exam',label:'Устный зачёт'},{id:'aksiniya',label:'Тренажёр для Аксинии'},{id:'lesha',label:'Тренажёр для Лёши'},{id:'andrey',label:'Тренажёр для Андрея'},{id:'kirill',label:'Тренажёр для Кирилла'},{id:'dima',label:'Тренажёр для Димы'},{id:'vasilisa',label:'Тренажёр для Василисы'},{id:'artem',label:'Тренажер для Артёма'},{id:'anna',label:'Тренажер для Ани'},{id:'polina',label:'Тренажер для Полины'},{id:'yaroslava',label:'Тренажёр для Ярославы'},{id:'sasha',label:'Тренажёр для Саши'},{id:'vasya',label:'Тренажёр для Васи'}]
+  items:[{id:'oral-exam',label:'Устный зачёт'},{id:'aksiniya',label:'Тренажёр для Аксинии'},{id:'lesha',label:'Тренажёр для Лёши'},{id:'andrey',label:'Тренажёр для Андрея'},{id:'kirill',label:'Тренажёр для Кирилла'},{id:'dima',label:'Тренажёры для Димы'},{id:'vasilisa',label:'Тренажёр для Василисы'},{id:'artem',label:'Тренажер для Артёма'},{id:'anna',label:'Тренажер для Ани'},{id:'polina',label:'Тренажер для Полины'},{id:'yaroslava',label:'Тренажёр для Ярославы'},{id:'sasha',label:'Тренажёр для Саши'},{id:'vasya',label:'Тренажёр для Васи'}]
 };
 window.maximSite.translations.zh.students = {
   title:'学生学习资料', intro:'打开自己的练习。',
