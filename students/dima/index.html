@@ -5480,6 +5480,11 @@ Legal Terms
 
 function openHomework(){
  if(state.lesson===9)return videoHub(6)
+ if(state.lesson===10){
+  state.view='homework';state.section=4
+  root.innerHTML=headerUI('','','menu')+'<section id="v9"><div class="hw16"><div class="page16"><div style="width:100%;aspect-ratio:1;border-radius:16px;background-image:url('+ART[10]+');background-size:407% 204%;background-position:33.5% 99%"></div><h2 lang="zh">你家有几口人？</h2><p>Ответь на шесть вопросов с 只有 и переведи шесть предложений со счётными словами 个、辆、条、本、口.</p><a class="primary" href="boya-10.pdf" target="_blank" rel="noopener">Открыть PDF</a></div></div></section>'
+  setDock();scrollTop();return
+ }
  state.view='homework';state.section=4
  root.innerHTML=headerUI('','','menu')+'<section class="hw16"><h2>作业</h2><p>Заданий пока нет</p></section>'
  setDock();scrollTop()
