@@ -358,6 +358,15 @@ body.arcade #app{min-height:0;max-width:1140px;padding:18px 24px}
  .ten.arcade #app .memo [data-card].covered svg{width:25px}
 }
 
-.ten-shell .ten-bar .homework-ten{border:10px solid transparent;border-image:var(--frame-primary) 16 fill / 10px / 0 stretch;color:white;text-decoration:none;padding:2px 18px;font:normal 24px/1.1 var(--pixel-font);min-height:44px}
+.ten-shell .garden-title .homework-ten{border:10px solid transparent;border-image:var(--frame-primary) 16 fill / 10px / 0 stretch;color:white;text-decoration:none;flex:none;padding:2px 12px;font:normal 24px/1.1 var(--pixel-font);min-height:44px}
 .homework-ten:hover{translate:0 -2px;filter:brightness(1.09)}
 .homework-ten:focus-visible{outline:3px solid #137d9a;outline-offset:3px}
+
+.trail-home .panorama{container-type:inline-size}
+.ten-shell .garden-title{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding-inline:2.5%}
+.ten-shell .garden-title h1{font-size:3.2cqw}
+@media(max-width:800px){
+ .ten-shell .garden-title{gap:6px;padding:10px}
+ .ten-shell .garden-title h1{font-size:clamp(16px,5.6cqw,26px)}
+ .ten-shell .garden-title .homework-ten{padding:1px 5px;font-size:20px}
+}

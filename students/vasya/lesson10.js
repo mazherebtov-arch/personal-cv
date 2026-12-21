@@ -70,7 +70,7 @@ const complete=i=>Array.from({length:i===3?2:4},(_,j)=>api.state.solved['mood:wa
 function hub(){
  const {icon,act,state}=api;
  const p=state.positions['mood:walk']||0;
- return `<div class="trail-home">${scene(`<div class="solo-cat">${cat('walk','arrive')}</div><div class="garden-title"><small>Урок 10</small><h1>${title}</h1></div>`)}
+ return `<div class="trail-home">${scene(`<div class="solo-cat">${cat('walk','arrive')}</div><div class="garden-title"><div><small>Урок 10</small><h1>${title}</h1></div><a class="ten-btn homework-ten" href="homework/lesson-10.pdf" target="_blank" rel="noopener" aria-label="ДЗ (PDF)">ДЗ</a></div>`)}
  <div class="ten-links">${act(icon('words')+'8 слов','section','secondary','data-section="words"')}${act(icon('grammar')+'Правило','section','secondary','data-section="grammar"')}${act(prop('lens')+(p>0&&p<14?'Продолжить':'Прогулка с котом')+icon('next'),'section','','data-section="games"')}</div></div>
  ${gameLinks()}<div class="waypoints">${steps.map((name,i)=>button('go'+i,prop(symbols[i])+name+(complete(i)?icon('check'):''),'soft')).join('')}</div>`;
 }
@@ -179,7 +179,7 @@ function paint(){
   if(section==='memo')api.memoView();
   return;
  }
- app.innerHTML=`<div class="ten-shell"><div class="ten-bar">${home?crumb('lessons','Все уроки'):crumb('parts','Урок 10')}${home?'<a class="ten-btn homework-ten" href="homework/lesson-10.pdf" target="_blank" rel="noopener" aria-label="ДЗ (PDF)">ДЗ</a>':`<span>${section==='words'?'Словарь':section==='grammar'?'Правило':'Прогулка с котом'}</span>`}</div>${home?hub():section==='words'?study():section==='grammar'?grammar():gameLinks()+play()}</div>`;
+ app.innerHTML=`<div class="ten-shell"><div class="ten-bar">${home?crumb('lessons','Все уроки'):crumb('parts','Урок 10')}${home?'':`<span>${section==='words'?'Словарь':section==='grammar'?'Правило':'Прогулка с котом'}</span>`}</div>${home?hub():section==='words'?study():section==='grammar'?grammar():gameLinks()+play()}</div>`;
 }
 function win(){
  r.win=true;r.hint='';api.state.positions['mood:walk']=r.index+1;api.mark('walk'+r.index);api.say('Верно!');
