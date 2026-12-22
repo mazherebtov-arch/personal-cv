@@ -89,7 +89,7 @@ if(k==='race')return race(i);if(['play','words'].includes(k))return practice(i,k
 let frame=document.createElement('iframe');frame.title=title(k);frame.src=/^p[0-9]+$/.test(k)?'alice.html?task='+k.slice(1):(k==='keys'||Number.isInteger(Number(k))?'review':'practice')+'.html?v=93&lesson='+i+'&task='+k;main.append(frame)}
 function race(i){
  const area=document.createElement('section');area.className='track';main.append(area)
- const pool=words(i),items=mix([...pool,...lessons.slice(0,i-1).flatMap((_,j)=>words(j+1))])
+ const pool=words(i),items=mix(pool);let cursor=0
  const squares=Array.from({length:40},(_,n)=>'<div class="stone" style="--n:'+n+'">'+(n===0?'Старт':n===39?'Финиш':n)+'</div>')
  area.innerHTML='<div class="path">'+squares.join('')+'<span class="buddy piece"></span><span class="buddy bear piece"></span></div><div class="racebar"><b></b><span class="die">1</span><button class="silk">Бросить кубик</button></div><dialog class="riddle"></dialog>'
  const stones=[...area.querySelectorAll('.stone')],pieces=[...area.querySelectorAll('.piece')],turn=area.querySelector('b'),roll=area.querySelector('button'),die=area.querySelector('.die'),modal=area.querySelector('dialog'),pos=[0,0],names=['Заяц','Панда']
@@ -113,7 +113,7 @@ function race(i){
  die.textContent=count;await wait(220)
  for(let n=0;n<count&&pos[player]<39;n++){pos[player]++;layout();pieces[player].animate([{translate:'0 0'},{translate:'0 -16px'},{translate:'0 0'}],310);await wait(330)}
  if(!area.isConnected)return
- const n=pos[player],pair=n%3?pool[(n+player)%pool.length]:items[n%items.length],side=n%2
+ const n=pos[player],pair=items[cursor%items.length],side=Math.floor(cursor++/items.length)%2
  const answer=pair[1-side],options=mix([answer,...mix([...new Set(items.map(x=>x[1-side]))].filter(x=>x!==answer)).slice(0,2)])
  modal.innerHTML='<div class="buddy '+(player?'bear':'')+'"></div><h2>'+pair[side]+'</h2>'+options.map(x=>'<button class="box">'+x+'</button>').join('')
  modal.showModal()
@@ -130,5 +130,5 @@ function race(i){
 const lessonHome=home;
 home=function(r){lessonHome(r);main.insertAdjacentHTML('beforeend','<section class="kr-link"><a class="box" href="#kr"><span class="buddy bear"></span><span><strong>Подготовка к КР</strong><small>Уроки 1–17</small></span><b aria-hidden="true">›</b></a></section>')};
 const lessonRoute=route;
-route=function(){if(location.hash.slice(1).split('/')[0]!=='kr')return lessonRoute();main.className='open';main.innerHTML='<nav class="bar"><a class="silk" href="#list/0">‹ Уроки</a><strong>Подготовка к КР</strong></nav><iframe title="Подготовка к КР" src="kr.html?v=1"></iframe>';scrollTo(0,0)};
-onhashchange=route;route()</script><script src="motion.js?v=4"></script></html>
+route=function(){if(location.hash.slice(1).split('/')[0]!=='kr')return lessonRoute();main.className='open';main.innerHTML='<nav class="bar"><a class="silk" href="#list/0">‹ Уроки</a><strong>Подготовка к КР</strong></nav><iframe title="Подготовка к КР" src="kr.html?v=10"></iframe>';scrollTo(0,0)};
+</script><link rel="stylesheet" href="study.css?v=10"><script src="kr-data.js?v=10"></script><script src="study.js?v=10"></script><script src="map.js?v=10"></script><script src="motion.js?v=4"></script></html>
