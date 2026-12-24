@@ -37,3 +37,6 @@ dialog{background:#fffaf0}.scene-canvas{background:#f8eadc}
 .counter{color:#6d535d}.page-head{border:0}.section-title{border:0}
 @container app (max-width:760px){.chapter-words{font-size:21px}.chapter{gap:20px}.reading-block{grid-template-columns:1fr 220px}}
 @container app (max-width:520px){body:not([data-view="welcome"]) #main{border-width:8px;margin-inline:6px;padding:14px 12px 115px}.chapter{grid-template-columns:90px minmax(0,1fr) 28px;gap:12px;padding:8px;border-width:7px}.chapter h2{font-size:19px}.chapter-words{font-size:18px}.reading-block{grid-template-columns:1fr}.start-button{width:242px;min-height:82px;font-size:33px}.answer-required{font-size:16px}.answer-required span{font-size:19px}}
+
+/* compact section header */
+.compact-page-head{justify-content:flex-end;align-items:center;margin-bottom:8px!important}

@@ -48,15 +48,15 @@
       const r=rounds[s.index];
       if(s.done){
         const spent=s.receipts.reduce((n,id)=>n+items[id].price,0);
-        root.innerHTML=`<div class="p10-end">${img('finish','Героиня и подруга в кафе')}<h3>Все подарки куплены!</h3><p lang="zh-Hans">我们先看价格，再买礼物。</p><p>Ты сравнила цены, нашла скидку и выбрала четыре подарка.</p><div class="p10-bag-results">${s.receipts.map(id=>`<div>${img(id,items[id].ru)}<strong lang="zh-Hans">${items[id].han}</strong><span>${items[id].price} 元</span></div>`).join('')}</div><div class="p10-total">一共 · Итого: ${spent} 元</div><button class="p10-button" data-reset type="button">Сыграть заново</button></div>`;
+        root.innerHTML=`<div class="p10-end">${img('finish','Героиня и подруга в кафе')}<h3>Все подарки куплены!</h3><p lang="zh-Hans">我们先看价格，再买礼物。</p><div class="p10-bag-results">${s.receipts.map(id=>`<div>${img(id,items[id].ru)}<strong lang="zh-Hans">${items[id].han}</strong><span>${items[id].price} 元</span></div>`).join('')}</div><div class="p10-total">一共 · Итого: ${spent} 元</div><button class="p10-button" data-reset type="button">Сыграть заново</button></div>`;
         root.querySelector('[data-reset]').onclick=()=>{s=initial();hint=false;error='';save(s);render()};
         return;
       }
       root.innerHTML=`
-      <div class="p10-header"><div><span class="p10-kicker">礼物商店 · Подарочная лавка</span><h3>${r.title}</h3></div><div class="p10-progress" aria-label="Подарков куплено ${s.receipts.length} из ${rounds.length}">${list()}</div></div>
+      <div class="p10-header"><div><h3>${r.title}</h3></div><div class="p10-progress" aria-label="Подарков куплено ${s.receipts.length} из ${rounds.length}">${list()}</div></div>
       <div class="p10-shop-scene">
         ${img(r.scene,'Сцена в подарочной лавке')}
-        <div class="p10-order"><small>Поручение ${s.index+1} из ${rounds.length}</small><strong lang="zh-Hans">${r.prompt}</strong><span class="p10-pinyin">${r.py}</span>${r.budget?`<span class="p10-budget">Бюджет: ${r.budget} 元</span>`:''}<button class="p10-subtle" type="button" data-hint>${hint?'Скрыть перевод':'Показать перевод'}</button>${hint?`<span class="p10-translation">${r.ru}</span>`:''}</div>
+        <div class="p10-order"><strong lang="zh-Hans">${r.prompt}</strong><span class="p10-pinyin">${r.py}</span>${r.budget?`<span class="p10-budget">Бюджет: ${r.budget} 元</span>`:''}<button class="p10-subtle" type="button" data-hint>${hint?'Скрыть перевод':'Показать перевод'}</button>${hint?`<span class="p10-translation">${r.ru}</span>`:''}</div>
       </div>
       <div class="p10-step"><span class="${s.revealed.length===2?'passed':'current'}">1 · 多少钱？</span><span class="${s.revealed.length===2&&!s.solved?'current':''} ${s.solved?'passed':''}">2 · 选择礼物</span><span class="${s.solved?'current':''}">3 · 买礼物</span></div>
       <div class="p10-shelves" aria-label="Два подарка">

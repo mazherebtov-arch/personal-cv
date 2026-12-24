@@ -42,7 +42,7 @@
   function draw(focus=false){
     if(!mounted?.isConnected) return;
     if(phase==='intro'){
-      mounted.innerHTML='<section class="axg23 axg23-start"><figure class="axg23-frame axg23-hero"><img src="'+base+'cover.webp" alt="" width="780" height="520" fetchpriority="high"></figure><div class="axg23-paper"><button type="button" class="axg23-word" data-audio="liwu" aria-label="Послушать: 礼物"><strong lang="zh-Hans">礼物</strong><span>lǐwù · подарок</span>'+sound+'</button><div class="axg23-two">'+card('yes','axg23-model','data-audio="yes"')+card('no','axg23-model','data-audio="no"')+'</div><p>Гоша и Лилу по очереди показывают друг другу вещи. Скажи по-китайски, подарок это или нет.</p><button class="axg23-action" type="button" data-start>Начать</button></div></section>';
+      mounted.innerHTML='<section class="axg23 axg23-start"><figure class="axg23-frame axg23-hero"><img src="'+base+'cover.webp" alt="" width="780" height="520" fetchpriority="high"></figure><div class="axg23-paper"><button type="button" class="axg23-word" data-audio="liwu" aria-label="Послушать: 礼物"><strong lang="zh-Hans">礼物</strong><span>lǐwù · подарок</span>'+sound+'</button><div class="axg23-two">'+card('yes','axg23-model','data-audio="yes"')+card('no','axg23-model','data-audio="no"')+'</div><p>Скажи по-китайски: подарок или нет?</p><button class="axg23-action" type="button" data-start>Начать</button></div></section>';
       mounted.querySelectorAll('[data-audio]').forEach(b=>b.onclick=()=>play(b.dataset.audio));
       mounted.querySelector('[data-start]').onclick=()=>{idx=0;phase='quiz';draw(true);play('ask');};
     } else if(phase==='quiz') {

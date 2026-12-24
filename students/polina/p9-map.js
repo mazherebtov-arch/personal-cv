@@ -85,7 +85,7 @@ function mount(element){
  function basket(){
    const list=Object.entries(GOODS);
    const total=state.goods.reduce((sum,id)=>sum+GOODS[id].price,0);
-   return '<div class="p9-basket"><div class="p9-basket-head"><div><span class="p9-kicker">年货 · покупки к празднику</span><strong>Корзина '+state.goods.length+' из 4</strong></div><div class="p9-sum"><span>一共</span><b>'+total+' ¥</b></div></div><div class="p9-goods">'+list.map(([id,g])=>'<div class="p9-good '+(state.goods.includes(id)?'p9-collected':'p9-missing')+'"><img src="'+g.img+'" alt="'+g.ru+'"><div><strong lang="zh-Hans">'+g.han+'</strong><span>'+g.ru+'</span></div><small>'+ (state.goods.includes(id)?g.price+' ¥':'Найти')+'</small></div>').join('')+'</div></div>'
+   return '<div class="p9-basket"><div class="p9-basket-head"><div><strong>Корзина '+state.goods.length+' из 4</strong></div><div class="p9-sum"><span>一共</span><b>'+total+' ¥</b></div></div><div class="p9-goods">'+list.map(([id,g])=>'<div class="p9-good '+(state.goods.includes(id)?'p9-collected':'p9-missing')+'"><img src="'+g.img+'" alt="'+g.ru+'"><div><strong lang="zh-Hans">'+g.han+'</strong><span>'+g.ru+'</span></div><small>'+ (state.goods.includes(id)?g.price+' ¥':'Найти')+'</small></div>').join('')+'</div></div>'
  }
  function map(){
    const options=connected(state.at).map(o=>o.id);
@@ -95,10 +95,10 @@ function mount(element){
    }).join('')+'</svg>'+Object.entries(NODES).map(([id,node])=>{
      const isHere=id===state.at,active=options.includes(id),got=node.good&&state.goods.includes(node.good),done=id==='square'&&state.done;
      return '<button type="button" class="p9-node '+(isHere?'p9-here':active?'p9-reachable':'p9-unreachable')+(got||done?' p9-node-complete':'')+'" data-p9-action="go" data-id="'+id+'" '+(!active||moving?'disabled':'')+' style="left:'+pct(node.x,1000)+';top:'+pct(node.y,600)+'" aria-label="'+esc(node.ru+(isHere?', текущая точка':active?', можно перейти':', нет прямого пути'))+'"><span lang="zh-Hans">'+node.han+'</span><small>'+node.ru+'</small></button>';
-   }).join('')+'<img class="p9-avatar" src="'+A+'p9-avatar.webp" alt="Героиня" style="left:'+pct(NODES[state.at].x,1000)+';top:'+pct(NODES[state.at].y,600)+'"></div><p class="p9-map-caption">Нажми на выделенную точку или выбери путь в списке. Золотые дорожки показывают доступные направления.</p></div>'
+   }).join('')+'<img class="p9-avatar" src="'+A+'p9-avatar.webp" alt="Героиня" style="left:'+pct(NODES[state.at].x,1000)+';top:'+pct(NODES[state.at].y,600)+'"></div><p class="p9-map-caption">Выбери выделенную точку или путь в списке.</p></div>'
  }
  function routes(){
-  return '<aside class="p9-route-panel"><div class="p9-panel-head"><span class="p9-kicker">Дальше по карте</span><h3>往哪儿走？</h3><p>Куда теперь?</p></div><div class="p9-route-list">'+connected(state.at).map(o=>{
+  return '<aside class="p9-route-panel"><div class="p9-panel-head"><h3>往哪儿走？</h3><p>Куда теперь?</p></div><div class="p9-route-list">'+connected(state.at).map(o=>{
       const n=NODES[o.id];
       return '<button type="button" class="p9-route" data-p9-action="go" data-id="'+o.id+'" '+(moving?'disabled':'')+'><img src="'+n.scene+'" alt=""><div><strong lang="zh-Hans">往'+n.han+'走</strong><span>'+n.ru+' · '+o.edge.time+' мин</span></div><span class="p9-route-chevron" aria-hidden="true"></span></button>';
   }).join('')+'</div></aside>'
@@ -106,15 +106,15 @@ function mount(element){
  function hint(){return '<button type="button" class="p9-secondary" data-p9-action="hint">'+(showHint?'Скрыть подсказку':'Подсказка')+'</button>'}
  function task(){
    const node=NODES[state.at];
-   if(state.done&&state.at==='square')return '<section class="p9-task p9-finale" tabindex="-1"><img src="'+scene(9)+'" alt="Праздничная площадь с фонариками"><div class="p9-task-content"><span class="p9-kicker">Все покупки готовы</span><h3 lang="zh-Hans">春节快乐！</h3><p>Ты собрала новогоднюю корзину и добралась на площадь. Итого 36 юаней. Отличный маршрут!</p><div class="p9-journey"><strong>Твой путь</strong><p>'+['家',...state.moves.map(m=>NODES[m.to].han)].map(esc).join(' → ')+'</p><p>'+state.minutes+' мин в пути · 4 покупки</p></div><div class="p9-controls"><button type="button" class="p9-primary" data-p9-action="reset">Новая прогулка</button></div></div></section>';
-   if(state.at==='home')return '<section class="p9-task" tabindex="-1"><img src="'+node.scene+'" alt="Дома за новогодним списком"><div class="p9-task-content"><span class="p9-kicker">Глава покупки</span><h3>今天我要买年货。</h3><p>Jīntiān wǒ yào mǎi niánhuò.</p><p>Сегодня мне нужно купить новогодние товары. В корзине должны быть два мандарина, пельмени, фонарик и подарок. Выбирай свой путь!</p></div></section>';
+   if(state.done&&state.at==='square')return '<section class="p9-task p9-finale" tabindex="-1"><img src="'+scene(9)+'" alt="Праздничная площадь с фонариками"><div class="p9-task-content"><h3 lang="zh-Hans">春节快乐！</h3><div class="p9-journey"><strong>Твой путь</strong><p>'+['家',...state.moves.map(m=>NODES[m.to].han)].map(esc).join(' → ')+'</p><p>'+state.minutes+' мин в пути · 4 покупки</p></div><div class="p9-controls"><button type="button" class="p9-primary" data-p9-action="reset">Новая прогулка</button></div></div></section>';
+   if(state.at==='home')return '<section class="p9-task" tabindex="-1"><img src="'+node.scene+'" alt="Дома за новогодним списком"><div class="p9-task-content"><h3>今天我要买年货。</h3><p>Jīntiān wǒ yào mǎi niánhuò.</p><p>Сегодня мне нужно купить новогодние товары. В корзине: два мандарина, пельмени, фонарик и подарок.</p></div></section>';
    if(state.at==='square'&&state.goods.length<4){
-     return '<section class="p9-task" tabindex="-1"><img src="'+node.scene+'" alt="Праздничная площадь"><div class="p9-task-content"><span class="p9-kicker">Праздник уже близко</span><h3>还有年货没买好。</h3><p>Не все покупки готовы. Осталось найти: '+Object.keys(GOODS).filter(g=>!state.goods.includes(g)).map(g=>GOODS[g].ru.toLowerCase()).join(', ')+'.</p><p>Выбери дорогу и возвращайся к площади, когда корзина будет полной.</p></div></section>'
+     return '<section class="p9-task" tabindex="-1"><img src="'+node.scene+'" alt="Праздничная площадь"><div class="p9-task-content"><h3>还有年货没买好。</h3><p>Не все покупки готовы. Осталось найти: '+Object.keys(GOODS).filter(g=>!state.goods.includes(g)).map(g=>GOODS[g].ru.toLowerCase()).join(', ')+'.</p><p>Собери корзину и вернись на площадь.</p></div></section>'
    }
    const t=currentTask();
    if(!t){
      const purchased=node.good&&state.goods.includes(node.good);
-     return '<section class="p9-task" tabindex="-1"><img src="'+node.scene+'" alt="'+node.ru+'"><div class="p9-task-content"><span class="p9-kicker">'+(purchased?'Покупка выполнена':'Маршрут пройден')+'</span><h3 lang="zh-Hans">'+(purchased?'买好了！':'走吧！')+'</h3><p>'+esc(feedback||arrivalNote||node.description)+'</p><p>'+(purchased?'Товар в корзине. Теперь выбери следующий пункт.':'Выбирай следующий пункт маршрута.')+'</p></div></section>';
+     return '<section class="p9-task" tabindex="-1"><img src="'+node.scene+'" alt="'+node.ru+'"><div class="p9-task-content"><h3 lang="zh-Hans">'+(purchased?'买好了！':'走吧！')+'</h3><p>'+esc(feedback||arrivalNote||node.description)+'</p></div></section>';
    }
    const key=state.at+':'+(state.steps[state.at]||0);makeTokenOrder(t,key);
    let body='';
@@ -130,7 +130,7 @@ function mount(element){
  }
  function render(){
   if(destroyed)return;
-  root.innerHTML='<header class="p9-header"><div><span class="p9-kicker">过新年 · 买年货</span><h2>Новогодний квест по городу</h2><p>Выбери маршрут, собери четыре покупки и открой праздник.</p></div><button type="button" class="p9-secondary p9-reset-button" data-p9-action="reset">Начать заново</button></header>'+
+  root.innerHTML='<header class="p9-header"><div><h2>Новогодний квест</h2><p>Собери 4 покупки и доберись до площади.</p></div><button type="button" class="p9-secondary p9-reset-button" data-p9-action="reset">Начать заново</button></header>'+
    (confirmReset?'<div class="p9-confirm">Начать заново? Текущая корзина и путь очистятся. <button data-p9-action="confirm-reset" class="p9-primary">Да</button><button data-p9-action="cancel-reset" class="p9-secondary">Отмена</button></div>':'')+
    basket()+map()+'<div class="p9-workspace">'+task()+routes()+'</div>';
  }

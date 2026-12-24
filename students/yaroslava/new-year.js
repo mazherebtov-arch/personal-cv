@@ -157,7 +157,7 @@ const cols=(a,b)=>`<div class="cols"><div>${a}</div><div>${b}</div></div>`;
 const hint=(t,body)=>`<details><summary>${t}</summary>${body}</details>`;
 const shuffle=a=>{const out=a.slice();for(let i=out.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out};
 const next=(label=labels[tab+1])=>btn('next',label+' →','primary');
-const stage=(head,body,foot='')=>`<h2>${head}</h2>${body}<div class="foot">${foot}</div>`;
+const stage=(head,body,foot='')=>`${head?'<h2>'+head+'</h2>':''}${body}<div class="foot">${foot}</div>`;
 const total=[1,12,1,9,6,10,8,1];
 const index=()=>state.pos[tab];
 function pager(){
@@ -173,11 +173,11 @@ function greeting(){
 }
 function words(){
  const i=index(),w=core[i],pic=[4,6,5,5,7,7,6,8,0,'h1',1,1][i];
- return stage('Слова к празднику',cols(img(pic,'','panel'),`<div class="wordface">${[2,3].includes(i)?'<small>Повторение</small>':''}<div>${cn(w)}</div><p>${terms[w][0]}</p>${hint('Показать значение','<b>'+terms[w][1]+'</b>')}<div class="sample">${cn(samples[i])}</div></div>`),pager())+
+ return stage('',cols(img(pic,'','panel'),`<div class="wordface">${[2,3].includes(i)?'<small>Повторение</small>':''}<div>${cn(w)}</div><p>${terms[w][0]}</p>${hint('Показать значение','<b>'+terms[w][1]+'</b>')}<div class="sample">${cn(samples[i])}</div></div>`),pager())+
  '<div class="wordstrip">'+core.map((w,j)=>btn('pick'+j,w,j===i?'marked':'','lang="zh-Hans"')).join('')+'</div>';
 }
 function grammar(){
- return stage('Что значит 过?',`<div class="grammar">
+ return stage('',`<div class="grammar">
  <section><h3>Отмечать праздник</h3><p>Поставь глагол 过 перед названием праздника.</p>${cn('我们 一起 过/节 新年 吧 ！')}<p>Давай встретим Новый год вместе!</p>
  <p>1 января в Китае называют ${cn('元旦')}. В нашей истории ${cn('新年')} — Новый год 1 января. ${cn('春节')} — Праздник весны, Новый год по китайскому лунно-солнечному календарю.</p></section>
  <section><h3>Проводить время</h3>${cn('你 想 怎么 过/时 周末 ？')}<p>Как ты хочешь провести выходные?</p>
@@ -190,11 +190,11 @@ function choices(items){
 }
 function holiday(){
  let i=index(),item=holidays[i],other=shuffle(holidays.filter(h=>h!==item)).slice(0,2);
- return stage('Какой праздник на рисунке?',cols(img('h'+i,'Иллюстрация к заданию','panel square'),'<h3>Закончи фразу</h3><p class="zh">我们一起过……</p>'+choices([item,...other].map(h=>h[0]))+hint('Подсказка',order.map(w=>terms[w][0]+' — '+terms[w][1]).join('<br>'))),pager())
+ return stage('Какой праздник на рисунке?',cols(img('h'+i,'Иллюстрация к заданию','panel square'),'<p class="zh">我们一起过……</p>'+choices([item,...other].map(h=>h[0]))+hint('Подсказка',order.map(w=>terms[w][0]+' — '+terms[w][1]).join('<br>'))),pager())
 }
 function comic(){
  const i=index(),[s,r]=story[i];
- return stage('Как мы встретили Новый год',cols(img(i+3,['Выходим из дома','Переходим дорогу','В магазине','Выбираем покупки','Украшаем ёлку','Смотрим салют'][i],'panel'),'<div class="caption">'+cn(s)+'</div>'+hint('Показать перевод',r)),pager())
+ return stage('',cols(img(i+3,['Выходим из дома','Переходим дорогу','В магазине','Выбираем покупки','Украшаем ёлку','Смотрим салют'][i],'panel'),'<div class="caption">'+cn(s)+'</div>'+hint('Показать перевод',r)),pager())
 }
 function build(){
  const [ru,s,help]=builds[index()],words=s.split(' ');
@@ -203,15 +203,15 @@ function build(){
  return stage('Собери предложение',`<div class="exercise"><h3>${ru}</h3><div id="line" class="bank"></div><div id="pool" class="bank"></div><div class="feedback" role="status"></div><div class="foot">${btn('clear','Сначала','soft')}${btn('check','Проверить','primary')}</div>${hint('Подсказка','Начни со слова '+cn(help.split(' ')[0]))}</div>`,pager())
 }
 function repaint(){
- $('#line').innerHTML=picked.map((k,j)=>btn('remove'+j,order[k],'tile','lang="zh-Hans"')).join('')||'<span>Выбирай слова по порядку</span>';
+ $('#line').innerHTML=picked.map((k,j)=>btn('remove'+j,order[k],'tile','lang="zh-Hans"')).join('')||'<span>…</span>';
  $('#pool').innerHTML=order.map((w,j)=>picked.includes(j)?'':btn('add'+j,w,'tile','lang="zh-Hans"')).join('');
 }
 function test(){
  const [q,ru,...answers]=quiz[index()];
- return stage('Проверь себя',`<div class="exercise"><h3>${ru}</h3><p class="zh">${q}</p>${choices(answers)}</div>`,pager())
+ return stage('',`<div class="exercise"><h3>${ru}</h3><p class="zh">${q}</p>${choices(answers)}</div>`,pager())
 }
 function writeCard(){
- return stage('Поздравь подругу',cols(card(true),`<label for="draft">Напиши поздравление по-китайски. Используй 3–5 новых слов.</label><textarea id="draft" lang="zh-Hans" rows="4" maxlength="160"></textarea><div id="used" role="status"></div>${hint('Слова для открытки',core.map(w=>cn(w)).join('　'))}${hint('Посмотреть пример',cn('小明 ， 新年 快乐 ！ 祝 你 每天 都 开心 ！'))}<div class="foot">${btn('flip','Посмотреть открытку','primary')}${btn('print','Распечатать','soft','hidden')}</div>`),btn('jump0','К первой открытке','soft'))
+ return stage('',cols(card(true),`<label for="draft">Напиши поздравление по-китайски. Используй 3–5 новых слов.</label><textarea id="draft" lang="zh-Hans" rows="4" maxlength="160"></textarea><div id="used" role="status"></div>${hint('Слова для открытки',core.map(w=>cn(w)).join('　'))}${hint('Посмотреть пример',cn('小明 ， 新年 快乐 ！ 祝 你 每天 都 开心 ！'))}<div class="foot">${btn('flip','Посмотреть открытку','primary')}${btn('print','Распечатать','soft','hidden')}</div>`),btn('jump0','К первой открытке','soft'))
 }
 function updateDraft(){
  state.draft=$('#draft').value;

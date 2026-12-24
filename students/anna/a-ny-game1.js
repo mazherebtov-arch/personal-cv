@@ -42,7 +42,7 @@
     const steps=()=>`<div class="a1-steps" aria-label="Пройдено ${s.index+(s.solved?1:0)} из ${rounds.length}">${['purple-coat','blue-sweater','red-coat','bag','card'].map((n,i)=>`<span class="a1-step ${i<s.index||i===s.index&&s.solved?'complete':i===s.index?'current':''}">${img(n,'')}${i<s.index||i===s.index&&s.solved?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`:''}</span>`).join('')}</div>`;
     const bag=()=>`<div class="a1-bag"><div class="a1-bag-illustration">${img('bag','Подарочная сумка')}</div><div class="a1-bag-caption"><strong>Подарочная сумка</strong><span>Подарков: ${s.receipts.length} из 2</span></div><div class="a1-receipts">${s.receipts.map(id=>`<span title="${goods[id].name}"><img src="${goods[id].img}" alt="${goods[id].name}"><small>${goods[id].price} 块</small></span>`).join('')}</div></div>`;
     function final(){
-      root.innerHTML=`<article class="a1-finale">${img('08','Друзья написали открытку маме')}<h3>Подарки и открытка готовы!</h3><div class="a1-summary">${bag()}</div><div class="a1-result-card"><h4 lang="zh-Hans">祝妈妈新年快乐！</h4><p>Мама, с Новым годом!</p></div><p>Ты помогла котику выбрать тёплую одежду и купить два подарка за 一百块. Теперь напиши своё пожелание маме.</p><label class="a1-draft"><strong>给妈妈 · Моя открытка</strong><small>Напиши поздравление и добавь ещё одно пожелание. Например: 祝妈妈每天都高兴！</small><textarea data-a1-draft lang="zh-Hans" rows="4" maxlength="200" placeholder="祝妈妈……"></textarea><span>Текст сохраняется на этом устройстве.</span></label><button class="a1-button main" type="button" data-a1-reset>Сыграть заново</button></article>`;
+      root.innerHTML=`<article class="a1-finale">${img('08','Друзья написали открытку маме')}<h3>Подарки и открытка готовы!</h3><div class="a1-summary">${bag()}</div><div class="a1-result-card"><h4 lang="zh-Hans">祝妈妈新年快乐！</h4><p>Мама, с Новым годом!</p></div><label class="a1-draft"><strong>给妈妈 · Моя открытка</strong><small>Напиши поздравление и добавь ещё одно пожелание. Например: 祝妈妈每天都高兴！</small><textarea data-a1-draft lang="zh-Hans" rows="4" maxlength="200" placeholder="祝妈妈……"></textarea></label><button class="a1-button main" type="button" data-a1-reset>Сыграть заново</button></article>`;
       const draft=root.querySelector('[data-a1-draft]');draft.value=s.draft||'';draft.addEventListener('input',()=>{s.draft=draft.value.slice(0,200);save(s)});
       root.querySelector('[data-a1-reset]').onclick=()=>{s=initial();hint=false;error='';save(s);render()};
     }
@@ -50,8 +50,8 @@
       const r=rounds[s.index];
       if(s.done){final();return}
       root.innerHTML=`
-      <div class="a1-head"><div><span class="a1-kicker">Новогодняя мастерская</span><h3>${r.title}</h3></div>${steps()}</div>
-      <div class="a1-stage">${img(r.scene,r.title)}<div class="a1-task"><small>Миссия ${s.index+1} из ${rounds.length}</small><strong lang="zh-Hans">${r.prompt}</strong><span class="a1-pinyin">${r.py}</span><button type="button" class="a1-hint" data-a1-hint>${hint?'Скрыть перевод':'Показать перевод'}</button>${hint?`<span class="a1-translation">${r.ru}</span>`:''}</div></div>
+      <div class="a1-head"><div><h3>${r.title}</h3></div>${steps()}</div>
+      <div class="a1-stage">${img(r.scene,r.title)}<div class="a1-task"><small>${s.index+1} / ${rounds.length}</small><strong lang="zh-Hans">${r.prompt}</strong><span class="a1-pinyin">${r.py}</span><button type="button" class="a1-hint" data-a1-hint>${hint?'Скрыть перевод':'Показать перевод'}</button>${hint?`<span class="a1-translation">${r.ru}</span>`:''}</div></div>
       ${r.type==='buy'?`<div class="a1-goods ${r.options.length===3?'three':''}">
         ${r.options.map(id=>{
           const g=goods[id],selected=s.selected===id,seen=s.revealed.includes(id);

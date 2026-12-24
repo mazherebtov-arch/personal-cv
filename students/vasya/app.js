@@ -69,7 +69,7 @@ function home(){app.innerHTML=`<div class="welcome"><div class="welcome-pair">${
 function thumbnail(l){if(l.extra)return '<div class="scene chapter-scene"><img class="extra-list-thumb" src="'+esc(l.cover)+'" alt="" loading="lazy"></div>';if(l.id==='mood')return '<div class="scene chapter-scene garden-thumb">'+sp('walk','thumb-actor')+'</div>';if(posNames[l.scene])return scene(l.scene);const bg=l.scene==='write'?'classroom':['walk','return','telescope'].includes(l.scene)?'street':'room';return `<div class="scene chapter-scene">${img(bg)}${sp(l.scene,'thumb-actor')}</div>`;}
 function lessonsView(){
   app.innerHTML=`<header class="course-mast">
-    <div><h1>Китайский вместе с котом</h1><p>Выбери урок</p></div>
+    <div><h1>Китайский вместе с котом</h1></div>
     ${sp('read','mast-cat')}
   </header>
   <div class="chapter-list">${L.map(l=>`<button class="chapter" data-lesson="${l.id}">
@@ -86,7 +86,7 @@ function lessonHeading(target,label,title=''){
   const l=lesson();
   return `<div class="page-heading lesson-heading">${crumb(target,label)}
     <p class="lesson-number">Урок ${numberOf(l)}</p>
-    <h1>${esc(title||l.title)}</h1>${title?`<p class="lesson-topic">${esc(l.title)}</p>`:''}
+    <h1>${esc(title||l.title)}</h1>
   </div>`;
 }
 function partsView(filter){
@@ -94,7 +94,7 @@ function partsView(filter){
   app.innerHTML=`${practice?lessonHeading('parts','К разделам урока','Задания'):lessonHeading('lessons','Все уроки')}
     <div class="parts-grid lesson-parts ${practice?'task-menu':'section-menu'}">
       ${parts.map(([id,label,ic,sub])=>`<button class="part-card lesson-part ${id==='homework'?'homework-part':''}" data-act="${id==='tasks'?'task-menu':'section'}" data-section="${id}">
-        ${icon(ic||id)}<span class="part-copy"><strong>${label}</strong>${sub?`<small>${id==='homework'&&!HOMEWORK.has(numberOf(lesson()))?'PDF пока не добавлен':sub}</small>`:''}</span>${icon('next')}
+        ${icon(ic||id)}<span class="part-copy"><strong>${label}</strong>${id==='homework'&&!HOMEWORK.has(numberOf(lesson()))?'<small>PDF пока не добавлен</small>':''}</span>${icon('next')}
       </button>`).join('')}
     </div>`;
 }
@@ -106,7 +106,7 @@ function homeworkView(c){
   const n=numberOf(lesson()),available=HOMEWORK.has(n);
   c.innerHTML=`<section class="homework-sheet" aria-labelledby="homework-title">
     ${icon('homework')}<div><h2 id="homework-title">Домашнее задание</h2>
-      <p>${!available?'PDF к этому уроку пока не добавлен.':n===9?'Заполни кроссворд, пропиши новые слова и собери четыре предложения.':'Открой лист с заданиями к этому уроку.'}</p>
+      ${!available?'<p>PDF к этому уроку пока не добавлен.</p>':n===9?'<p>Заполни кроссворд, пропиши новые слова и собери четыре предложения.</p>':''}
       ${available?`<a class="pdf-link" href="homework/lesson-${n}.pdf${n===9?'?v=20261217edited':''}" target="_blank" rel="noopener">Открыть PDF <svg class="pdf-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#e1ccf4" d="M9 3h6v3h3v3h4v6h-4v3h-3v3H9v-6H2V9h7z"/><path fill="#fff3d3" d="M11 5h2v3h3v3h4v2h-4v3h-3v3h-2v-6H4v-2h7z"/></svg></a>`:''}
     </div>
   </section>`;
@@ -159,7 +159,7 @@ if(s==='build'){title='Собери предложение';visual=kindFor(item)
 if(s==='fill'){title='Вставь подходящее слово';visual=kindFor(item);run.missing=Math.max(0,item.tokens.length-1);const target=item.tokens[run.missing];run.options=shuffle([target,...shuffle([...new Set(l.sentences.flatMap(s=>s.tokens))].filter(t=>t!==target)).slice(0,2)]);body=`<p>${item.ru}</p><p class="cn">${item.tokens.map((t,i)=>i===run.missing?'＿＿':t).join('')}</p>${choices(run.options)}`;}
 if(s==='questions'){title='Ответь на вопрос';body=`<p>${item[0]}</p><p class="cn">${item[1]}</p>`;run.options=shuffle(item[2].map((v,i)=>({text:v,correct:i===item[3]})));body+=choices(run.options.map(x=>x.text));}
 if(s==='errors'){title='Исправь фразу';const intended=l.sentences.find(s=>norm(s.han)===norm(item[1]));body=`<p>${intended?'Нужно сказать: '+intended.ru:item[2]}</p><p class="cn">${item[0]}</p><label class="field-label" for="typed">Запиши исправленный вариант</label><input id="typed" class="input" autocomplete="off">`;visual=kindFor(item[1]);}
-c.innerHTML=`<div class="split"><div>${scene(visual)}<p class="scene-caption">${l.next?'Слева, справа, перед, за, рядом и посередине.':''}</p></div><div><h2>${title}</h2>${body}<div class="actions">${act('Проверить','check')}${s==='build'?act('Очистить','clear-build','secondary'):''}${act('Подсказка','hint','secondary')}</div><div class="feedback"></div><div class="hint" hidden></div>${pager()}</div></div>`;if(s==='build')assembly();}
+c.innerHTML=`<div class="split"><div>${scene(visual)}${l.next?'<p class="scene-caption">Слева, справа, перед, за, рядом и посередине.</p>':''}</div><div><h2>${title}</h2>${body}<div class="actions">${act('Проверить','check')}${s==='build'?act('Очистить','clear-build','secondary'):''}${act('Подсказка','hint','secondary')}</div><div class="feedback"></div><div class="hint" hidden></div>${pager()}</div></div>`;if(s==='build')assembly();}
 function choices(options){return `<div class="choices">${options.map((t,i)=>act(esc(t),'choice','',`data-choice="${i}"`)).join('')}</div>`;}
 function assembly(){const tokens=run.item.tokens,ans=$('.assembly.answer'),bank=$('.assembly.bank');if(!ans||!bank)return;ans.innerHTML=run.order.map((i,n)=>act(esc(tokens[i]),'remove-token','token',`data-token="${i}" data-position="${n}" draggable="true"`)).join('');bank.innerHTML=run.bank.filter(i=>!run.order.includes(i)).map(i=>act(esc(tokens[i]),'add-token','token',`data-token="${i}" draggable="true"`)).join('');}
 function accepted(v,expected){const a=norm(v),b=norm(expected);if(a===b)return true;if(b.includes('在家里')&&a===b.replace('在家里','在家'))return true;if(b.startsWith('我')){const m=b.match(/^我(每天)?(早上|上午|中午|下午|晚上)([一二三四五六七八九十零]+点(?:[一二三四五六七八九十零]+分)?)(.+)$/);if(m&&a===(m[1]||'')+m[2]+m[3]+'我'+m[4])return true;}return false;}

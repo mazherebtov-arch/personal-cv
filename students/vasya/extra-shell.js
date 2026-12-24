@@ -58,7 +58,7 @@
     const actual=active==='questions'||active==='errors'||active==='translate'||active==='fill'||active==='scenes'?'build':active;
     const header='<header class="extra-bar">'+button(arrow(true)+'<span>'+(active?'К уроку':'Все уроки')+'</span>', 'data-act="'+(active?'parts':'lessons')+'"','extra-back')+'<span class="extra-lesson-label">Урок '+l.number+'</span></header>';
     const nav=actual?'<nav class="extra-nav" aria-label="Разделы урока">'+panels.map(([k,label])=>button(sectionArt(k)+'<span>'+navLabel(l,k,label)+'</span>','data-act="section" data-section="'+k+'" '+(actual===k?'aria-current="page"':''),'extra-tab '+(actual===k?'extra-current':''))).join('')+'</nav>':'';
-    app.innerHTML='<div class="extra-shell" data-extra="'+esc(l.id)+'">'+header+(actual?'<div class="extra-page-head"><div><p class="extra-eyebrow">'+esc(l.title)+'</p><h1>'+esc(navLabel(l,actual,panels.find(x=>x[0]===actual)?.[1]||'Урок'))+'</h1></div>'+pic(l.cover,'','extra-mini-cover')+'</div>'+nav:'')+'<div id="extra-content" class="extra-content"></div></div>';
+    app.innerHTML='<div class="extra-shell" data-extra="'+esc(l.id)+'">'+header+(actual?'<div class="extra-page-head"><h1>'+esc(l.title)+'</h1></div>'+nav:'')+'<div id="extra-content" class="extra-content"></div></div>';
     const c=app.querySelector('#extra-content');
     const announce=t=>{say(t);};
     const saveMark=k=>{mark(k);save();};
@@ -67,19 +67,19 @@
     const progress=(a,b)=>'<div class="extra-progress" role="progressbar" aria-valuenow="'+a+'" aria-valuemax="'+b+'" aria-label="Прогресс"><span style="width:'+Math.round(a/Math.max(1,b)*100)+'%"></span></div>';
     if(!actual){
       const cover=pic(l.cover,l.title,'extra-hero-image');
-      c.innerHTML='<section class="extra-hero">'+cover+'<div class="extra-hero-copy"><span class="extra-hero-kicker">Китайский вместе с котом</span><h1>'+esc(l.title)+'</h1><p>'+esc(l.subtitle||'Продолжай приключение с котом')+'</p>'+button('Начать со слов '+arrow(),'data-act="section" data-section="words"','extra-primary')+'</div></section><div class="extra-chapters">'+panels.map(([k,label,desc])=>button((k==='reading'?pic(l.story?.[0]?.img||l.cover,'','extra-lesson-picture'):sectionArt(k))+'<span><strong>'+esc(navLabel(l,k,label))+'</strong><small>'+esc(desc)+'</small></span>'+arrow(),'data-act="section" data-section="'+k+'"','extra-chapter')).join('')+'</div>';
+      c.innerHTML='<section class="extra-hero">'+cover+'<div class="extra-hero-copy"><h1>'+esc(l.title)+'</h1>'+button('Начать со слов '+arrow(),'data-act="section" data-section="words"','extra-primary')+'</div></section><div class="extra-chapters">'+panels.map(([k,label,desc])=>button((k==='reading'?pic(l.story?.[0]?.img||l.cover,'','extra-lesson-picture'):sectionArt(k))+'<span><strong>'+esc(navLabel(l,k,label))+'</strong></span>'+arrow(),'data-act="section" data-section="'+k+'"','extra-chapter')).join('')+'</div>';
       return;
     }
     function words(){
       let mode='learn',round=0,quiz=mix(l.words.map((_,i)=>i));
       function show(){
-        c.innerHTML=title('Слова урока '+l.number,'Сначала познакомься со словами. Потом проверь, что запомнил.')+'<div class="extra-switch">'+button('Словарик','data-extra-mode="learn" aria-pressed="'+(mode==='learn')+'"','extra-secondary')+button('Проверить себя','data-extra-mode="quiz" aria-pressed="'+(mode==='quiz')+'"','extra-secondary')+'</div><div class="extra-word-area"></div>';
+        c.innerHTML='<div class="extra-switch">'+button('Словарик','data-extra-mode="learn" aria-pressed="'+(mode==='learn')+'"','extra-secondary')+button('Проверить себя','data-extra-mode="quiz" aria-pressed="'+(mode==='quiz')+'"','extra-secondary')+'</div><div class="extra-word-area"></div>';
         c.querySelectorAll('[data-extra-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.extraMode;show();});
         const area=c.querySelector('.extra-word-area');
         if(mode==='learn'){
           area.innerHTML='<div class="extra-word-grid">'+l.words.map((w,i)=>'<article class="extra-word-card">'+(w.img?pic(w.img,w.ru,'extra-word-picture'):art('words','extra-word-drawing'))+'<div class="extra-word-copy">'+zh(w.han)+'<span class="extra-pinyin">'+esc(w.py)+'</span><span class="extra-meaning">'+esc(w.ru)+'</span>'+button('Прописи','data-act="write" data-word="'+i+'"','extra-small extra-secondary')+'</div></article>').join('')+'</div>';
         }else if(round>=quiz.length){
-          area.innerHTML='<div class="extra-finale">'+pic(l.cover,'','extra-finale-art')+check()+'<h2>Все слова найдены!</h2><p>Ты готов к истории и правилам.</p>'+button('К тексту '+arrow(),'data-act="section" data-section="reading"')+button('Повторить','data-repeat','extra-secondary')+'</div>';
+          area.innerHTML='<div class="extra-finale">'+pic(l.cover,'','extra-finale-art')+check()+'<h2>Все слова найдены!</h2>'+button('К тексту '+arrow(),'data-act="section" data-section="reading"')+button('Повторить','data-repeat','extra-secondary')+'</div>';
           area.querySelector('[data-repeat]').onclick=()=>{round=0;quiz=mix(quiz);show();};
         }else{
           const index=quiz[round],w=l.words[index],options=mix([index,...shuffle(l.words.map((_,i)=>i).filter(i=>i!==index)).slice(0,3)]);
@@ -92,8 +92,8 @@
       const stories=l.story||[];let i=0,py=false,ru=false,finished=false;
       function paint(){
         const s=stories[i];
-        if(finished){c.innerHTML='<div class="extra-finale">'+pic(l.cover,'','extra-finale-art')+check()+'<h2>История прочитана!</h2><p>Теперь разберём, как построены фразы.</p>'+button('К правилам '+arrow(),'data-act="section" data-section="grammar"')+button('Прочитать снова','data-restart','extra-secondary')+'</div>';c.querySelector('[data-restart]').onclick=()=>{i=0;finished=false;paint();};return;}
-        c.innerHTML=title(l.number===11?'Новогодний комикс':'История с котом','Листай сцены и нажимай на китайские слова, если нужна подсказка.')+'<div class="extra-comic extra-card"><div class="extra-comic-top"><span>Сцена '+(i+1)+' / '+stories.length+'</span>'+progress(i,stories.length)+'</div>'+pic(s.img,s.alt||('Сцена '+(i+1)),'extra-comic-art')+'<section class="extra-comic-caption"><div class="extra-comic-han" lang="zh-Hans">'+tokens(s.han)+'</div><div class="extra-inline-hint" hidden role="status"></div><div class="extra-switch extra-text-switch">'+button('Pinyin','data-toggle-py aria-pressed="'+py+'"','extra-secondary extra-small')+button('Перевод','data-toggle-ru aria-pressed="'+ru+'"','extra-secondary extra-small')+'</div><p class="extra-pinyin comic-py" '+(!py?'hidden':'')+'>'+esc(s.py)+'</p><p class="comic-ru" '+(!ru?'hidden':'')+'>'+esc(s.ru)+'</p></section><div class="extra-comic-controls">'+button(arrow(true)+' Назад','data-prev '+(i===0?'disabled':''),'extra-secondary')+button((i===stories.length-1?'Я прочитал':'Дальше')+' '+arrow(),'data-next','extra-primary')+'</div><div class="extra-comic-strip">'+stories.map((v,n)=>'<button type="button" class="extra-strip-frame '+(i===n?'current':'')+'" data-frame="'+n+'" aria-label="Сцена '+(n+1)+'">'+pic(v.img,'')+'<span>'+String(n+1).padStart(2,'0')+'</span></button>').join('')+'</div></div>';
+        if(finished){c.innerHTML='<div class="extra-finale">'+pic(l.cover,'','extra-finale-art')+check()+'<h2>История прочитана!</h2>'+button('К правилам '+arrow(),'data-act="section" data-section="grammar"')+button('Прочитать снова','data-restart','extra-secondary')+'</div>';c.querySelector('[data-restart]').onclick=()=>{i=0;finished=false;paint();};return;}
+        c.innerHTML='<div class="extra-section-title"><p>Нажми на китайское слово для подсказки.</p></div><div class="extra-comic extra-card"><div class="extra-comic-top"><span>Сцена '+(i+1)+' / '+stories.length+'</span>'+progress(i,stories.length)+'</div>'+pic(s.img,s.alt||('Сцена '+(i+1)),'extra-comic-art')+'<section class="extra-comic-caption"><div class="extra-comic-han" lang="zh-Hans">'+tokens(s.han)+'</div><div class="extra-inline-hint" hidden role="status"></div><div class="extra-switch extra-text-switch">'+button('Pinyin','data-toggle-py aria-pressed="'+py+'"','extra-secondary extra-small')+button('Перевод','data-toggle-ru aria-pressed="'+ru+'"','extra-secondary extra-small')+'</div><p class="extra-pinyin comic-py" '+(!py?'hidden':'')+'>'+esc(s.py)+'</p><p class="comic-ru" '+(!ru?'hidden':'')+'>'+esc(s.ru)+'</p></section><div class="extra-comic-controls">'+button(arrow(true)+' Назад','data-prev '+(i===0?'disabled':''),'extra-secondary')+button((i===stories.length-1?'Я прочитал':'Дальше')+' '+arrow(),'data-next','extra-primary')+'</div><div class="extra-comic-strip">'+stories.map((v,n)=>'<button type="button" class="extra-strip-frame '+(i===n?'current':'')+'" data-frame="'+n+'" aria-label="Сцена '+(n+1)+'">'+pic(v.img,'')+'<span>'+String(n+1).padStart(2,'0')+'</span></button>').join('')+'</div></div>';
         bindHint(c.querySelector('.extra-comic-han'),c.querySelector('.extra-inline-hint'));
         c.querySelector('[data-toggle-py]').onclick=e=>{py=!py;e.currentTarget.setAttribute('aria-pressed',py);c.querySelector('.comic-py').hidden=!py};
         c.querySelector('[data-toggle-ru]').onclick=e=>{ru=!ru;e.currentTarget.setAttribute('aria-pressed',ru);c.querySelector('.comic-ru').hidden=!ru};
@@ -104,7 +104,7 @@
     }
     const ruleMarkup=(r,index,compact=false)=>'<article class="extra-rule '+(compact?'extra-rule-compact':'')+'"><div class="extra-rule-index">'+art('grammar')+'<span>Правило '+(index+1)+'</span></div><h3>'+esc(r.title)+'</h3>'+(r.formula?'<div class="extra-formula">'+esc(r.formula)+'</div>':'')+'<div class="extra-rule-example">'+zh(r.example)+'<p class="extra-pinyin">'+esc(r.py||'')+'</p><p>'+esc(r.ru||'')+'</p></div><p class="extra-rule-note">'+esc(r.note||'')+'</p></article>';
     function grammar(){
-      c.innerHTML=title('Как устроены фразы','Посмотри на примеры и прочитай короткое объяснение.')+'<div class="extra-grammar-layout"><figure>'+pic(l.story?.[0]?.img||l.cover,l.title,'extra-grammar-picture')+'</figure><div>'+l.rules.map((r,i)=>ruleMarkup(r,i)).join('')+'</div></div><div class="extra-end-action">'+button('Перейти к заданиям '+arrow(),'data-act="section" data-section="build"','extra-primary')+'</div>';
+      c.innerHTML='<div class="extra-grammar-layout"><figure>'+pic(l.story?.[0]?.img||l.cover,l.title,'extra-grammar-picture')+'</figure><div>'+l.rules.map((r,i)=>ruleMarkup(r,i)).join('')+'</div></div><div class="extra-end-action">'+button('Перейти к заданиям '+arrow(),'data-act="section" data-section="build"','extra-primary')+'</div>';
     }
     function practice(){
       const groups=l.rules.map((r,n)=>{
@@ -117,9 +117,9 @@
       function next(){if(i<steps.length){i++;prepare();paint();}}
       const qTitle=s=>s.kind==='choice'?'Выбери правильный вариант':'Собери предложение';
       function paint(){
-        if(i>=steps.length){c.innerHTML='<div class="extra-finale">'+pic(l.cover,'','extra-finale-art')+check()+'<h2>Задания выполнены!</h2><p>Теперь можно использовать новые фразы в играх.</p>'+button('К играм '+arrow(),'data-act="section" data-section="games"')+button('Повторить','data-repeat','extra-secondary')+'</div>';c.querySelector('[data-repeat]').onclick=()=>{i=0;prepare();paint()};return;}
+        if(i>=steps.length){c.innerHTML='<div class="extra-finale">'+pic(l.cover,'','extra-finale-art')+check()+'<h2>Задания выполнены!</h2>'+button('К играм '+arrow(),'data-act="section" data-section="games"')+button('Повторить','data-repeat','extra-secondary')+'</div>';c.querySelector('[data-repeat]').onclick=()=>{i=0;prepare();paint()};return;}
         const s=steps[i],q=s.q;
-        c.innerHTML=title('От правила к фразе','В каждом блоке сначала вспомни правило, а затем примени его.')+'<div class="extra-practice-top"><span>Задание '+(i+1)+' из '+steps.length+'</span>'+progress(i,steps.length)+'</div>'+ruleMarkup(s.g.r,s.g.index,true)+'<div class="extra-card extra-task"><h3>'+qTitle(s)+'</h3><div class="extra-prompt">'+esc(s.kind==='choice'?q.prompt:q.ru)+'</div><div class="extra-task-body"></div><div class="extra-feedback" role="status"></div><div class="extra-task-controls">'+button(arrow(true)+' Назад','data-prev '+(i===0?'disabled':''),'extra-secondary')+'<div>'+button('Подсказка','data-help','extra-secondary')+button('Дальше '+arrow(),'data-next disabled','extra-primary')+'</div></div></div>';
+        c.innerHTML='<div class="extra-practice-top"><span>Задание '+(i+1)+' из '+steps.length+'</span>'+progress(i,steps.length)+'</div>'+ruleMarkup(s.g.r,s.g.index,true)+'<div class="extra-card extra-task"><h3>'+qTitle(s)+'</h3><div class="extra-prompt">'+esc(s.kind==='choice'?q.prompt:q.ru)+'</div><div class="extra-task-body"></div><div class="extra-feedback" role="status"></div><div class="extra-task-controls">'+button(arrow(true)+' Назад','data-prev '+(i===0?'disabled':''),'extra-secondary')+'<div>'+button('Подсказка','data-help','extra-secondary')+button('Дальше '+arrow(),'data-next disabled','extra-primary')+'</div></div></div>';
         const body=c.querySelector('.extra-task-body'), fb=c.querySelector('.extra-feedback'),advance=c.querySelector('[data-next]');
         c.querySelector('[data-prev]').onclick=()=>{if(i){i--;prepare();paint();}};
         advance.onclick=next;
@@ -145,16 +145,16 @@
     }
     function games(){
       function list(){
-        c.innerHTML=title('Игры с котом','Выбери приключение. Ошибка не отнимает баллы: можно попробовать снова.')+'<div class="extra-game-grid">'+l.games.map((g,i)=>button(pic(g.cover||l.cover,'','extra-game-cover')+'<span class="extra-game-caption"><strong>'+esc(g.title)+'</strong><small>'+esc(g.description||'')+'</small><span class="extra-play-label">'+(state.solved[l.id+':game:'+g.id]?'Играть ещё раз':'Играть')+' '+arrow()+'</span></span>','data-game-index="'+i+'"','extra-game-select')).join('')+'</div>';
+        c.innerHTML='<div class="extra-game-grid">'+l.games.map((g,i)=>button(pic(g.cover||l.cover,'','extra-game-cover')+'<span class="extra-game-caption"><strong>'+esc(g.title)+'</strong><small>'+esc(g.description||'')+'</small><span class="extra-play-label">'+(state.solved[l.id+':game:'+g.id]?'Играть ещё раз':'Играть')+' '+arrow()+'</span></span>','data-game-index="'+i+'"','extra-game-select')).join('')+'</div>';
         c.querySelectorAll('[data-game-index]').forEach(b=>b.onclick=()=>open(+b.dataset.gameIndex));
       }
-      function open(i){const g=l.games[i];c.innerHTML='<div class="extra-game-head">'+button(arrow(true)+' К играм','data-exit','extra-secondary')+'<strong>'+esc(g.title)+'</strong></div><div class="extra-game-viewport"></div><div class="extra-game-complete" hidden></div>';
+      function open(i){const g=l.games[i];c.innerHTML='<div class="extra-game-head">'+button(arrow(true)+' К играм','data-exit','extra-secondary')+'</div><div class="extra-game-viewport"></div><div class="extra-game-complete" hidden></div>';
         const view=c.querySelector('.extra-game-viewport'),end=c.querySelector('.extra-game-complete');c.querySelector('[data-exit]').onclick=list;
         g.mount(view,{finish:()=>{if(!view.isConnected)return;saveMark('game:'+g.id);end.hidden=false;end.innerHTML=check()+'<span>Игра пройдена!</span>'+button('Ещё раз','data-replay','extra-secondary')+button('К играм','data-return','extra-primary');end.querySelector('[data-replay]').onclick=()=>open(i);end.querySelector('[data-return]').onclick=list;},exit:list});
       } list();
     }
     function homework(){
-      c.innerHTML='<section class="extra-homework extra-card">'+art('homework','extra-homework-art')+'<div><h2>Домашнее задание. Урок '+l.number+'</h2><p>Повтори восемь слов, пропиши иероглифы и составь фразы по новым правилам.</p><a class="extra-action extra-primary extra-link" href="'+esc(l.homework)+'" target="_blank" rel="noopener">Открыть PDF '+arrow()+'</a></div></section>';
+      c.innerHTML='<section class="extra-homework extra-card">'+art('homework','extra-homework-art')+'<div><h2>Домашнее задание</h2><p>Повтори восемь слов, пропиши иероглифы и составь фразы по новым правилам.</p><a class="extra-action extra-primary extra-link" href="'+esc(l.homework)+'" target="_blank" rel="noopener">Открыть PDF '+arrow()+'</a></div></section>';
     }
     ({words,reading,grammar,build:practice,games,homework}[actual]||words)();
   }

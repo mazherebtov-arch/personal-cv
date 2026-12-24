@@ -46,10 +46,10 @@ route=function(){
  if(!lessons[i-1])return previous()
  const tabs={words:'Слова',rules:'Правила',tasks:'Задания'},custom={tic:'Крестики-нолики',order:'Собери фразы',talk:'Интервью с Фэнфэном',story:'Комикс о Фэнфэне',quiz:'Ma или shénme?'}
  if(k&&!tabs[k]&&!custom[k]){
- previous();let bar=main.querySelector('.bar');if(bar){bar.querySelector('a').href='#'+i+'/tasks';bar.querySelector('a').textContent='‹ Задания';bar.querySelectorAll('a').forEach((a,j)=>{if(j&&a.textContent==='Назад')a.remove()})}return}
+ previous();let bar=main.querySelector('.bar');if(bar){bar.querySelector('a').href='#'+i+'/tasks';bar.querySelector('a').textContent='‹ Задания';bar.querySelectorAll('a').forEach((a,j)=>{if(j&&a.textContent==='Назад')a.remove()});if(main.querySelector('iframe'))bar.querySelector('strong')?.remove()}return}
  main.className='';main.dataset.page=k||id;scrollTo(0,0);try{localStorage.setItem('lastLesson',i)}catch{}
  const up=!k?'list/0':custom[k]?i+'/tasks':x?i+'/rules':i
- main.innerHTML=link(up,'‹ '+(!k?'Все уроки':custom[k]?'Задания':x?'Правила':'Урок '+i),'silk')+(!k?'<div class="hero">'+art(i)+'<div><small>Урок '+i+'</small><h1>'+lessons[i-1][0]+'</h1></div></div>':'<h1 class="pagetitle">'+(tabs[k]||custom[k])+'</h1>')+'<div id="work"></div>'
+ main.innerHTML=link(up,'‹ '+(!k?'Все уроки':custom[k]?'Задания':x?'Правила':'Урок '+i),'silk')+(!k?'<div class="hero">'+art(i)+'<div><small>Урок '+i+'</small><h1>'+lessons[i-1][0]+'</h1></div></div>':(k==='rules'&&x?'':'<h1 class="pagetitle">'+(tabs[k]||custom[k])+'</h1>'))+'<div id="work"></div>'
  let w=main.querySelector('#work')
  if(!k){w.innerHTML=shelf(i,Object.entries(tabs));return}
  if(k==='words'){practice(i,k);return}

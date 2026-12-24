@@ -59,14 +59,14 @@ function startGame(id){
  if(id==='memo')resetMemo();else if(id==='wordsearch')resetSearch();else if(id==='missions')resetMissions();else if(id==='reading'){st.panel=0;st.word=null;}else newExercise();
  go('activity')
 }
-function sectionHead(kicker,h,subtitle=''){let e=node('header','ny3-head');e.append(node('span','ny3-kicker',kicker),node('h1','',esc(h)));if(subtitle)e.append(node('p','',esc(subtitle)));main.append(e)}
+function sectionHead(kicker,h,subtitle=''){let e=node('header','ny3-head');if(kicker)e.append(node('span','ny3-kicker',kicker));e.append(node('h1','',esc(h)));if(subtitle)e.append(node('p','',esc(subtitle)));main.append(e)}
 function cover(){
-  sectionHead('НОВОГОДНЯЯ ИСТОРИЯ · ЧАСТЬ 3','Кот и тайна новогодних огоньков','Две главы · два занятия · четыре новых слова');
+  sectionHead('','Кот и тайна новогодних огоньков');
   let art=node('div','ny3-cover');art.append(imgsrc(rawArt(2,8),'Семья кота празднует Новый год'));main.append(art);
-  let grid=node('div','ny3-chapters');for(const p of parts){let b=btn('',()=>routePart(p.id),'ny3-chapter');b.append(imgsrc(p.scenes[0].img,p.title),node('span','ny3-kicker','ЗАНЯТИЕ '+p.id),node('strong','',esc(p.title)),node('small','',esc(p.subtitle||'')));grid.append(b)}main.append(grid);
+  let grid=node('div','ny3-chapters');for(const p of parts){let b=btn('',()=>routePart(p.id),'ny3-chapter');b.append(imgsrc(p.scenes[0].img,p.title),node('span','ny3-kicker','ЗАНЯТИЕ '+p.id),node('strong','',esc(p.title)));grid.append(b)}main.append(grid);
 }
 function hub(){
-  const p=part();topNav();sectionHead('ЧАСТЬ 3 · ЗАНЯТИЕ '+p.id,p.title,p.subtitle);
+  const p=part();topNav();sectionHead('ЗАНЯТИЕ '+p.id,p.title);
   let hero=node('div','ny3-cover');hero.append(imgsrc(p.scenes[0].img,p.title));main.append(hero);
   let chapters=node('div','ny3-tab-row');parts.forEach(x=>{let b=btn('Глава '+x.id,()=>routePart(x.id));b.setAttribute('aria-pressed',String(x.id===p.id));chapters.append(b)});main.append(chapters);
   let grid=node('div','ny3-steps');
@@ -76,9 +76,9 @@ function hub(){
    ['03','Правила и задания',p.rules.length+' понятных правила с практикой',()=>openScreen('ny3rules'),3],
    ['04','Сбор предложений',p.builds.length+' предложений',()=>startGame('sentences'),5],
    ['05','Игры','9 игр на слова и фразы главы',()=>openScreen('ny3games'),8]
-  ]){let b=btn('',action,'ny3-step');b.append(imgsrc(rawArt(p.id,index),'','ny3-thumb'),node('span','ny3-step-number',number),node('strong','',label),node('small','',desc));grid.append(b)}main.append(grid);
+  ]){let b=btn('',action,'ny3-step');b.append(imgsrc(rawArt(p.id,index),'','ny3-thumb'),node('span','ny3-step-number',number),node('strong','',label));grid.append(b)}main.append(grid);
 }
-function games(){let p=part();topNav();sectionHead('ЗАНЯТИЕ '+p.id,'Новогодние игры','Выбирай любую игру и повторяй слова этой главы.');let grid=node('div','ny3-steps');gameIcons.forEach(([name,id,i])=>{let b=btn('',()=>startGame(id),'ny3-step');b.dataset.game=id;b.append(imgsrc(rawArt(p.id,i),'','ny3-thumb'),node('strong','',name));grid.append(b)});main.append(grid)}
+function games(){let p=part();topNav();sectionHead('ЗАНЯТИЕ '+p.id,'Новогодние игры');let grid=node('div','ny3-steps');gameIcons.forEach(([name,id,i])=>{let b=btn('',()=>startGame(id),'ny3-step');b.dataset.game=id;b.append(imgsrc(rawArt(p.id,i),'','ny3-thumb'),node('strong','',name));grid.append(b)});main.append(grid)}
 function segment(han){
  const words=[...new Set([...Object.keys(gloss),...Object.keys(W)])].sort((a,b)=>b.length-a.length);let out=[];
  for(let i=0;i<han.length;){let match=words.find(w=>han.startsWith(w,i));if(!match){match=han[i]}out.push(match);i+=match.length;}return out;
@@ -93,7 +93,7 @@ function comic(){
  let nav=node('div','ny3-actions');let back=btn('← Назад',()=>{st.panel--;st.word=null;render()});back.disabled=st.panel===0;nav.append(back,btn(st.panel===p.scenes.length-1?'К правилам →':'Дальше →',()=>{if(st.panel===p.scenes.length-1){mark('comic',true);go('ny3rules')}else{st.panel++;st.word=null;render();window.scrollTo(0,0)}},'primary'));main.append(nav);
 }
 function rules(){
- const p=part();topNav();sectionHead('ГЛАВА '+p.id,'Правила и задания','Сначала вспомним правило, сразу ниже — потренируемся.');
+ const p=part();topNav();sectionHead('ГЛАВА '+p.id,'Правила и задания');
  p.rules.forEach((r,ri)=>{let block=node('section','ny3-rule');block.append(node('h2','',esc(r.title)),node('div','ny3-pattern',esc(r.pattern)),node('p','',esc(r.explanation)));
  let ex=node('div','ny3-examples');r.examples.forEach(e=>{let card=node('div','ny3-example');card.append(node('strong','',esc(e.han)),node('span','',esc(e.py)),node('small','',esc(e.ru)));ex.append(card)});block.append(ex,node('h3','','Попрактикуемся'),node('div','ny3-reminder',esc(r.pattern)));
  r.tasks.forEach((t,ti)=>{let k=p.id+'-'+ri+'-'+ti,res=st.ruleAnswers[k],item=node('div','ny3-task');item.append(node('p','',esc(t.prompt)));let row=node('div','ny3-choice-row');t.choices.forEach((c,ci)=>{let cls=res===ci?(ci===t.correct?'ny3-correct':'ny3-error'):'';let b=btn(esc(c),()=>{if(res===t.correct)return;st.ruleAnswers[k]=ci;persist();render()},cls);if(res===t.correct)b.disabled=true;row.append(b)});item.append(row);if(res!==undefined)item.append(node('p',res===t.correct?'ny3-ok':'ny3-retry',res===t.correct?esc(t.feedback||'Верно!'):'Попробуй ещё раз. Вспомни правило выше.'));block.append(item)});main.append(block)});
@@ -130,7 +130,7 @@ function renderV3(){
  }
  baseRender();
  if(screen==='menu'){
-   let menu=main.querySelector('.menu'),b=btn('',()=>{lesson=12;go('ny3home')},'menubtn holiday-featured ny3-launch');b.append(imgsrc(rawArt(2,8),'Новогодняя история','art'),node('span','','Новогодняя история · часть 3<small>Два занятия</small>'));menu.prepend(b)
+   let menu=main.querySelector('.menu'),b=btn('',()=>{lesson=12;go('ny3home')},'menubtn holiday-featured ny3-launch');b.append(imgsrc(rawArt(2,8),'Новогодняя история','art'),node('span','','Новогодняя история · часть 3'));menu.prepend(b)
  }
  if(lesson>=12&&['activity','setup','game'].includes(screen)){
    document.body.classList.add('winter-mode');let nav=node('div','ny3-nav');nav.append(btn('План занятия',()=>go('ny3hub')),btn('Все игры',()=>go('ny3games')));main.prepend(nav);
