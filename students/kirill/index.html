@@ -890,12 +890,14 @@ function courseHeader(route){
  const type=PAGES[state.at][1];
  $('#pinyin').hidden=!route||!['words','rules','tasks','games'].includes(SECTION_TITLES[route.section][0])||type==='memory';
  if(!route){$('#navigation').replaceChildren();return}
+ const activePart=route.lesson.id==='holiday'?type.slice(-1):null;
+ const sectionIndex=i=>{const pages=route.lesson.sections[i];return activePart?(pages.find(index=>PAGES[index][1].endsWith(activePart))??pages[0]):pages[0]};
  const nav=SECTION_TITLES.map(([,label],i)=>{
-  const index=route.lesson.sections[i][0];
+  const index=sectionIndex(i);
   if(index==null)return '';
   return '<li><a href="'+routeLink(index)+'" data-lesson-page="'+index+'"'+(i===route.section?' aria-current="page"':'')+'>'+label+'</a></li>';
  }).join('');
- const options=SECTION_TITLES.map(([,label],i)=>route.lesson.sections[i].length?'<option value="'+route.lesson.sections[i][0]+'"'+(i===route.section?' selected':'')+'>'+label+'</option>':'').join('');
+ const options=SECTION_TITLES.map(([,label],i)=>route.lesson.sections[i].length?'<option value="'+sectionIndex(i)+'"'+(i===route.section?' selected':'')+'>'+label+'</option>':'').join('');
  $('#navigation').innerHTML='<ul class="course-tabs">'+nav+'</ul><label class="section-menu">Раздел<select id="course-section">'+options+'</select></label>';
  const active=$('[aria-current="page"]',$('#navigation'));
  if(active&&active.offsetParent!==null&&$('#navigation').scrollWidth>$('#navigation').clientWidth){
