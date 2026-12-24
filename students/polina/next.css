@@ -1,0 +1,18 @@
+/* The established blue-and-gold trainer is extended, not replaced. */
+.next-lesson-img{display:block;max-width:100%;width:100%;aspect-ratio:auto;object-fit:contain;border-radius:20px;box-shadow:0 6px 20px #204a6626}
+.chapter .next-lesson-img{aspect-ratio:1;object-fit:cover;width:100%;height:auto;border-radius:15px}
+.chapter .chapter-number{font-size:.77rem;letter-spacing:.04em;font-weight:800;color:#386b88;margin:0 0 3px}
+.next-rule-strip{padding:13px 18px;margin:12px 0 18px;border:1px solid #d5e7ee;border-left:5px solid #d8a32e;border-radius:15px;background:#fff9e6;line-height:1.55;color:#123b58}
+.next-rule-strip summary{font-weight:750;cursor:pointer}
+.next-rule-strip p{margin:8px 0}
+.next-homework{padding:clamp(20px,4vw,36px);background:#f9fcffec;border-radius:24px;box-shadow:var(--shadow);border:1px solid #dce8f0;display:grid;gap:14px}
+.next-homework h2{margin:0;color:#123b58}.next-homework a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:54px}
+.next-homework .next-lesson-img{max-height:300px;object-position:center;object-fit:contain}
+.next-game-host{min-height:240px}
+.next-lesson-intro{display:flex;align-items:center;gap:14px;margin:12px 0 18px;padding:12px 16px;border-radius:16px;background:#edf7f9e8;border:1px solid #d1e6eb;color:#174a76;line-height:1.55;font-weight:650}
+@media(max-width:600px){.next-lesson-img{border-radius:14px}.next-rule-strip{padding:12px 14px}.next-game-host{min-height:200px}}
+
+
+
+
+@font-face{font-family:PolinaHan;src:url(next-han.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+4E00,U+4E09,U+4E0A,U+4E0B,U+4E0D,U+4E24,U+4E2A,U+4E3A,U+4E48,U+4E50,U+4E66,U+4E70,U+4E86,U+4E8C,U+4E94,U+4EA4,U+4EC0,U+4ECA,U+4ECE,U+4EE5,U+4EEC,U+4EF7,U+4F60,U+4FBF,U+505A,U+513F,U+5143,U+5148,U+516B,U+516C,U+516D,U+5171,U+518D,U+51B3,U+51C6,U+51E0,U+5206,U+5230,U+529E,U+5341,U+5348,U+534A,U+53BB,U+53CB,U+53E3,U+5408,U+540E,U+5417,U+5427,U+5468,U+548C,U+54EA,U+5546,U+56DB,U+5728,U+5730,U+573A,U+5750,U+5757,U+591A,U+5929,U+5979,U+597D,U+5B50,U+5B66,U+5B9A,U+5B9C,U+5BB6,U+5C0F,U+5C11,U+5C31,U+5DF2,U+5E02,U+5E74,U+5E7F,U+5E97,U+5F71,U+5F80,U+5F88,U+5FEB,U+600E,U+60A8,U+60F3,U+6162,U+6211,U+6247,U+6253,U+6298,U+62E9,U+6539,U+65B0,U+65B9,U+65C1,U+65F6,U+661F,U+6625,U+662F,U+6700,U+6709,U+670B,U+671F,U+672B,U+673A,U+676F,U+6821,U+683C,U+6A58,U+6BD4,U+6CA1,U+706F,U+70B9,U+7136,U+7269,U+73B0,U+7535,U+7684,U+76D2,U+770B,U+793C,U+7968,U+79BB,U+7A7A,U+7AD9,U+7B3C,U+7B49,U+7B97,U+7EA2,U+7EA6,U+8272,U+8282,U+84DD,U+8981,U+89C1,U+8BF4,U+8BF7,U+8C01,U+8D27,U+8D35,U+8D70,U+8D77,U+8D85,U+8DEF,U+8F66,U+8F83,U+8FB9,U+8FC7,U+8FD1,U+8FD8,U+8FD9,U+8FDC,U+9002,U+9009,U+91CC,U+949F,U+94B1,U+94C1,U+957F,U+95E8,U+95EE,U+95F4,U+9662,U+9762,U+98DE,U+996D,U+997A,U+9EC4}

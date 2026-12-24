@@ -66,7 +66,7 @@ function dock(){
 }
 function crumb(target,label){return `<button class="crumb-button" data-act="${target}">${icon('back')}<span>${label}</span></button>`;}
 function home(){app.innerHTML=`<div class="welcome"><div class="welcome-pair">${sp('write','welcome-cat')}<div class="writing-paper"><div class="hero-character cn" aria-label="学 — учиться">学</div></div></div>${act(`<span>${loading?'Загрузка…':'Начать'}</span>${icon('next')}`,'start','start',loading?'disabled':'')}</div>`;}
-function thumbnail(l){if(l.id==='mood')return '<div class="scene chapter-scene garden-thumb">'+sp('walk','thumb-actor')+'</div>';if(posNames[l.scene])return scene(l.scene);const bg=l.scene==='write'?'classroom':['walk','return','telescope'].includes(l.scene)?'street':'room';return `<div class="scene chapter-scene">${img(bg)}${sp(l.scene,'thumb-actor')}</div>`;}
+function thumbnail(l){if(l.extra)return '<div class="scene chapter-scene"><img class="extra-list-thumb" src="'+esc(l.cover)+'" alt="" loading="lazy"></div>';if(l.id==='mood')return '<div class="scene chapter-scene garden-thumb">'+sp('walk','thumb-actor')+'</div>';if(posNames[l.scene])return scene(l.scene);const bg=l.scene==='write'?'classroom':['walk','return','telescope'].includes(l.scene)?'street':'room';return `<div class="scene chapter-scene">${img(bg)}${sp(l.scene,'thumb-actor')}</div>`;}
 function lessonsView(){
   app.innerHTML=`<header class="course-mast">
     <div><h1>Китайский вместе с котом</h1><p>Выбери урок</p></div>
@@ -112,8 +112,11 @@ function homeworkView(c){
   </section>`;
 }
 function render(){rememberSwitches();queue=[];$('#reaction').hidden=true;run={};document.body.dataset.view=state.view;$('#lesson-dock').hidden=state.view!=='activity';const ten=state.lesson==='mood'&&['parts','activity'].includes(state.view);
+const extra=lesson().extra&&['parts','activity'].includes(state.view);
+document.body.classList.toggle('vasya-extra',!!extra);
 document.body.classList.toggle('ten',ten);
 document.body.classList.toggle('arcade',state.view==='activity'&&(!ten&&state.section==='games'||ten&&['ttt','memo'].includes(state.section)));
+if(extra){$('#lesson-dock').hidden=true;window.VasyaExtra.render({app,state,l:lesson(),mark,save,say,shuffle,mix,section});save();return;}
 if(ten){$('#lesson-dock').hidden=true;window.VasyaTen.render({app,state,act,icon,crumb,mark,save,say,shuffle,mix,section,tttView,memoView});save();return;}
 if(state.view==='welcome')home();else if(state.view==='lessons')lessonsView();else if(state.view==='parts')partsView(state.partsFilter);else{chrome();const c=$('#content');({words:wordsView,reading:readingView,grammar:grammarView,homework:homeworkView,scenes:scenesView,games:gamesView}[state.section]||taskView)(c);mountScenes();}dock();slideSwitches();save();}
 let activeTransition,navAnimation;

@@ -1,0 +1,127 @@
+/* Painted winter story: keep the previous trainer's charming plum-and-cream palette. */
+body.ny3-mode {background:#e8e4ef;color:#403249;font-family:"Segoe UI","Trebuchet MS",sans-serif}
+body.ny3-mode::before {inset:-22px;height:auto;background:linear-gradient(180deg,#f6edf3bc,#f4e3d6c9),url("assets/ny3/p2-09.webp") center/cover no-repeat;opacity:1;filter:blur(16px);z-index:-1}
+.ny3-mode #main {isolation:isolate}
+.ny3-mode button {border-radius:15px;min-height:52px;transition:transform .18s ease, box-shadow .18s ease,background .18s ease;border:1px solid #bb9fbb;background:linear-gradient(#fff9ee,#f5e1c8);box-shadow:0 4px 0 #c0a3ba,0 6px 12px #5d48691c;color:#503b57;font-weight:650}
+.ny3-mode button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 0 #c0a3ba,0 10px 20px #5d486927}
+.ny3-mode button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #c0a3ba}
+.ny3-mode button.primary {background:linear-gradient(#b99bcd,#9271aa);border-color:#876798;color:white;box-shadow:0 4px 0 #72578a,0 9px 16px #71528232}
+.ny3-mode .ny3-head {display:block;text-align:left;margin:16px 0 20px}
+.ny3-head h1{font-size:clamp(29px,5.5vw,47px);line-height:1.12;margin:7px 0 7px;letter-spacing:-.03em}
+.ny3-head p{margin:0;color:#685574;font-size:17px}
+.ny3-kicker{display:block;color:#83658c;font-size:12px;letter-spacing:.13em;font-weight:800}
+.ny3-nav,.ny3-actions,.ny3-tab-row,.ny3-switches{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
+.ny3-nav button {font-size:14px;min-height:46px;padding:8px 14px;background:#fff9f0e8}
+.ny3-tab-row button[aria-pressed=true],.ny3-panel-tabs button[aria-current=step]{background:#9e7eb8;color:white;border-color:#805a9b}
+.ny3-cover,.ny3-comic-picture{margin:0 0 18px;background:#fff8ee;border:6px solid #fff9f3;border-radius:22px;box-shadow:0 7px 24px #57445b22;overflow:hidden}
+.ny3-cover img,.ny3-comic-picture img{display:block;width:100%;height:auto;max-height:590px;object-fit:contain;background:#fff4e6}
+.ny3-cover img{aspect-ratio:2.1;object-fit:cover;object-position:center 55%}
+.ny3-comic-picture figcaption{padding:10px 18px 15px;text-align:center;font-size:clamp(14px,2.2vw,18px);color:#69556c}
+.ny3-chapters,.ny3-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 26px}
+.ny3-mode button.ny3-chapter,.ny3-mode button.ny3-step{display:flex;flex-direction:column;align-items:flex-start;text-align:left;overflow:hidden;padding:0 0 15px;background:#fffaf0;position:relative}
+.ny3-chapter img,.ny3-step img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:14px 14px 0 0}
+.ny3-step strong,.ny3-chapter strong{margin:11px 15px 4px;font-size:clamp(17px,2.2vw,23px)}
+.ny3-step small,.ny3-chapter small{margin:0 15px;color:#786582;font-weight:400;font-size:14px}
+.ny3-chapter .ny3-kicker{margin:12px 15px 0}
+.ny3-step-number{position:absolute;top:10px;left:10px;background:#fff6e6e8;border:1px solid #d5bac4;color:#785b8c;min-width:34px;padding:5px;text-align:center;border-radius:12px;font-size:14px}
+.ny3-launch small{display:block;font-size:14px;color:#785b8c}
+.ny3-panel-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(35px,1fr));gap:7px;margin:12px 0 18px}
+.ny3-panel-tabs button{min-height:46px;padding:6px 4px;border-radius:12px;font-size:16px}
+.ny3-speech,.ny3-rule,.ny3-quiz{padding:clamp(16px,3vw,26px);background:#fffaf2f2;border:1px solid #dbbfce;border-radius:23px;box-shadow:0 8px 22px #51445614;margin:18px 0}
+.ny3-switches{align-items:center;justify-content:center;gap:20px}
+.ny3-line{padding:10px 0;border-bottom:1px dashed #d9c6d9}
+.ny3-line:last-child{border:0}
+.ny3-han-row{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.ny3-mode button.ny3-word{background:transparent;box-shadow:none;border:1px solid transparent;border-radius:9px;padding:3px 4px 5px;min-height:50px;font-weight:550;line-height:1.2;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;font-size:clamp(25px,4.2vw,38px)}
+.ny3-mode button.ny3-word.new-word{background:#e8dbf3;border-color:#d7c0e8;color:#654481}
+.ny3-mode button.ny3-word[aria-pressed=true]{background:#986fb3;color:white}
+.ny3-punct,.ny3-pattern{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;font-size:clamp(24px,4vw,36px)}
+.ny3-pinyin,.ny3-translation{font-size:17px;margin:5px 0;line-height:1.5;color:#6b5675}
+.ny3-wordtip{display:flex;align-items:center;gap:17px;background:#f8e9be;padding:13px 18px;border:1px solid #d3b77f;border-radius:15px;position:sticky;bottom:10px;z-index:10;box-shadow:0 4px 18px #5b45602a}
+.ny3-wordtip strong{font-size:24px;color:#6a4b83}
+.ny3-actions{justify-content:space-between}
+.ny3-rule h2{margin-bottom:10px}
+.ny3-pattern,.ny3-reminder{background:#efe2f5;border:1px solid #dac4e2;color:#684687;padding:13px 17px;border-radius:13px;font-weight:650}
+.ny3-reminder{font-size:18px;padding:10px 14px}
+.ny3-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:15px 0}
+.ny3-example{display:flex;flex-direction:column;background:#f6eee0;border:1px solid #eadbc8;border-radius:12px;padding:12px;gap:5px}
+.ny3-example strong{font-size:22px}
+.ny3-example span,.ny3-example small{color:#715e77}
+.ny3-task{border-top:1px solid #e6d9e3;padding:15px 0}
+.ny3-task p{font-size:17px;margin:0 0 10px}
+.ny3-choice-row{display:flex;flex-wrap:wrap;gap:10px}
+.ny3-choice-row button{flex:1 1 100px;font-size:clamp(17px,2.5vw,24px)}
+.ny3-mode button.ny3-correct{background:#d6e8c5;color:#365b33;border-color:#8eac7c;opacity:1}
+.ny3-mode button.ny3-error{background:#fbd7cc;color:#924b49;border-color:#da9d99}
+.ny3-ok,.ny3-retry{padding:9px 12px;border-radius:10px;margin:12px 0 0!important;font-size:16px}
+.ny3-ok{background:#e4eed7;color:#41623b}.ny3-retry{background:#f9e3db;color:#975449}
+.ny3-vocab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.ny3-wordcard{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid #d7becd;background:#fffaf2;border-radius:17px;overflow:hidden;padding:0 0 14px;box-shadow:0 5px 14px #55405f18}
+.ny3-wordcard img{width:100%;aspect-ratio:1.7;object-fit:cover}
+.ny3-wordcard strong{font-size:clamp(24px,4vw,35px);line-height:1.35;margin:5px 5px 0;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}
+.ny3-wordcard small,.ny3-wordcard span{margin:2px 6px}
+.ny3-label{border-radius:50px;background:#f1e7d8;color:#745f57;font-size:11px;font-weight:700;padding:4px 9px;margin:9px 0 0!important}
+.ny3-label.new{background:#e6d5f4;color:#6c4a89}
+.ny3-quiz>img{width:100%;aspect-ratio:2.05;object-fit:contain;background:#fff5e8;border-radius:14px;margin:10px 0}
+.ny3-quiz h2{font-size:clamp(22px,3.8vw,30px);margin:10px 0}
+.ny3-quiz .ny3-choice-row{margin-top:15px}.ny3-quiz .primary{margin-top:14px}
+.ny3-mission-trail{display:flex;gap:9px;justify-content:center;margin:15px 0}.ny3-mission-trail span{display:grid;place-items:center;min-width:35px;height:35px;border-radius:50%;border:1px solid #dbc5dc;color:#88728d;background:white;font-weight:700}.ny3-mission-trail span.active{background:#a27dba;color:white}.ny3-mission-trail span.complete{background:#bedcae;color:#3d673d}
+.ny3-buildprompt{font-size:20px;font-weight:650;color:#594161;margin:0 0 16px}
+.ny3-mode .menu .ny3-launch{grid-column:span 6}
+.ny3-mode .ttt button{font-size:clamp(20px,4vw,34px)}
+.ny3-mode .memo-grid{grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}
+.ny3-mode .memo-card{min-height:95px}
+.ny3-mode .search-grid button{min-height:0;border-radius:5px;box-shadow:none;padding:0}
+@media(max-width:600px){
+ .ny3-mode #app{padding:10px 11px 65px}
+ .ny3-mode .ny3-head{margin:12px 0 15px}
+ .ny3-mode .ny3-head h1{font-size:30px}
+ .ny3-nav{gap:6px;margin:5px 0 10px}
+ .ny3-nav button{flex:1 1 auto;padding:7px 8px;font-size:13px}
+ .ny3-chapters,.ny3-steps{gap:10px}
+ .ny3-step strong,.ny3-chapter strong{margin:8px 9px 2px;font-size:17px}
+ .ny3-step small,.ny3-chapter small{margin:0 9px;font-size:12px}
+ .ny3-chapter .ny3-kicker{margin:7px 9px 0;font-size:10px}
+ .ny3-vocab{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .ny3-cover,.ny3-comic-picture{border-width:3px;border-radius:15px}
+ .ny3-panel-tabs{gap:4px;grid-template-columns:repeat(5,minmax(32px,1fr))}
+ .ny3-panel-tabs button{min-height:42px}
+ .ny3-speech,.ny3-rule,.ny3-quiz{padding:12px;margin:10px 0;border-radius:16px}
+ .ny3-wordtip{font-size:14px;gap:9px;padding:9px 12px}
+ .ny3-switches{gap:12px}
+ .ny3-actions button{flex:1}
+ .ny3-mode .search-grid{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.ny3-mode *{animation:none!important;transition:none!important}}
+/* Disable legacy image borders only in these new chapter controls. */
+body.ny3-mode.winter-mode .ny3-nav button,
+body.ny3-mode.winter-mode .ny3-panel-tabs button,
+body.ny3-mode.winter-mode .ny3-tab-row button,
+body.ny3-mode.winter-mode .ny3-chapters button,
+body.ny3-mode.winter-mode .ny3-steps button,
+body.ny3-mode.winter-mode .ny3-actions button,
+body.ny3-mode.winter-mode .ny3-choice-row button,
+body.ny3-mode.winter-mode .ny3-quiz button,
+body.ny3-mode.winter-mode .ny3-speech button,
+body.ny3-mode.winter-mode #main>button {
+ border-image:none;clip-path:none;border-radius:13px;
+}
+body.ny3-mode.winter-mode .ny3-tab-row button[aria-pressed=true],
+body.ny3-mode.winter-mode .ny3-panel-tabs button[aria-current=step] {
+ background:linear-gradient(#b99bcd,#9271aa)!important;color:white;border:1px solid #80619a;box-shadow:0 4px 0 #745689
+}
+body.ny3-mode.winter-mode .ny3-word{background:transparent!important;color:#46324c;border:1px solid transparent;box-shadow:none;padding:4px 6px}
+body.ny3-mode.winter-mode .ny3-word.new-word{background:#e8dbf3!important;border-color:#d7c0e8;color:#654481}
+body.ny3-mode.winter-mode .ny3-word[aria-pressed=true]{background:#986fb3!important;color:white}
+body.ny3-mode.winter-mode .ny3-steps button,body.ny3-mode.winter-mode .ny3-chapters button{background:#fffaf0!important}
+body.ny3-mode.winter-mode .ny3-nav button,body.ny3-mode.winter-mode .ny3-panel-tabs button:not([aria-current=step]),body.ny3-mode.winter-mode .ny3-tab-row button:not([aria-pressed=true]){background:linear-gradient(#fffbf5,#f3e5d7)!important}
+body.ny3-mode.winter-mode .ny3-choice-row button,body.ny3-mode.winter-mode .ny3-actions button:not(.primary){background:linear-gradient(#fff9ee,#f5e1c8)!important}
+body.ny3-mode.winter-mode .ny3-choice-row button.ny3-correct{background:#d6e8c5!important;color:#365b33}
+body.ny3-mode.winter-mode .ny3-choice-row button.ny3-error{background:#fbd7cc!important;color:#924b49}
+body.ny3-mode.winter-mode .ny3-actions button.primary,body.ny3-mode.winter-mode .ny3-quiz button.primary,body.ny3-mode.winter-mode #main>button.primary{background:linear-gradient(#b99bcd,#9271aa)!important;color:white;box-shadow:0 4px 0 #72578a}
+.ny3-spread{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:17px;align-items:start}
+.ny3-spread .ny3-comic-picture{margin:0}.ny3-spread .ny3-speech{margin:8px 0 12px}.ny3-spread .ny3-switches{margin:4px 0 12px}
+.ny3-spread-text{min-width:0}.ny3-spread .ny3-han-row{gap:3px}
+.ny3-spread .ny3-word{font-size:clamp(23px,3vw,34px)!important}
+@media(max-width:850px){.ny3-spread{grid-template-columns:1fr;gap:8px}.ny3-spread .ny3-word{font-size:clamp(25px,4.2vw,38px)!important}}
+.phoneview .ny3-spread{grid-template-columns:1fr}
