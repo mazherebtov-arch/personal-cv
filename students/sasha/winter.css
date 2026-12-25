@@ -1,0 +1,30 @@
+.hobby i{background-image:url(winter.png);border-radius:20%}
+.hobby:has(.cinema,.reading) #py{display:block}
+.hobby .script button.word,.hobby .reading button.word,.hobby .list button.entry{padding:1px 2px;background:none;border:0;box-shadow:none;border-radius:6px;line-height:1.75;font-weight:550;font-size:23px}
+.hobby .script button.word:hover,.hobby .reading button.word:hover{background:#ffcadb!important}
+.hobby .script section{border-radius:14px;padding:8px;margin-bottom:8px;border:1px solid #e6bed4}
+.hobby .script button.stamp{display:block;color:#894169;padding:2px 6px;font-size:14px;font-weight:bold;text-decoration:underline}
+.hobby .script{scrollbar-color:#b77698 #fff4f1;height:clamp(340px,65vh,635px)}
+.hobby .cinema{padding:18px;grid-template-columns:1.55fr 1fr}
+.hobby aside{background:#f4eafc;border:1px dashed #bb85aa;border-radius:18px;padding:16px;margin:0 auto 20px;max-width:760px}
+.hobby aside p{font-size:23px;margin:8px 0 0}
+.hobby aside+button{margin:8px}
+.hobby .list{margin-top:24px}
+.hobby .list button.entry{font-size:27px;color:#8e3156}
+.hobby .reading{text-align:left;line-height:2.2}
+.hobby .reading i{float:right}
+.hobby .reading div{margin-bottom:13px}
+.hobby dialog{max-width:min(95vw,460px)}
+.hobby .tiles button:last-child:nth-child(4n+2),.hobby .tiles button:nth-last-child(2):nth-child(4n+1){grid-column:span 2}
+.hobby .tiles i{width:min(12vh,90%)}
+.hobby .tiles button{padding:12px}
+.hobby .choices button{max-width:100%;overflow-wrap:anywhere}
+.hobby .list section{overflow-wrap:anywhere}
+.hobby .rank i{width:55px}
+.hobby .script rt,.hobby .reading rt{font-size:14px}
+.hobby .cinema video{position:sticky;top:10px;z-index:2}
+@media(max-width:900px){.hobby .cinema{grid-template-columns:100%;gap:8px}.hobby .script{height:44svh}.hobby header{padding:14px}.hobby .tiles button:nth-child(n){grid-column:span 1}.hobby .reading i{float:none}.hobby .script button.word{font-size:21px}.hobby .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:500px) and (orientation:landscape){.hobby .cinema{grid-template-columns:1.25fr 1fr}.hobby .script{height:70svh}}
+.skip button{margin:8px 3px;font-size:15px!important}.skip{position:sticky;top:10px;z-index:2;background:#fff9ed}.hobby .cinema video{position:static}.hobby .script button.stamp{min-height:32px}.hobby .script button.word{min-height:42px}
+@media(max-width:550px){.hobby .skip button{padding:7px;font-size:12px!important}.hobby .list button.entry{font-size:21px}}
+.hobby .script ruby,.hobby .reading ruby{ruby-position:under}.hobby .script section{cursor:pointer}.hobby .script .word{font-size:21px!important}.hobby .script rt{padding-top:2px}.hobby .script section{padding:9px 10px 12px}.hobby .script{scroll-padding-top:12px}.hobby .script .word,.hobby .reading .word{max-width:100%}.hobby .script button.stamp{color:#74304d}.hobby .rank [data-id]{max-width:100%}
